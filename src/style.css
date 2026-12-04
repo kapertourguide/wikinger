@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2633;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f2ead8;
+  /* Verhindert Browser-Gesten (Scrollen, Pinch-Zoom der Seite) auf Tablets */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game,
+#game canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(30, 22, 14, 0.82);
+  border: 1px solid #8a6a3f;
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+#info {
+  top: 12px;
+  left: 12px;
+  min-width: 220px;
+  max-width: 300px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#info .title {
+  font-weight: 600;
+  color: #e8c07a;
+  margin-bottom: 4px;
+}
+
+#controls {
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+#controls button,
+#info-actions button,
+#mode-banner button {
+  min-width: 48px;
+  min-height: 48px; /* groß genug für Finger */
+  padding: 0 14px;
+  font-size: 16px;
+  color: #f2ead8;
+  background: #4a3622;
+  border: 1px solid #8a6a3f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#controls button:active,
+#controls button.active,
+#info-actions button:active,
+#mode-banner button:active {
+  background: #6b4d2e;
+}
+
+#stats {
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  color: #c9bba0;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  color: #c9bba0;
+}
+
+#controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100vw - 24px);
+}
+
+#info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#info-actions:empty {
+  display: none;
+}
+
+#info-actions button {
+  font-size: 14px;
+  min-height: 44px;
+}
+
+#info-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#info-actions button.danger {
+  background: #5a2a20;
+  border-color: #9a4a3a;
+}
+
+#mode-banner {
+  top: 52px; /* unter der FPS-Zeile */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+#toast {
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #f6d9a0;
+}
+
+#stock {
+  bottom: 12px;
+  left: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  min-width: 150px;
+  font-variant-numeric: tabular-nums;
+}
+
+#stock .title {
+  font-weight: 600;
+  color: #e8c07a;
+  margin-bottom: 2px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#mode-banner button.confirm {
+  background: #3f6a2e;
+  border-color: #6f9a4e;
+  font-weight: 600;
+}
+
+#stock .title {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ Handy */
+/*
+ * Schmale Bildschirme: alles an die Ränder, nichts übereinander.
+ * Oben: Infofeld (mit eigener Scrollleiste)
+ * Unten: Lager (einklappbar) links über der Button-Leiste, Hinweisleiste darüber
+ */
+@media (max-width: 700px) {
+  .panel {
+    padding: 8px 10px;
+  }
+
+  #stats {
+    display: none;
+  }
+
+  #info {
+    top: calc(8px + env(safe-area-inset-top));
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    min-width: 0;
+    max-width: none;
+    max-height: 34vh;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  #info-actions button {
+    min-height: 40px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+
+  #controls {
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    max-width: none;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #controls button {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  #stock {
+    left: calc(8px + env(safe-area-inset-left));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  #mode-banner {
+    top: auto;
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    transform: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  #mode-banner span {
+    flex: 1 1 100%;
+  }
+
+  /* Während der Straßenbau-Leiste das Lager ausblenden, damit nichts übereinanderliegt */
+  #mode-banner:not(.hidden) ~ #stock {
+    display: none;
+  }
+
+  #mode-banner button {
+    flex: 1 1 0;
+    min-height: 44px;
+  }
+
+  #toast {
+    bottom: auto;
+    top: calc(36vh + 16px);
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    transform: none;
+    text-align: center;
+  }
+}
+
+/* Handy quer: wenig Höhe, Infofeld schmal an die linke Seite */
+@media (max-height: 500px) and (orientation: landscape) {
+  #stats {
+    display: none;
+  }
+
+  #info {
+    top: 8px;
+    left: calc(8px + env(safe-area-inset-left));
+    right: auto;
+    width: 260px;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    font-size: 13px;
+  }
+
+  #controls {
+    left: auto;
+    right: calc(8px + env(safe-area-inset-right));
+    bottom: 8px;
+    max-width: calc(100vw - 300px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  #controls button {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  #stock {
+    left: auto;
+    right: calc(8px + env(safe-area-inset-right));
+    top: 8px;
+    bottom: auto;
+  }
+
+  #mode-banner {
+    top: 8px;
+    left: calc(276px + env(safe-area-inset-left));
+    right: calc(160px + env(safe-area-inset-right));
+    transform: none;
+    flex-wrap: wrap;
+  }
+}

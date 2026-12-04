@@ -1,0 +1,207 @@
+import type { GameMap } from "../core/GameMap";
+import { vertexToWorld, type Point } from "../core/iso";
+import { BuildSize } from "../core/types";
+import { BUILDINGS, type BuildingType, type Job, type WareType } from "../core/world/defs";
+import type { Building, Flag, Settler, World } from "../core/world/World";
+
+/**
+ * Platzhalter-Grafik für Straßen, Gebäude, Flaggen, Waren und Siedler als einfache Zeichenbefehle.
+ * Unabhängig von PixiJS, damit dieselben Formen auch in Tests oder Vorschauen gezeichnet werden können.
+ * Wird später durch Sprites aus Blender ersetzt.
+ */
+export type DrawCmd =
+  | { t: "poly"; pts: number[]; fill: number; alpha?: number }
+  | { t: "line"; pts: number[]; width: number; color: number; alpha?: number }
+  | { t: "circle"; x: number; y: number; r: number; fill: number; alpha?: number }
+  | { t: "ellipse"; x: number; y: number; rx: number; ry: number; fill: number; alpha?: number };
+
+export interface Drawable {
+  depth: number;
+  cmds: DrawCmd[];
+}
+
+export const PLAYER_COLOR = 0x2f6fd6;
+
+export const WARE_COLORS: Record<WareType, number> = {
+  log: 0x7a4a24,
+  board: 0xe0b870,
+  stone: 0xa8a8a8,
+};
+
+const JOB_COLORS: Record<Job, number> = {
+  carrier: 0xcdb98e,
+  builder: 0xd98a2b,
+  woodcutter: 0x3f7a3a,
+  sawyer: 0x8a5a30,
+};
+
+interface HouseStyle {
+  w: number;
+  wall: number;
+  roof: number;
+  walls: number;
+  roofColor: number;
+}
+
+const HOUSES: Record<BuildingType, HouseStyle> = {
+  hq: { w: 27, wall: 20, roof: 24, walls: 0xb89468, roofColor: 0x8c3b2a },
+  woodcutter: { w: 17, wall: 12, roof: 13, walls: 0x9c7a50, roofColor: 0x55703c },
+  sawmill: { w: 22, wall: 15, roof: 16, walls: 0xa88a5e, roofColor: 0x40607e },
+};
+
+function shade(color: number, f: number): number {
+  const c = (s: number) => Math.max(0, Math.min(255, Math.round(((color >> s) & 255) * f)));
+  return (c(16) << 16) | (c(8) << 8) | c(0);
+}
+
+export function groundPoint(map: GameMap, x: number, y: number): Point {
+  return vertexToWorld(x, y, map.heightAt(x, y));
+}
+
+/** Straßen als Linien durch die Feldmitten. */
+export function roadShapes(world: World): DrawCmd[] {
+  const out: DrawCmd[] = [];
+  for (const seg of world.segments.values()) {
+    const pts: number[] = [];
+    for (const t of seg.path) {
+      const p = groundPoint(world.map, t.x + 0.5, t.y + 0.5);
+      pts.push(p.x, p.y);
+    }
+    out.push({ t: "line", pts, width: 9, color: 0x6e5333, alpha: 0.55 });
+    out.push({ t: "line", pts, width: 5, color: 0xc8a56e, alpha: 0.95 });
+  }
+  return out;
+}
+
+function boxCmds(p: Point, s: HouseStyle, wallH: number, withRoof: boolean): DrawCmd[] {
+  const { w } = s;
+  const h = w / 2;
+  const L = [p.x - w, p.y];
+  const B = [p.x, p.y + h];
+  const R = [p.x + w, p.y];
+  const T = [p.x, p.y - h];
+  const up = (q: number[], d: number) => [q[0], q[1] - d];
+  const cmds: DrawCmd[] = [
+    { t: "ellipse", x: p.x + 4, y: p.y + 3, rx: w * 1.05, ry: h * 1.1, fill: 0x000000, alpha: 0.18 },
+    { t: "poly", pts: [...L, ...B, ...up(B, wallH), ...up(L, wallH)], fill: shade(s.walls, 0.82) },
+    { t: "poly", pts: [...B, ...R, ...up(R, wallH), ...up(B, wallH)], fill: s.walls },
+  ];
+  if (withRoof) {
+    const apex = [p.x, p.y - wallH - s.roof];
+    cmds.push(
+      { t: "poly", pts: [...up(L, wallH), ...up(T, wallH), ...apex], fill: shade(s.roofColor, 1.15) },
+      { t: "poly", pts: [...up(T, wallH), ...up(R, wallH), ...apex], fill: shade(s.roofColor, 1.05) },
+      { t: "poly", pts: [...up(L, wallH), ...up(B, wallH), ...apex], fill: shade(s.roofColor, 0.8) },
+      { t: "poly", pts: [...up(B, wallH), ...up(R, wallH), ...apex], fill: s.roofColor },
+    );
+    // Tür
+    cmds.push({
+      t: "poly",
+      pts: [p.x + 4, p.y + h - 2, p.x + 10, p.y + h - 5, p.x + 10, p.y + h - 5 - wallH * 0.6, p.x + 4, p.y + h - 2 - wallH * 0.6],
+      fill: 0x3a2818,
+    });
+  } else {
+    cmds.push({ t: "poly", pts: [...up(L, wallH), ...up(T, wallH), ...up(R, wallH), ...up(B, wallH)], fill: 0xc9ad7a, alpha: 0.9 });
+  }
+  return cmds;
+}
+
+export function buildingShape(world: World, b: Building): Drawable {
+  const p = groundPoint(world.map, b.x + 0.5, b.y + 0.5);
+  const style = HOUSES[b.type];
+  let cmds: DrawCmd[];
+  if (b.done) {
+    cmds = boxCmds(p, style, style.wall, true);
+  } else {
+    const progress = world.buildProgress(b);
+    const w = style.w;
+    // Baustelle: Bretterboden, wachsende Wände, Fortschrittsbalken
+    cmds = [{ t: "poly", pts: [p.x - w, p.y, p.x, p.y + w / 2, p.x + w, p.y, p.x, p.y - w / 2], fill: 0xa98f62 }];
+    if (progress > 0) cmds.push(...boxCmds(p, style, Math.max(2, style.wall * progress), false));
+    const bw = 28;
+    const by = p.y - style.wall - 14;
+    cmds.push(
+      { t: "poly", pts: [p.x - bw / 2 - 1, by - 1, p.x + bw / 2 + 1, by - 1, p.x + bw / 2 + 1, by + 5, p.x - bw / 2 - 1, by + 5], fill: 0x1d1610, alpha: 0.85 },
+      { t: "poly", pts: [p.x - bw / 2, by, p.x - bw / 2 + bw * progress, by, p.x - bw / 2 + bw * progress, by + 4, p.x - bw / 2, by + 4], fill: 0xf0c060 },
+    );
+  }
+  return { depth: b.x + b.y + 1, cmds };
+}
+
+const WARE_SLOTS: [number, number][] = [
+  [-9, 2],
+  [9, 2],
+  [-4, 7],
+  [4, 7],
+  [-14, -2],
+  [14, -2],
+  [0, 11],
+  [-18, 3],
+];
+
+function wareBlock(x: number, y: number, type: WareType): DrawCmd[] {
+  // Kleiner isometrischer Klotz
+  const c = WARE_COLORS[type];
+  return [
+    { t: "poly", pts: [x - 4, y - 3, x, y - 1, x, y + 2, x - 4, y], fill: shade(c, 0.75) },
+    { t: "poly", pts: [x, y - 1, x + 4, y - 3, x + 4, y, x, y + 2], fill: shade(c, 0.9) },
+    { t: "poly", pts: [x - 4, y - 3, x, y - 5, x + 4, y - 3, x, y - 1], fill: c },
+  ];
+}
+
+export function flagShape(world: World, f: Flag): Drawable {
+  const p = groundPoint(world.map, f.x + 0.5, f.y + 0.5);
+  const cmds: DrawCmd[] = [
+    { t: "ellipse", x: p.x, y: p.y + 1, rx: 5, ry: 2.5, fill: 0x000000, alpha: 0.25 },
+    { t: "line", pts: [p.x, p.y, p.x, p.y - 26], width: 2, color: 0x3a2a1a },
+    { t: "poly", pts: [p.x, p.y - 26, p.x + 12, p.y - 22, p.x, p.y - 17], fill: PLAYER_COLOR },
+  ];
+  f.wares.forEach((wid, i) => {
+    const w = world.wares.get(wid);
+    const slot = WARE_SLOTS[i % WARE_SLOTS.length];
+    if (w) cmds.push(...wareBlock(p.x + slot[0], p.y + slot[1], w.type));
+  });
+  return { depth: f.x + f.y + 1.05, cmds };
+}
+
+export function settlerShape(world: World, s: Settler, alpha: number): Drawable {
+  const x = s.px + (s.x - s.px) * alpha;
+  const y = s.py + (s.y - s.py) * alpha;
+  const p = groundPoint(world.map, x, y);
+  // Ein bisschen Wippen beim Laufen
+  const moving = s.x !== s.px || s.y !== s.py;
+  const bob = moving ? Math.abs(Math.sin((x + y) * 9)) * 1.5 : 0;
+  const cmds: DrawCmd[] = [
+    { t: "ellipse", x: p.x, y: p.y, rx: 5, ry: 2.5, fill: 0x000000, alpha: 0.25 },
+    { t: "ellipse", x: p.x, y: p.y - 7 - bob, rx: 3.6, ry: 6, fill: JOB_COLORS[s.job] },
+    { t: "circle", x: p.x, y: p.y - 15 - bob, r: 3, fill: 0xf0c8a0 },
+  ];
+  if (s.carrying) cmds.push(...wareBlock(p.x, p.y - 21 - bob, s.carrying));
+  if (s.state === "chopping" || s.state === "working" || s.state === "building") {
+    // Arbeitsbewegung: kleines Werkzeug schwingt
+    const a = Math.sin(world.time / 90) * 0.8;
+    cmds.push({ t: "line", pts: [p.x + 3, p.y - 10, p.x + 3 + Math.cos(a) * 7, p.y - 10 - Math.sin(a) * 7], width: 1.5, color: 0x2a2018 });
+  }
+  return { depth: x + y + 0.02, cmds };
+}
+
+/** Markierungen für mögliche Bauplätze, wie das Häuschen-Raster im Original. */
+export function buildSpotShape(world: World, x: number, y: number, size: BuildSize): DrawCmd[] {
+  const p = groundPoint(world.map, x + 0.5, y + 0.5);
+  switch (size) {
+    case BuildSize.Large:
+      return [{ t: "poly", pts: [p.x - 7, p.y, p.x, p.y + 3.5, p.x + 7, p.y, p.x, p.y - 3.5], fill: 0xf2d24b, alpha: 0.9 }, { t: "poly", pts: [p.x - 6, p.y - 1, p.x, p.y - 10, p.x + 6, p.y - 1], fill: 0xf2d24b, alpha: 0.9 }];
+    case BuildSize.Medium:
+      return [{ t: "poly", pts: [p.x - 5, p.y, p.x, p.y + 2.5, p.x + 5, p.y, p.x, p.y - 2.5], fill: 0xe8a33d, alpha: 0.9 }, { t: "poly", pts: [p.x - 4, p.y - 1, p.x, p.y - 7, p.x + 4, p.y - 1], fill: 0xe8a33d, alpha: 0.9 }];
+    case BuildSize.Small:
+      return [{ t: "poly", pts: [p.x - 3.5, p.y, p.x, p.y + 1.75, p.x + 3.5, p.y, p.x, p.y - 1.75], fill: 0xd9cf9a, alpha: 0.9 }, { t: "poly", pts: [p.x - 3, p.y - 1, p.x, p.y - 5, p.x + 3, p.y - 1], fill: 0xd9cf9a, alpha: 0.9 }];
+    case BuildSize.Flag:
+      return [{ t: "line", pts: [p.x, p.y, p.x, p.y - 7], width: 1.2, color: 0xffffff, alpha: 0.7 }];
+    default:
+      return [];
+  }
+}
+
+export function buildingName(type: BuildingType): string {
+  return BUILDINGS[type].name;
+}

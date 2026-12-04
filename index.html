@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Wikinger-Siedler – Phase 2</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="hud">
+      <div class="panel" id="info">
+        <div class="title" id="info-title">Feld</div>
+        <div id="info-rows">Tippe oder klicke auf ein Feld</div>
+        <div id="info-actions"></div>
+      </div>
+      <div class="panel hidden" id="mode-banner">
+        <span id="mode-text"></span>
+        <button id="btn-mode-confirm" class="confirm hidden">Bauen</button>
+        <button id="btn-mode-cancel">Abbrechen</button>
+      </div>
+      <div class="panel hidden" id="toast"></div>
+      <div class="panel small" id="stock"></div>
+      <div class="panel" id="controls">
+        <button id="btn-zoom-in" title="Hineinzoomen (+)">+</button>
+        <button id="btn-zoom-out" title="Herauszoomen (−)">−</button>
+        <button id="btn-spots" title="Bauplätze anzeigen (B)">Bauplätze</button>
+        <button id="btn-grid" title="Raster ein/aus (G)">Raster</button>
+        <button id="btn-speed" title="Spielgeschwindigkeit (Leertaste = Pause)">1×</button>
+        <button id="btn-new" title="Neue Karte (N)">Neue Karte</button>
+      </div>
+      <div class="panel small" id="stats"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
