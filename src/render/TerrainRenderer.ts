@@ -96,16 +96,21 @@ export class TerrainRenderer {
     }
   }
 
-  private buildChunk(map: GameMap, cx: number, cy: number): Chunk {
-    const ground = new Graphics();
-    const grid = new Graphics();
-    const objects = new Graphics();
-
+  private drawGround(map: GameMap, cx: number, cy: number, ground: Graphics, grid: Graphics): void {
+    ground.clear();
+    grid.clear();
     for (const [c, r] of this.chunkTiles(map, cx, cy)) {
       const poly = tilePolygon(map, c, r);
       ground.poly(poly).fill(tileColor(map, c, r));
       grid.poly(poly, true).stroke({ width: 1, color: GRID_COLOR, alpha: 0.18 });
     }
+  }
+
+  private buildChunk(map: GameMap, cx: number, cy: number): Chunk {
+    const ground = new Graphics();
+    const grid = new Graphics();
+    const objects = new Graphics();
+    this.drawGround(map, cx, cy, ground, grid);
 
     this.groundLayer.addChild(ground);
     this.gridLayer.addChild(grid);
@@ -142,6 +147,31 @@ export class TerrainRenderer {
     if (chunk) this.drawObjects(this.map, chunk);
   }
 
+  private dirtyGround = new Set<Chunk>();
+
+  /** Eckpunkt hat neue Höhe (Planierer): alle Chunks der vier angrenzenden Felder vormerken. */
+  markHeightChanged(vx: number, vy: number): void {
+    for (const [c, r] of [
+      [vx - 1, vy - 1],
+      [vx, vy - 1],
+      [vx - 1, vy],
+      [vx, vy],
+    ]) {
+      const chunk = this.chunkGrid.get(`${Math.floor(c / CHUNK_SIZE)},${Math.floor(r / CHUNK_SIZE)}`);
+      if (chunk) this.dirtyGround.add(chunk);
+    }
+  }
+
+  /** Vorgemerkte Chunks neu zeichnen (einmal pro Bild). */
+  flushHeightChanges(): void {
+    if (!this.map) return;
+    for (const ch of this.dirtyGround) {
+      this.drawGround(this.map, ch.cx, ch.cy, ch.ground, ch.grid);
+      this.drawObjects(this.map, ch);
+    }
+    this.dirtyGround.clear();
+  }
+
   /** Blendet Chunks außerhalb des sichtbaren Bereichs aus. */
   cull(view: ViewRect): number {
     let count = 0;
@@ -163,5 +193,6 @@ export class TerrainRenderer {
     }
     this.chunks = [];
     this.chunkGrid.clear();
+    this.dirtyGround.clear();
   }
 }

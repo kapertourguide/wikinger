@@ -13,6 +13,8 @@ import { Hud } from "./ui/Hud";
 
 const MAP_SIZE = 128;
 const SPEEDS = [1, 2, 4];
+/** Im Debugmodus zusätzlich schneller vorspulen. */
+const DEBUG_SPEEDS = [1, 2, 4, 8, 16];
 
 function seedFromUrl(): number | null {
   const s = new URLSearchParams(location.search).get("seed");
@@ -61,14 +63,26 @@ async function start() {
   const randomSeed = () => Math.floor(Math.random() * 1_000_000);
   let world = createWorld(seedFromUrl() ?? randomSeed());
   const controller = new GameController(world, hud, highlight);
+  // Debugmodus: Adresse mit ?debug=1 öffnen oder Taste I (wird weiter unten eingeschaltet)
+  const debugFromUrl = new URLSearchParams(location.search).has("debug");
   controller.refresh();
 
   let speedIndex = 0;
+  const speeds = () => (controller.debug ? DEBUG_SPEEDS : SPEEDS);
+  const setDebug = (on: boolean) => {
+    controller.debug = on;
+    document.body.classList.toggle("debug", on);
+    if (speedIndex >= speeds().length) speedIndex = 0;
+    updateSpeedButton();
+    controller.refresh();
+  };
   let paused = false;
   const updateSpeedButton = () => {
-    hud.btnSpeed.textContent = paused ? "Pause" : `${SPEEDS[speedIndex]}×`;
+    hud.btnSpeed.textContent = paused ? "Pause" : `${speeds()[speedIndex]}×`;
     hud.setActive(hud.btnSpeed, paused);
   };
+
+  setDebug(debugFromUrl);
 
   const newMap = () => {
     world = createWorld(randomSeed());
@@ -84,7 +98,7 @@ async function start() {
   };
   const cycleSpeed = () => {
     if (paused) paused = false;
-    else speedIndex = (speedIndex + 1) % SPEEDS.length;
+    else speedIndex = (speedIndex + 1) % speeds().length;
     updateSpeedButton();
   };
 
@@ -101,6 +115,10 @@ async function start() {
       if (key === "g") toggleGrid();
       else if (key === "b") toggleSpots();
       else if (key === "n") newMap();
+      else if (key === "i") {
+        setDebug(!controller.debug);
+        hud.toast(controller.debug ? "Debugmodus an" : "Debugmodus aus");
+      }
       else if (key === " ") {
         paused = !paused;
         updateSpeedButton();
@@ -124,7 +142,7 @@ async function start() {
   let statsTimer = 0;
   app.ticker.add((ticker) => {
     const dt = Math.min(ticker.deltaMS, 250);
-    if (!paused) accumulator += dt * SPEEDS[speedIndex];
+    if (!paused) accumulator += dt * speeds()[speedIndex];
     let steps = 0;
     while (accumulator >= BALANCE.tickMs && steps < 40) {
       world.tick();
@@ -135,6 +153,9 @@ async function start() {
 
     for (const t of world.changedTiles) terrain.refreshObjectsAt(t.x, t.y);
     world.changedTiles.length = 0;
+    for (const v of world.changedHeights) terrain.markHeightChanged(v.x, v.y);
+    world.changedHeights.length = 0;
+    terrain.flushHeightChanges();
 
     camera.resize(app.screen.width, app.screen.height);
     input.update(dt);
@@ -153,8 +174,9 @@ async function start() {
       statsTimer = 0;
       const minutes = Math.floor(world.time / 60000);
       const seconds = Math.floor((world.time % 60000) / 1000);
+      const extra = controller.debug ? ` · ${world.settlers.size} Siedler · ${world.wares.size} Waren · ${steps} Ticks/Bild` : "";
       hud.showStats(
-        `${Math.round(ticker.FPS)} FPS · Zoom ${camera.zoom.toFixed(2)} · ${visible} Chunks · Spielzeit ${minutes}:${String(seconds).padStart(2, "0")} · Seed ${world.map.seed}`,
+        `${Math.round(ticker.FPS)} FPS · Zoom ${camera.zoom.toFixed(2)} · ${visible} Chunks · Spielzeit ${minutes}:${String(seconds).padStart(2, "0")} · Seed ${world.map.seed}${extra}`,
       );
     }
   });

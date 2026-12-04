@@ -26,13 +26,31 @@ export const WARE_COLORS: Record<WareType, number> = {
   log: 0x7a4a24,
   board: 0xe0b870,
   stone: 0xa8a8a8,
+  fish: 0x7aa6c8,
+  meat: 0xb0403a,
+  grain: 0xe2c446,
+  flour: 0xf2ede0,
+  water: 0x3f8fd8,
+  bread: 0xc0843c,
+  pig: 0xeaa2a2,
 };
 
 const JOB_COLORS: Record<Job, number> = {
   carrier: 0xcdb98e,
   builder: 0xd98a2b,
+  leveler: 0xa8743a,
   woodcutter: 0x3f7a3a,
+  forester: 0x2a5c30,
+  stonemason: 0x8c8c8c,
   sawyer: 0x8a5a30,
+  fisher: 0x3a6a9a,
+  hunter: 0x6a4a2a,
+  farmer: 0xc9a23a,
+  wellkeeper: 0x4a90d0,
+  miller: 0xe4ddcc,
+  baker: 0xf0d8a0,
+  pigbreeder: 0xc07a7a,
+  butcher: 0xa03030,
 };
 
 interface HouseStyle {
@@ -43,10 +61,21 @@ interface HouseStyle {
   roofColor: number;
 }
 
+/** Platzhalter-Häuser: Größe und Farben pro Gebäude, damit man sie auseinanderhalten kann. */
 const HOUSES: Record<BuildingType, HouseStyle> = {
   hq: { w: 27, wall: 20, roof: 24, walls: 0xb89468, roofColor: 0x8c3b2a },
-  woodcutter: { w: 17, wall: 12, roof: 13, walls: 0x9c7a50, roofColor: 0x55703c },
+  woodcutter: { w: 16, wall: 11, roof: 13, walls: 0x9c7a50, roofColor: 0x55703c },
+  forester: { w: 16, wall: 11, roof: 13, walls: 0xa08458, roofColor: 0x2f6a3a },
+  quarry: { w: 16, wall: 10, roof: 10, walls: 0x9a948a, roofColor: 0x6a5a4a },
   sawmill: { w: 22, wall: 15, roof: 16, walls: 0xa88a5e, roofColor: 0x40607e },
+  fisher: { w: 16, wall: 11, roof: 12, walls: 0x9c7a50, roofColor: 0x3a6a8a },
+  hunter: { w: 16, wall: 11, roof: 12, walls: 0x8a6a48, roofColor: 0x6a4a2a },
+  well: { w: 10, wall: 6, roof: 12, walls: 0x9a948a, roofColor: 0x7a4a2a },
+  farm: { w: 27, wall: 15, roof: 20, walls: 0xc2a070, roofColor: 0xc9a23a },
+  mill: { w: 19, wall: 24, roof: 16, walls: 0xd8c8a8, roofColor: 0x7a3a2a },
+  bakery: { w: 21, wall: 14, roof: 15, walls: 0xc8a878, roofColor: 0xa04a2a },
+  pigfarm: { w: 27, wall: 13, roof: 16, walls: 0xb08a60, roofColor: 0xb06a6a },
+  slaughterhouse: { w: 21, wall: 14, roof: 14, walls: 0xb09a80, roofColor: 0x8a2a2a },
 };
 
 function shade(color: number, f: number): number {
@@ -112,6 +141,25 @@ export function buildingShape(world: World, b: Building): Drawable {
   let cmds: DrawCmd[];
   if (b.done) {
     cmds = boxCmds(p, style, style.wall, true);
+    if (b.type === "mill") {
+      // Windmühlenflügel
+      const hx = p.x + 2;
+      const hy = p.y - style.wall - 4;
+      const a = b.paused ? 0.4 : world.time / 900;
+      for (let k = 0; k < 4; k++) {
+        const ang = a + (k * Math.PI) / 2;
+        cmds.push({ t: "line", pts: [hx, hy, hx + Math.cos(ang) * 16, hy + Math.sin(ang) * 16], width: 2.5, color: 0x5a4030 });
+      }
+    }
+    if (b.paused) {
+      // Kleines Pausenzeichen über dem Dach
+      const py = p.y - style.wall - style.roof - 10;
+      cmds.push(
+        { t: "circle", x: p.x, y: py, r: 6, fill: 0x1d1610, alpha: 0.8 },
+        { t: "poly", pts: [p.x - 3, py - 3, p.x - 1, py - 3, p.x - 1, py + 3, p.x - 3, py + 3], fill: 0xf0c060 },
+        { t: "poly", pts: [p.x + 1, py - 3, p.x + 3, py - 3, p.x + 3, py + 3, p.x + 1, py + 3], fill: 0xf0c060 },
+      );
+    }
   } else {
     const progress = world.buildProgress(b);
     const w = style.w;
@@ -177,7 +225,7 @@ export function settlerShape(world: World, s: Settler, alpha: number): Drawable 
     { t: "circle", x: p.x, y: p.y - 15 - bob, r: 3, fill: 0xf0c8a0 },
   ];
   if (s.carrying) cmds.push(...wareBlock(p.x, p.y - 21 - bob, s.carrying));
-  if (s.state === "chopping" || s.state === "working" || s.state === "building") {
+  if (s.state === "gathering" || s.state === "working" || s.state === "building" || s.state === "leveling") {
     // Arbeitsbewegung: kleines Werkzeug schwingt
     const a = Math.sin(world.time / 90) * 0.8;
     cmds.push({ t: "line", pts: [p.x + 3, p.y - 10, p.x + 3 + Math.cos(a) * 7, p.y - 10 - Math.sin(a) * 7], width: 1.5, color: 0x2a2018 });

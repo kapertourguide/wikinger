@@ -15,6 +15,8 @@ export interface PanelContent {
   actions?: PanelAction[];
   /** Text, wenn es keine Zeilen gibt. */
   hint?: string;
+  /** Zusatzbereich im Debugmodus. */
+  debug?: { rows: [string, string][]; actions: PanelAction[] };
 }
 
 /** Die HTML-Oberfläche über dem Spielfeld. Kennt keine Spiellogik, nur Inhalte. */
@@ -28,7 +30,11 @@ export class Hud {
   private readonly bannerText = $<HTMLSpanElement>("mode-text");
   private readonly toastEl = $<HTMLDivElement>("toast");
   private toastTimer = 0;
-  private lastPanelKey = "";
+  private readonly debugBox = $<HTMLDivElement>("info-debug");
+  private readonly debugRows = $<HTMLDivElement>("info-debug-rows");
+  private readonly debugActions = $<HTMLDivElement>("info-debug-actions");
+  private lastRowsKey = "";
+  private lastActionsKey = "";
 
   readonly btnZoomIn = $<HTMLButtonElement>("btn-zoom-in");
   readonly btnZoomOut = $<HTMLButtonElement>("btn-zoom-out");
@@ -45,34 +51,44 @@ export class Hud {
     document.getElementById("hud")!.addEventListener("click", (e) => {
       if (e.target instanceof HTMLButtonElement) e.target.blur();
     });
+    // Ein Klick-Handler für alle Buttons im Infofeld; die Funktion kommt aus dem aktuellen Inhalt
+    for (const box of [this.infoActions, this.debugActions]) {
+      box.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement).closest("button");
+        if (!btn || btn.disabled) return;
+        e.stopPropagation();
+        this.handlers[Number(btn.dataset.index)]?.();
+      });
+    }
   }
 
   showPanel(content: PanelContent): void {
-    // Nur neu aufbauen, wenn sich etwas geändert hat (sonst flackern Buttons beim Tippen)
-    const key = JSON.stringify([content.id, content.title, content.rows, content.hint, content.actions?.map((a) => [a.label, a.enabled])]);
-    if (key === this.lastPanelKey) return;
-    this.lastPanelKey = key;
-
-    this.infoTitle.textContent = content.title;
-    if (content.rows.length === 0) {
-      this.infoRows.textContent = content.hint ?? "";
-    } else {
-      this.infoRows.replaceChildren(...content.rows.map(([k, v]) => row(k, v)));
+    // Zeilen und Buttons getrennt nur bei Änderung neu aufbauen:
+    // Zahlen dürfen sich laufend ändern, Buttons sollen beim Antippen nicht verschwinden
+    const rowsKey = JSON.stringify([content.id, content.title, content.rows, content.hint, content.debug?.rows]);
+    if (rowsKey !== this.lastRowsKey) {
+      this.lastRowsKey = rowsKey;
+      this.infoTitle.textContent = content.title;
+      if (content.rows.length === 0) this.infoRows.textContent = content.hint ?? "";
+      else this.infoRows.replaceChildren(...content.rows.map(([k, v]) => row(k, v)));
+      this.debugBox.classList.toggle("hidden", !content.debug);
+      if (content.debug) this.debugRows.replaceChildren(...content.debug.rows.map(([k, v]) => row(k, v)));
     }
-    this.infoActions.replaceChildren(
-      ...(content.actions ?? []).map((a) => {
-        const btn = document.createElement("button");
-        btn.textContent = a.label;
-        btn.disabled = a.enabled === false;
-        if (a.danger) btn.className = "danger";
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          a.onClick();
-        });
-        return btn;
-      }),
-    );
+    const label = (a: PanelAction) => [a.label, a.enabled, a.danger];
+    const actionsKey = JSON.stringify([content.id, content.actions?.map(label), content.debug?.actions.map(label)]);
+    if (actionsKey !== this.lastActionsKey) {
+      this.lastActionsKey = actionsKey;
+      this.infoActions.replaceChildren(...(content.actions ?? []).map(button));
+      this.debugActions.replaceChildren(...(content.debug?.actions ?? []).map(button));
+    }
+    // Die Klick-Funktionen immer aktualisieren, auch wenn die Buttons bleiben
+    this.handlers = [...(content.actions ?? []), ...(content.debug?.actions ?? [])].map((a) => a.onClick);
+    [...this.infoActions.children, ...this.debugActions.children].forEach((btn, i) => {
+      (btn as HTMLButtonElement).dataset.index = String(i);
+    });
   }
+
+  private handlers: (() => void)[] = [];
 
   /** Lageranzeige; auf dem Handy eingeklappt, Antippen des Titels klappt sie auf und zu. */
   showStock(title: string, rows: [string, string][]): void {
@@ -107,6 +123,14 @@ export class Hud {
   setActive(btn: HTMLButtonElement, active: boolean): void {
     btn.classList.toggle("active", active);
   }
+}
+
+function button(a: PanelAction): HTMLButtonElement {
+  const btn = document.createElement("button");
+  btn.textContent = a.label;
+  btn.disabled = a.enabled === false;
+  if (a.danger) btn.className = "danger";
+  return btn;
 }
 
 function row(k: string, v: string): HTMLDivElement {

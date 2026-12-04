@@ -1,11 +1,41 @@
 import type { Point } from "../core/iso";
 import { OBJECT_NAMES, RESOURCE_NAMES, TERRAIN_NAMES, Terrain } from "../core/types";
-import { BUILDINGS, JOB_TOOLS, PLAYER_BUILDINGS, STOCK_NAMES, type StockType } from "../core/world/defs";
-import type { Building, Flag, Segment, World } from "../core/world/World";
+import {
+  BUILDINGS,
+  JOB_TOOLS,
+  PLAYER_BUILDINGS,
+  STOCK_NAMES,
+  TOOL_TYPES,
+  WARE_TYPES,
+  type OutdoorKind,
+  type StockType,
+} from "../core/world/defs";
+import type { Building, Flag, Segment, SettlerState, World } from "../core/world/World";
 import type { TileHighlight } from "../render/TileHighlight";
 import type { Hud, PanelAction, PanelContent } from "../ui/Hud";
+import { buildingDebug, flagDebug, globalDebug, roadDebug, tileDebug } from "./debugPanels";
 
 /** Straßenbau: `pending` ist das angetippte Ziel, das noch bestätigt werden muss (Touch). */
+/** Was ein Arbeiter draußen gerade tut, fürs Infofeld. */
+const GATHER_TEXT: Record<OutdoorKind, string> = {
+  woodcutter: "fällt einen Baum",
+  forester: "pflanzt einen Baum",
+  quarry: "haut Steine",
+  fisher: "angelt",
+  hunter: "jagt",
+  farmer: "arbeitet auf dem Feld",
+};
+
+const WORKER_TEXT: Partial<Record<SettlerState, string>> = {
+  "to-work": "Arbeiter unterwegs",
+  home: "bereit",
+  "to-target": "geht zur Arbeit",
+  "to-home": "kommt zurück",
+  working: "arbeitet",
+  "to-flag": "bringt Ware zur Flagge",
+  "from-flag": "bringt Ware zur Flagge",
+};
+
 type Mode = { kind: "normal" } | { kind: "road"; from: number; pending: Point | null };
 
 const ROAD_HINT = "Straße bauen: Ziel antippen (Flagge oder freies Feld)";
@@ -16,6 +46,8 @@ const ROAD_HINT = "Straße bauen: Ziel antippen (Flagge oder freies Feld)";
  */
 export class GameController {
   private mode: Mode = { kind: "normal" };
+  /** Entwickler-Diagnose: zeigt im Infofeld, warum auf einem Feld nichts gebaut werden kann. */
+  debug = false;
   private selected: Point | null = null;
   private hover: Point | null = null;
 
@@ -162,20 +194,37 @@ export class GameController {
   refresh(): void {
     const tile = this.selected ?? this.hover;
     if (!tile) {
-      this.hud.showPanel({ id: "none", title: "Feld", rows: [], hint: "Tippe oder klicke auf ein Feld" });
+      this.hud.showPanel({
+        id: "none",
+        title: this.debug ? "Debug: Überblick" : "Feld",
+        rows: [],
+        hint: "Tippe oder klicke auf ein Feld",
+        debug: this.debug ? globalDebug(this.world, (fn) => this.act(fn)) : undefined,
+      });
     } else {
       this.hud.showPanel(this.panelFor(tile, this.selected !== null));
     }
+    this.showWorkArea();
     this.showStock();
+  }
+
+  /** Debug: Arbeitsradius des ausgewählten Gebäudes auf der Karte zeigen. */
+  private showWorkArea(): void {
+    const t = this.selected;
+    const bid = this.debug && t ? this.world.buildingIdAt(t.x, t.y) : -1;
+    const b = bid >= 0 ? this.world.buildings.get(bid)! : null;
+    const r = b ? this.world.workRadius(b) : 0;
+    this.highlight.setArea(this.world.map, b && r ? { x: b.x, y: b.y } : null, r);
   }
 
   private showStock(): void {
     const hq = this.world.hq;
-    const order: StockType[] = ["log", "board", "stone", "axe", "saw", "hammer"];
-    this.hud.showStock(
-      "Langhaus",
-      order.map((t) => [STOCK_NAMES[t], String(hq.stock[t])]),
-    );
+    // Bretter und Steine immer zeigen, sonst nur, was da ist
+    const wares = WARE_TYPES.filter((t) => t === "board" || t === "stone" || hq.stock[t] > 0);
+    const tools = TOOL_TYPES.filter((t) => hq.stock[t] > 0);
+    const rows: [string, string][] = wares.map((t) => [STOCK_NAMES[t], String(hq.stock[t])]);
+    if (tools.length) rows.push(["Werkzeug", tools.map((t) => `${hq.stock[t]} ${STOCK_NAMES[t]}`).join(", ")]);
+    this.hud.showStock("Langhaus", rows);
   }
 
   private flagForTile(t: Point): Flag | null {
@@ -190,12 +239,32 @@ export class GameController {
   private panelFor(t: Point, withActions: boolean): PanelContent {
     const w = this.world;
     const bid = w.buildingIdAt(t.x, t.y);
+    const act = (fn: () => unknown) => this.act(fn);
     let content: PanelContent;
-    if (bid >= 0) content = this.buildingPanel(w.buildings.get(bid)!);
-    else if (w.flagIdAt(t.x, t.y) >= 0) content = this.flagPanel(w.flags.get(w.flagIdAt(t.x, t.y))!);
-    else if (w.segmentIdAt(t.x, t.y) >= 0) content = this.roadPanel(w.segments.get(w.segmentIdAt(t.x, t.y))!, t);
-    else content = this.terrainPanel(t);
-    if (!withActions) content.actions = [];
+    if (bid >= 0) {
+      const b = w.buildings.get(bid)!;
+      content = this.buildingPanel(b);
+      if (this.debug) content.debug = buildingDebug(w, b, act);
+    } else if (w.flagIdAt(t.x, t.y) >= 0) {
+      const f = w.flags.get(w.flagIdAt(t.x, t.y))!;
+      content = this.flagPanel(f);
+      if (this.debug) content.debug = flagDebug(w, f);
+    } else if (w.segmentIdAt(t.x, t.y) >= 0) {
+      const seg = w.segments.get(w.segmentIdAt(t.x, t.y))!;
+      content = this.roadPanel(seg, t);
+      if (this.debug) {
+        const d = roadDebug(w, seg);
+        d.rows.push(...this.diagnoseRows(t).slice(1, 2));
+        content.debug = d;
+      }
+    } else {
+      content = this.terrainPanel(t);
+      if (this.debug) content.debug = { rows: [...this.diagnoseRows(t), ...tileDebug(w, t)], actions: [] };
+    }
+    if (!withActions) {
+      content.actions = [];
+      if (content.debug) content.debug.actions = [];
+    }
     return content;
   }
 
@@ -224,29 +293,51 @@ export class GameController {
 
     const connected = w.isConnected(b);
     if (!b.done) {
-      rows.push(["Zustand", connected ? `Baustelle ${Math.round(w.buildProgress(b) * 100)} %` : "Keine Straße zum Langhaus"]);
+      const leveler = b.leveler !== null ? w.settlers.get(b.leveler) : undefined;
+      let siteState: string;
+      if (!connected) siteState = "Keine Straße zum Langhaus";
+      else if (!b.leveled && leveler) siteState = leveler.state === "to-level" ? "Planierer unterwegs" : "wird planiert";
+      else if (!b.leveled) siteState = w.hq.stock.shovel > 0 ? "wartet auf Planierer" : "wartet auf Planierer (keine Schaufel im Lager)";
+      else siteState = `Baustelle ${Math.round(w.buildProgress(b) * 100)} %`;
+      rows.push(["Zustand", siteState]);
       for (const [type, n] of Object.entries(def.cost)) {
         rows.push([STOCK_NAMES[type as StockType], `${b.delivered[type as keyof typeof b.delivered]} / ${n}`]);
       }
       const builder = b.builder !== null ? w.settlers.get(b.builder) : undefined;
       rows.push([
         "Bauarbeiter",
-        builder ? (builder.state === "to-site" ? "unterwegs" : "baut") : w.hq.stock.hammer > 0 ? "wird geschickt" : "kein Hammer im Lager",
+        builder
+          ? builder.state === "to-site"
+            ? "unterwegs"
+            : b.leveled
+              ? "baut"
+              : "wartet aufs Planieren"
+          : w.hq.stock.hammer > 0
+            ? "wird geschickt"
+            : "kein Hammer im Lager",
       ]);
     } else {
       const job = def.job!;
       const worker = b.worker !== null ? w.settlers.get(b.worker) : undefined;
       const tool = JOB_TOOLS[job];
       let state: string;
-      if (worker) state = worker.state === "to-work" ? "Arbeiter unterwegs" : "in Betrieb";
+      if (worker && b.settings.stopped) state = "angehalten";
+      else if (worker && b.paused) state = "pausiert: Lager voll";
+      else if (worker && worker.state === "gathering" && def.outdoor) state = GATHER_TEXT[def.outdoor.kind];
+      else if (worker) state = WORKER_TEXT[worker.state] ?? "in Betrieb";
       else if (!connected) state = "Keine Straße zum Langhaus";
       else if (tool && w.hq.stock[tool] <= 0) state = `${STOCK_NAMES[tool]} fehlen im Lager`;
       else state = "Arbeiter wird geschickt";
       rows.push(["Zustand", state]);
+      rows.push(["Aufgabe", def.info]);
       for (const [type, n] of Object.entries(def.inputs)) {
         rows.push([STOCK_NAMES[type as StockType], `${b.stock[type as StockType]} / ${n}`]);
       }
       if (b.output.length) rows.push(["Fertig zum Abholen", String(b.output.length)]);
+      actions.push({
+        label: b.settings.stopped ? "Produktion fortsetzen" : "Produktion anhalten",
+        onClick: this.act(() => (b.settings.stopped = !b.settings.stopped)),
+      });
     }
     actions.push({ label: "Abreißen", danger: true, onClick: this.act(() => this.demolishBuilding(b.id)) });
     return { id: `b${b.id}`, title: b.done ? def.name : `${def.name} (Baustelle)`, rows, actions };
@@ -310,6 +401,24 @@ export class GameController {
     };
   }
 
+  /** Diagnose: Eckhöhen und für Flagge und jede Gebäudegröße, ob es geht und warum nicht. */
+  private diagnoseRows(t: Point): [string, string][] {
+    const w = this.world;
+    const [ht, hr, hb, hl] = w.map.tileCorners(t.x, t.y);
+    const verdict = (why: string[], ok: boolean) => (ok ? "✓ möglich" : `✗ ${why.join("; ")}`);
+    const check = (label: string, fn: (why: string[]) => boolean): [string, string] => {
+      const why: string[] = [];
+      return [label, verdict(why, fn(why))];
+    };
+    return [
+      ["Ecken o/r/u/l", `${ht} / ${hr} / ${hb} / ${hl}`],
+      check("Flagge", (why) => w.canPlaceFlag(t.x, t.y, why)),
+      check("Klein", (why) => w.canPlaceBuilding("woodcutter", t.x, t.y, why)),
+      check("Mittel", (why) => w.canPlaceBuilding("sawmill", t.x, t.y, why)),
+      check("Groß", (why) => w.canPlaceBuilding("farm", t.x, t.y, why)),
+    ];
+  }
+
   private terrainPanel(t: Point): PanelContent {
     const w = this.world;
     const m = w.map;
@@ -343,7 +452,7 @@ export class GameController {
       });
     }
     if (w.canPlaceFlag(t.x, t.y)) actions.push({ label: "Flagge", onClick: this.act(() => w.placeFlag(t.x, t.y)) });
-    if (!actions.length) rows.push(["Bauen", "hier nicht möglich"]);
+    if (!actions.length && !this.debug) rows.push(["Bauen", "hier nicht möglich"]);
     return { id: `t${t.x},${t.y}`, title: "Feld", rows, actions };
   }
 }

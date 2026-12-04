@@ -180,6 +180,68 @@ body {
   cursor: pointer;
 }
 
+/* ------------------------------------------------------------------ Debug */
+
+#info {
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+#info-debug {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #7a9ad0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#info-debug .debug-title {
+  color: #8fb0e8;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#info-debug .row span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+#info-debug-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+#info-debug-actions:empty {
+  display: none;
+}
+
+#info-debug-actions button {
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: #e8eefa;
+  background: #2a3a58;
+  border: 1px solid #5a7ab0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#info-debug-actions button:active {
+  background: #3a5080;
+}
+
+#info-debug-actions button:disabled {
+  opacity: 0.4;
+}
+
+body.debug #stats {
+  border-color: #5a7ab0;
+}
+
 /* ------------------------------------------------------------------ Handy */
 /*
  * Schmale Bildschirme: alles an die Ränder, nichts übereinander.
@@ -320,4 +382,24 @@ body {
     transform: none;
     flex-wrap: wrap;
   }
+}
+
+/* Debug: Infofeld breiter, Lageranzeige nicht unendlich breit */
+body.debug #info {
+  max-width: 400px;
+}
+
+#stock {
+  max-width: 280px;
+}
+
+@media (max-width: 700px) {
+  body.debug #info {
+    max-width: none;
+    max-height: 45vh;
+  }
+}
+
+.row .label {
+  white-space: nowrap;
 }

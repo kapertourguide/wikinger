@@ -8,11 +8,12 @@ import { groundPoint } from "./worldShapes";
 export class TileHighlight {
   readonly view = new Container();
   private readonly preview = new Graphics();
+  private readonly area = new Graphics();
   private readonly hover = new Graphics();
   private readonly selected = new Graphics();
 
   constructor() {
-    this.view.addChild(this.preview, this.hover, this.selected);
+    this.view.addChild(this.area, this.preview, this.hover, this.selected);
   }
 
   setHover(map: GameMap, tile: Point | null): void {
@@ -27,6 +28,21 @@ export class TileHighlight {
     const poly = tilePolygon(map, tile.x, tile.y);
     this.selected.poly(poly).fill({ color: 0xf0c060, alpha: 0.25 });
     this.selected.poly(poly, true).stroke({ width: 2.5, color: 0xf0c060, alpha: 1 });
+  }
+
+  /** Debug: Felder im Umkreis (Arbeitsradius eines Gebäudes) leicht einfärben. */
+  setArea(map: GameMap, center: Point | null, radius: number): void {
+    this.area.clear();
+    if (!center || radius <= 0) return;
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        if (dx * dx + dy * dy > radius * radius) continue;
+        const x = center.x + dx;
+        const y = center.y + dy;
+        if (!map.inBounds(x, y)) continue;
+        this.area.poly(tilePolygon(map, x, y)).fill({ color: 0x5a8aff, alpha: 0.16 });
+      }
+    }
   }
 
   /** Vorschau einer geplanten Straße; rot, wenn kein Weg möglich ist. */

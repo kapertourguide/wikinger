@@ -1,13 +1,20 @@
+import { MAX_SLOPE_LARGE, MAX_SLOPE_MEDIUM, MAX_SLOPE_SMALL } from "../constants";
 import type { GameMap } from "../GameMap";
-import { BuildSize, MapObject, Terrain } from "../types";
+import { BuildSize, MapObject, OBJECT_NAMES, TERRAIN_NAMES, Terrain } from "../types";
+import { Random } from "../random";
 import {
   BALANCE,
   BUILDINGS,
   JOB_TOOLS,
+  OUTDOOR_OUTPUT,
   START_STOCK,
+  STOCK_TARGET,
+  TOOL_TYPES,
+  WARE_PRIORITY,
   WARE_TYPES,
   type BuildingType,
   type Job,
+  type OutdoorKind,
   type StockType,
   type WareType,
 } from "./defs";
@@ -38,6 +45,20 @@ export interface Segment {
   carrier: number | null;
 }
 
+/** Einstellungen pro Gebäude. „Angehalten“ ist eine normale Spielfunktion, der Rest dient dem Debuggen. */
+export interface BuildingSettings {
+  /** Produktion vom Spieler angehalten. */
+  stopped: boolean;
+  /** Faktor auf Arbeits- und Pausenzeiten (0,5 = doppelt so schnell). */
+  timeFactor: number;
+  /** Zusätzliche Felder Suchradius für Arbeit draußen (kann negativ sein). */
+  radiusBonus: number;
+  /** Lagerziel nicht beachten: produziert immer weiter. */
+  ignoreStockTarget: boolean;
+}
+
+export const DEFAULT_SETTINGS: BuildingSettings = { stopped: false, timeFactor: 1, radiusBonus: 0, ignoreStockTarget: false };
+
 export interface Building {
   id: number;
   type: BuildingType;
@@ -53,6 +74,14 @@ export interface Building {
   stock: Record<StockType, number>;
   /** Fertige Waren, die noch zur Flagge gebracht werden müssen. */
   output: WareType[];
+  /** Pausiert, weil niemand die Ware braucht und das Lager voll ist. */
+  paused: boolean;
+  settings: BuildingSettings;
+  /** Baustelle eingeebnet (kleine Gebäude und ebene Felder: von Anfang an). */
+  leveled: boolean;
+  /** Zielhöhe des Planierers, sobald er begonnen hat. */
+  levelTarget: number | null;
+  leveler: number | null;
   builder: number | null;
   worker: number | null;
 }
@@ -77,11 +106,13 @@ export type SettlerState =
   | "carrying"
   | "to-site"
   | "building"
+  | "to-level"
+  | "leveling"
   | "returning"
   | "to-work"
   | "home"
-  | "to-tree"
-  | "chopping"
+  | "to-target"
+  | "gathering"
   | "to-home"
   | "working"
   | "to-flag"
@@ -106,12 +137,15 @@ export interface Settler {
   building: number | null;
   ware: number | null;
   carrying: WareType | null;
-  tree: Tile | null;
+  /** Ziel draußen (Baum, Felsen, Feld, Angelplatz …), für andere reserviert. */
+  target: Tile | null;
 }
 
 const center = (t: Tile): Pos => ({ x: t.x + 0.5, y: t.y + 0.5 });
-const emptyWares = (): Record<WareType, number> => ({ log: 0, board: 0, stone: 0 });
-const emptyStock = (): Record<StockType, number> => ({ log: 0, board: 0, stone: 0, axe: 0, saw: 0, hammer: 0 });
+const emptyWares = (): Record<WareType, number> =>
+  Object.fromEntries(WARE_TYPES.map((t) => [t, 0])) as Record<WareType, number>;
+const emptyStock = (): Record<StockType, number> =>
+  Object.fromEntries([...WARE_TYPES, ...TOOL_TYPES].map((t) => [t, 0])) as Record<StockType, number>;
 
 /**
  * Die Spielwelt eines Spielers: Flaggen, Straßen, Gebäude, Siedler und Waren.
@@ -132,19 +166,30 @@ export class World {
   staticDirty = true;
   /** Felder, deren Objekt sich geändert hat (z. B. gefällter Baum). */
   changedTiles: Tile[] = [];
+  /** Eckpunkte, deren Höhe sich geändert hat (Planierer). Die Darstellung baut das Gelände dort neu. */
+  changedHeights: Tile[] = [];
   readonly produced: Record<WareType, number> = emptyWares();
 
   hqId = -1;
   time = 0;
   private nextId = 1;
   private economyTimer = 0;
-  private reservedTrees = new Set<number>();
+  /** Ziele draußen, zu denen schon jemand unterwegs ist. */
+  private reservedTiles = new Set<number>();
+  /** Wachsende Setzlinge und Felder: Feldindex → verbleibende Zeit in ms. */
+  private readonly growth = new Map<number, number>();
+  /** Verbleibende Steine pro angebrochenem Felsen. */
+  private readonly rockStones = new Map<number, number>();
+  private readonly rng: Random;
+  /** Wird eine Ware gerade gebraucht (von einem Betrieb oder fürs Lagerziel)? Jede Wirtschaftsrunde neu berechnet. */
+  private wanted: Record<WareType, boolean> = Object.fromEntries(WARE_TYPES.map((t) => [t, true])) as Record<WareType, boolean>;
 
   constructor(readonly map: GameMap) {
     const n = map.width * map.height;
     this.flagAt = new Int32Array(n).fill(-1);
     this.roadAt = new Int32Array(n).fill(-1);
     this.buildingAt = new Int32Array(n).fill(-1);
+    this.rng = new Random(map.seed ^ 0x5bd1e995);
   }
 
   /** Neue Welt mit Langhaus möglichst nahe der Kartenmitte. */
@@ -171,6 +216,7 @@ export class World {
     if (!hq) throw new Error("Langhaus kann hier nicht stehen");
     hq.stock = { ...START_STOCK };
     this.hqId = hq.id;
+    this.levelInstant(hq);
     // Startgebiet freiräumen, damit Platz für die ersten Straßen und Gebäude ist
     for (let dy = -3; dy <= 3; dy++) {
       for (let dx = -3; dx <= 3; dx++) {
@@ -226,6 +272,74 @@ export class World {
     return BuildSize.None;
   }
 
+  /** Suchradius für Arbeit draußen, inklusive Einstellung. 0 = keine Arbeit draußen. */
+  workRadius(b: Building): number {
+    const o = BUILDINGS[b.type].outdoor;
+    return o ? Math.max(1, o.radius + b.settings.radiusBonus) : 0;
+  }
+
+  /** Wird diese Ware gerade gebraucht (von einem Betrieb oder fürs Lagerziel)? */
+  isWanted(type: WareType): boolean {
+    return this.wanted[type];
+  }
+
+  /** Waren, die gerade zu diesem Gebäude unterwegs sind. */
+  incomingWares(b: Building): Record<WareType, number> {
+    const rec = emptyWares();
+    for (const w of this.wares.values()) if (w.dest === b.id) rec[w.type]++;
+    return rec;
+  }
+
+  /** Debug: verbleibende Wachstumszeit eines Setzlings oder Felds in ms (null = wächst nicht). */
+  growthLeft(x: number, y: number): number | null {
+    return this.growth.get(this.idx(x, y)) ?? null;
+  }
+
+  /** Debug: verbleibende Steine eines Felsens. */
+  stonesLeft(x: number, y: number): number {
+    return this.rockStones.get(this.idx(x, y)) ?? BALANCE.stonesPerRock;
+  }
+
+  /** Debug: ist dieses Feld als Arbeitsziel reserviert? */
+  isReserved(x: number, y: number): boolean {
+    return this.reservedTiles.has(this.idx(x, y));
+  }
+
+  // ---------------------------------------------------------------- Debug-Befehle
+
+  /** Debug: Baustelle sofort fertigstellen (Baustoffe gelten als geliefert). */
+  debugFinish(b: Building): void {
+    if (b.done) return;
+    const def = BUILDINGS[b.type];
+    for (const [t, n] of Object.entries(def.cost) as [WareType, number][]) b.delivered[t] = n;
+    b.used = this.totalCost(b.type);
+    b.buildTimer = 0;
+    this.levelInstant(b);
+    const leveler = b.leveler !== null ? this.settlers.get(b.leveler) : undefined;
+    if (leveler) this.removeSettler(leveler, true);
+    b.done = true;
+    this.staticDirty = true;
+    // Unterwegs befindliche Baustoffe gehen jetzt ins Lager
+    for (const w of this.wares.values()) if (w.dest === b.id) w.dest = null;
+    const builder = b.builder !== null ? this.settlers.get(b.builder) : undefined;
+    b.builder = null;
+    if (builder) this.sendHome(builder);
+  }
+
+  /** Debug: Waren direkt ins Lager eines Gebäudes legen (bei Baustellen als geliefert). */
+  debugAddStock(b: Building, type: StockType, n: number): void {
+    if (!b.done && b.type !== "hq" && (WARE_TYPES as string[]).includes(type)) b.delivered[type as WareType] += n;
+    else b.stock[type] = Math.max(0, b.stock[type] + n);
+  }
+
+  /** Debug: Langhaus mit Baustoffen und Werkzeug auffüllen. */
+  debugFillHQ(): void {
+    const hq = this.hq;
+    hq.stock.board += 30;
+    hq.stock.stone += 30;
+    for (const t of TOOL_TYPES) hq.stock[t] += 5;
+  }
+
   isConnected(b: Building): boolean {
     return this.routeFlags(this.hq.flag, b.flag) !== null;
   }
@@ -236,25 +350,43 @@ export class World {
 
   // ---------------------------------------------------------------- Flaggen
 
-  canPlaceFlag(x: number, y: number): boolean {
+  /**
+   * Darf hier eine Flagge stehen? Mit `why` werden alle Gründe dagegen gesammelt (für die Diagnose),
+   * ohne `why` bricht die Prüfung beim ersten Grund ab (schnell, für das Spiel).
+   */
+  canPlaceFlag(x: number, y: number, why?: string[]): boolean {
     const m = this.map;
-    if (!m.inBounds(x, y)) return false;
+    if (!m.inBounds(x, y)) {
+      why?.push("außerhalb der Karte");
+      return false;
+    }
+    let ok = true;
+    const fail = (reason: string) => {
+      ok = false;
+      why?.push(reason);
+      return !why; // true = sofort abbrechen
+    };
     const t = m.getTerrain(x, y);
-    if (t === Terrain.Water || t === Terrain.Swamp) return false;
-    if (m.getObject(x, y) !== MapObject.None) return false;
+    if ((t === Terrain.Water || t === Terrain.Swamp) && fail(`Gelände: ${TERRAIN_NAMES[t]}`)) return false;
+    const obj = m.getObject(x, y);
+    if (obj !== MapObject.None && fail(`${OBJECT_NAMES[obj]} im Weg`)) return false;
     const i = this.idx(x, y);
-    if (this.buildingAt[i] >= 0 || this.flagAt[i] >= 0) return false;
+    if (this.buildingAt[i] >= 0 && fail("hier steht ein Gebäude")) return false;
+    if (this.flagAt[i] >= 0 && fail("hier steht schon eine Flagge")) return false;
     // Flaggen brauchen Abstand: kein Nachbarfeld (auch diagonal) darf eine Flagge haben
-    for (let dy = -1; dy <= 1; dy++)
-      for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && this.flagIdAt(x + dx, y + dy) >= 0) return false;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if ((dx || dy) && this.flagIdAt(x + dx, y + dy) >= 0 && fail(`Flagge auf dem Nachbarfeld ${x + dx} / ${y + dy}`)) return false;
+      }
+    }
     // Auf einer Straße muss die Flagge mindestens zwei Felder von den Enden entfernt sein
     const segId = this.roadAt[i];
     if (segId >= 0) {
       const seg = this.segments.get(segId)!;
       const k = seg.path.findIndex((p) => p.x === x && p.y === y);
-      if (k < 2 || k > seg.path.length - 3) return false;
+      if ((k < 2 || k > seg.path.length - 3) && fail(`zu nah am Straßenende (Feld ${k} von ${seg.path.length - 1})`)) return false;
     }
-    return true;
+    return ok;
   }
 
   placeFlag(x: number, y: number): Flag | null {
@@ -405,20 +537,60 @@ export class World {
 
   // ---------------------------------------------------------------- Gebäude
 
-  canPlaceBuilding(type: BuildingType, x: number, y: number): boolean {
+  /** Darf dieses Gebäude hier stehen? `why` sammelt alle Gründe dagegen, wie bei `canPlaceFlag`. */
+  canPlaceBuilding(type: BuildingType, x: number, y: number, why?: string[]): boolean {
     const m = this.map;
-    if (!m.inBounds(x, y)) return false;
+    if (!m.inBounds(x, y)) {
+      why?.push("außerhalb der Karte");
+      return false;
+    }
+    let ok = true;
+    const fail = (reason: string) => {
+      ok = false;
+      why?.push(reason);
+      return !why;
+    };
+    const need = BUILDINGS[type].size;
     const size = m.buildSize(x, y);
-    if (size === BuildSize.Mine || size < BUILDINGS[type].size) return false;
+    if (size === BuildSize.Mine || size < need) {
+      if (fail(this.sizeProblem(x, y, need))) return false;
+    }
     const i = this.idx(x, y);
-    if (this.flagAt[i] >= 0 || this.roadAt[i] >= 0 || this.buildingAt[i] >= 0) return false;
+    if (this.flagAt[i] >= 0 && fail("hier steht eine Flagge")) return false;
+    if (this.roadAt[i] >= 0 && fail("hier verläuft eine Straße")) return false;
+    if (this.buildingAt[i] >= 0 && fail("hier steht schon ein Gebäude")) return false;
     // Jedes Gebäude hat seine Flagge vorne rechts (ein Feld weiter in x-Richtung)
     const fx = x + 1;
     const fy = y;
-    if (!m.inBounds(fx, fy)) return false;
+    if (!m.inBounds(fx, fy)) {
+      fail("kein Platz für die Flagge (Kartenrand)");
+      return false;
+    }
     const existing = this.flagIdAt(fx, fy);
-    if (existing >= 0) return this.flags.get(existing)!.building === null;
-    return this.canPlaceFlag(fx, fy);
+    if (existing >= 0) {
+      if (this.flags.get(existing)!.building !== null && fail(`Flagge auf ${fx} / ${fy} gehört schon zu einem Gebäude`)) return false;
+    } else {
+      const flagWhy: string[] | undefined = why ? [] : undefined;
+      if (!this.canPlaceFlag(fx, fy, flagWhy)) {
+        if (!why) return false;
+        ok = false;
+        for (const r of flagWhy!) why.push(`Flaggenplatz ${fx} / ${fy}: ${r}`);
+      }
+    }
+    return ok;
+  }
+
+  /** Warum das Gelände für diese Größe nicht reicht (Spiegel der Regeln in `GameMap.buildSize`). */
+  private sizeProblem(x: number, y: number, need: BuildSize): string {
+    const m = this.map;
+    const t = m.getTerrain(x, y);
+    if (t === Terrain.Water || t === Terrain.Swamp) return `Gelände: ${TERRAIN_NAMES[t]}`;
+    const obj = m.getObject(x, y);
+    if (obj !== MapObject.None) return `${OBJECT_NAMES[obj]} im Weg`;
+    if (t === Terrain.Mountain) return "Berg: hier gehen nur Minen und Flaggen";
+    const slope = m.tileSlope(x, y);
+    const max = need === BuildSize.Large ? MAX_SLOPE_LARGE : need === BuildSize.Medium ? MAX_SLOPE_MEDIUM : MAX_SLOPE_SMALL;
+    return `zu steil: Neigung ${slope}, erlaubt höchstens ${max}`;
   }
 
   placeBuilding(type: BuildingType, x: number, y: number, done = false): Building | null {
@@ -441,6 +613,11 @@ export class World {
       buildTimer: 0,
       stock: emptyStock(),
       output: [],
+      paused: false,
+      settings: { ...DEFAULT_SETTINGS },
+      leveled: done || BUILDINGS[type].size === BuildSize.Small || this.map.tileSlope(x, y) === 0,
+      levelTarget: null,
+      leveler: null,
       builder: null,
       worker: null,
     };
@@ -454,7 +631,7 @@ export class World {
   removeBuilding(id: number): boolean {
     const b = this.buildings.get(id);
     if (!b || id === this.hqId) return false;
-    for (const sid of [b.builder, b.worker]) {
+    for (const sid of [b.leveler, b.builder, b.worker]) {
       const s = sid !== null ? this.settlers.get(sid) : undefined;
       if (s) this.removeSettler(s, true);
     }
@@ -618,6 +795,7 @@ export class World {
     this.time += dt;
     this.economyTimer += dt;
     if (this.economyTimer >= BALANCE.economyIntervalMs) {
+      this.grow(this.economyTimer);
       this.economyTimer = 0;
       this.economy();
     }
@@ -632,6 +810,7 @@ export class World {
 
     for (const b of this.buildings.values()) {
       if (b.type === "hq") continue;
+      if (!b.done && !b.leveled && b.leveler === null) this.spawnWorker(b, "leveler");
       if (!b.done && b.builder === null) this.spawnWorker(b, "builder");
       const job = BUILDINGS[b.type].job;
       if (b.done && job && b.worker === null) this.spawnWorker(b, job);
@@ -650,19 +829,23 @@ export class World {
       if (b.type === "hq") continue;
       const def = BUILDINGS[b.type];
       const inc = incoming.get(b.id) ?? emptyWares();
+      // Entfernungen im Straßennetz ab der Gebäudeflagge, nur einmal pro Gebäude berechnet
+      let dist: Map<number, number> | null = null;
       for (const type of WARE_TYPES) {
         let want = b.done
           ? (def.inputs[type] ?? 0) - b.stock[type] - inc[type]
           : (def.cost[type] ?? 0) - b.delivered[type] - inc[type];
+        if (want <= 0) continue;
+        dist ??= this.flagDistances(b.flag);
+        if (!dist.has(hq.flag)) break; // nicht angeschlossen
         while (want > 0) {
-          const free = this.findFreeWare(type, b);
+          const free = this.findFreeWare(type, dist);
           if (free) {
             free.dest = b.id;
-            this.rerouteWares();
             want--;
             continue;
           }
-          if (hq.stock[type] > 0 && hqFlag.wares.length < BALANCE.flagCapacity && this.isConnected(b)) {
+          if (hq.stock[type] > 0 && hqFlag.wares.length < BALANCE.flagCapacity) {
             hq.stock[type]--;
             this.placeWareAtFlag(this.newWare(type, b.id), hq.flag);
             want--;
@@ -673,23 +856,73 @@ export class World {
       }
     }
 
+    // Lagerziel: Ware gebraucht, wenn ein Betrieb noch Bedarf hat oder das Lager unter dem Ziel liegt
+    const openDemand = emptyWares();
+    const toStore = emptyWares();
+    for (const b of this.buildings.values()) {
+      if (b.type === "hq") continue;
+      const def = BUILDINGS[b.type];
+      const inc = incoming.get(b.id) ?? emptyWares();
+      for (const type of WARE_TYPES) {
+        const need = b.done ? (def.inputs[type] ?? 0) - b.stock[type] - inc[type] : (def.cost[type] ?? 0) - b.delivered[type] - inc[type];
+        if (need > 0) openDemand[type] += need;
+      }
+    }
+    for (const w of this.wares.values()) if (w.dest === null || w.dest === hq.id) toStore[w.type]++;
+    for (const type of WARE_TYPES) {
+      this.wanted[type] = openDemand[type] > 0 || hq.stock[type] + toStore[type] < STOCK_TARGET[type];
+    }
+
     // Was niemand braucht, geht ins Lager
+    const toHq = this.flagDistances(hq.flag);
     for (const w of this.wares.values()) {
-      if (w.dest === null && w.flag !== null && this.routeFlags(w.flag, hq.flag) !== null) w.dest = hq.id;
+      if (w.dest === null && w.flag !== null && toHq.has(w.flag)) w.dest = hq.id;
     }
     this.rerouteWares();
   }
 
-  private findFreeWare(type: WareType, b: Building): Ware | null {
+  /** Entfernung (in Feldern entlang der Straßen) von einer Flagge zu allen erreichbaren Flaggen. */
+  flagDistances(from: number): Map<number, number> {
+    const dist = new Map<number, number>([[from, 0]]);
+    const open = new Set<number>([from]);
+    const done = new Set<number>();
+    while (open.size) {
+      let cur = -1;
+      let best = Infinity;
+      for (const f of open) {
+        const d = dist.get(f)!;
+        if (d < best) {
+          best = d;
+          cur = f;
+        }
+      }
+      open.delete(cur);
+      done.add(cur);
+      const flag = this.flags.get(cur);
+      if (!flag) continue;
+      for (const sid of flag.segments) {
+        const seg = this.segments.get(sid)!;
+        const other = seg.a === cur ? seg.b : seg.a;
+        if (done.has(other)) continue;
+        const nd = best + seg.path.length - 1;
+        if (nd < (dist.get(other) ?? Infinity)) {
+          dist.set(other, nd);
+          open.add(other);
+        }
+      }
+    }
+    return dist;
+  }
+
+  /** Nächstgelegene freie Ware dieser Art (liegt an einer Flagge, will nur ins Lager oder noch nirgends hin). */
+  private findFreeWare(type: WareType, dist: Map<number, number>): Ware | null {
     let best: Ware | null = null;
     let bestLen = Infinity;
     for (const w of this.wares.values()) {
       if (w.type !== type || w.flag === null) continue;
       if (w.dest !== null && w.dest !== this.hqId) continue;
-      const r = this.routeFlags(w.flag, b.flag);
-      if (!r) continue;
-      const len = r.reduce((s, st) => s + st.seg.path.length, 0);
-      if (len < bestLen) {
+      const len = dist.get(w.flag);
+      if (len !== undefined && len < bestLen) {
         bestLen = len;
         best = w;
       }
@@ -716,7 +949,7 @@ export class World {
       building: null,
       ware: null,
       carrying: null,
-      tree: null,
+      target: null,
     };
     this.settlers.set(s.id, s);
     return s;
@@ -725,7 +958,7 @@ export class World {
   private removeSettler(s: Settler, returnTool: boolean): void {
     const tool = JOB_TOOLS[s.job];
     if (returnTool && tool) this.hq.stock[tool]++;
-    if (s.tree) this.reservedTrees.delete(this.idx(s.tree.x, s.tree.y));
+    if (s.target) this.reservedTiles.delete(this.idx(s.target.x, s.target.y));
     if (s.segment !== null) {
       const seg = this.segments.get(s.segment);
       if (seg && seg.carrier === s.id) seg.carrier = null;
@@ -733,6 +966,7 @@ export class World {
     if (s.building !== null) {
       const b = this.buildings.get(s.building);
       if (b && b.builder === s.id) b.builder = null;
+      if (b && b.leveler === s.id) b.leveler = null;
       if (b && b.worker === s.id) b.worker = null;
     }
     this.settlers.delete(s.id);
@@ -769,9 +1003,10 @@ export class World {
     if (tool) hq.stock[tool]--;
     const s = this.newSettler(job, { x: hq.x, y: hq.y });
     s.path = [center(this.flags.get(hq.flag)!), ...this.routeWaypoints(route), center(b)];
-    s.state = job === "builder" ? "to-site" : "to-work";
+    s.state = job === "builder" ? "to-site" : job === "leveler" ? "to-level" : "to-work";
     s.building = b.id;
     if (job === "builder") b.builder = s.id;
+    else if (job === "leveler") b.leveler = s.id;
     else b.worker = s.id;
   }
 
@@ -803,6 +1038,7 @@ export class World {
     if (s.path.length && !this.move(s, dt)) return;
     if (s.job === "carrier") this.updateCarrier(s, dt);
     else if (s.job === "builder") this.updateBuilder(s, dt);
+    else if (s.job === "leveler") this.updateLeveler(s, dt);
     else this.updateWorker(s, dt);
   }
 
@@ -824,17 +1060,26 @@ export class World {
         return;
 
       case "idle": {
+        // Ware wählen: zuerst an der Flagge, an der der Träger gerade steht, dann nach Vorrang und Alter
+        const atEnd = s.segIndex === 0 ? seg.a : s.segIndex === last ? seg.b : null;
         let pick: Ware | null = null;
         let pickEnd = 0;
+        let pickScore = Infinity;
         for (const [fid, endIdx] of [
           [seg.a, 0],
           [seg.b, last],
         ] as const) {
           for (const wid of this.flags.get(fid)!.wares) {
             const w = this.wares.get(wid)!;
-            if (w.carrier === null && w.nextSeg === seg.id && (!pick || w.id < pick.id)) {
+            if (w.carrier !== null || w.nextSeg !== seg.id) continue;
+            // Reihenfolge: hier liegend vor anderer Seite, für Betriebe vor fürs Lager, dann Vorrang und Alter
+            const toStorage = w.dest === null || w.dest === this.hqId;
+            const score =
+              (fid === atEnd ? 0 : 2000) + (toStorage ? 1000 : 0) + WARE_PRIORITY[w.type] * 100 + Math.min(99, (w.id % 1e6) / 1e4);
+            if (score < pickScore) {
               pick = w;
               pickEnd = endIdx;
+              pickScore = score;
             }
           }
         }
@@ -883,7 +1128,24 @@ export class World {
           const f = this.flags.get(flagId)!;
           const dest = w.dest !== null ? this.buildings.get(w.dest) : undefined;
           const intoBuilding = dest !== undefined && dest.flag === flagId;
-          if (!intoBuilding && f.wares.length >= BALANCE.flagCapacity) return; // Flagge voll: warten
+          if (!intoBuilding && f.wares.length >= BALANCE.flagCapacity) {
+            // Flagge voll: gegen eine Ware tauschen, die in die Gegenrichtung will (verhindert Verklemmen)
+            let back: Ware | undefined;
+            for (const id of f.wares) {
+              const x = this.wares.get(id)!;
+              if (x.nextSeg === seg.id && x.carrier === null && (!back || WARE_PRIORITY[x.type] < WARE_PRIORITY[back.type])) back = x;
+            }
+            if (!back) return; // warten, bis Platz ist
+            f.wares = f.wares.filter((id) => id !== back!.id);
+            back.flag = null;
+            back.carrier = s.id;
+            this.placeWareAtFlag(w, flagId);
+            s.ware = back.id;
+            s.carrying = back.type;
+            s.targetIndex = s.segIndex === 0 ? last : 0;
+            s.path = this.segmentWaypoints(seg, s.segIndex, s.targetIndex);
+            return;
+          }
           this.placeWareAtFlag(w, flagId);
         }
         s.ware = null;
@@ -924,6 +1186,8 @@ export class World {
       s.state = "building";
       return;
     }
+    // Erst bauen, wenn der Planierer fertig ist
+    if (!b.leveled) return;
     // Bauen: jedes angelieferte Material wird in BALANCE.buildTimePerMaterial verbaut
     const total = this.totalCost(b.type);
     if (b.buildTimer > 0) {
@@ -954,6 +1218,7 @@ export class World {
       this.removeSettler(s, true);
       return;
     }
+    const def = BUILDINGS[b.type];
     const home = center(b);
 
     switch (s.state) {
@@ -963,6 +1228,7 @@ export class World {
         return;
 
       case "home": {
+        // Erst Fertiges zur Flagge bringen
         if (b.output.length) {
           const f = this.flags.get(b.flag)!;
           if (f.wares.length < BALANCE.flagCapacity) {
@@ -974,45 +1240,60 @@ export class World {
         }
         s.timer -= dt;
         if (s.timer > 0) return;
-        if (s.job === "woodcutter") {
-          const tree = this.findTree(b);
-          if (!tree) {
-            s.timer = 5000;
+
+        // Vom Spieler angehalten
+        if (b.settings.stopped) {
+          b.paused = false;
+          s.timer = 1000;
+          return;
+        }
+        // Lager voll und niemand braucht die Ware: Pause
+        const out = def.recipe?.out ?? OUTDOOR_OUTPUT[def.outdoor?.kind ?? "forester"];
+        b.paused = out !== null && !this.wanted[out] && !b.settings.ignoreStockTarget;
+        if (b.paused) {
+          s.timer = 2000;
+          return;
+        }
+
+        if (def.recipe) {
+          // Werkstatt: arbeiten, sobald alle Zutaten da sind
+          const needs = Object.entries(def.recipe.in) as [WareType, number][];
+          if (needs.every(([t, n]) => b.stock[t] >= n)) {
+            for (const [t, n] of needs) b.stock[t] -= n;
+            s.state = "working";
+            s.timer = def.recipe.time * b.settings.timeFactor;
+          } else s.timer = 500;
+        } else if (def.outdoor) {
+          // Draußen: Ziel suchen, reservieren, hingehen
+          const target = this.findOutdoorTarget(b, def.outdoor.kind, this.workRadius(b));
+          if (!target) {
+            s.timer = 4000;
             return;
           }
-          this.reservedTrees.add(this.idx(tree.x, tree.y));
-          s.tree = tree;
-          // Neben den Baum stellen, nicht hinein
-          s.path = [{ x: tree.x + 0.5, y: tree.y + 0.95 }];
-          s.state = "to-tree";
-        } else if (s.job === "sawyer") {
-          if (b.stock.log > 0) {
-            b.stock.log--;
-            s.state = "working";
-            s.timer = BALANCE.sawTime;
-          } else s.timer = 500;
+          this.reservedTiles.add(this.idx(target.x, target.y));
+          s.target = target;
+          s.path = [this.approachPoint(def.outdoor.kind, target)];
+          s.state = "to-target";
         }
         return;
       }
 
-      case "to-tree":
-        s.state = "chopping";
-        s.timer = BALANCE.chopTime;
+      case "to-target":
+        s.state = "gathering";
+        s.timer = (def.outdoor?.time ?? 1000) * b.settings.timeFactor;
         return;
 
-      case "chopping": {
+      case "gathering": {
         s.timer -= dt;
         if (s.timer > 0) return;
-        const t = s.tree!;
-        const i = this.idx(t.x, t.y);
-        if (this.map.objects[i] === MapObject.Tree) {
-          this.map.objects[i] = MapObject.None;
-          this.changedTiles.push(t);
-          s.carrying = "log";
-          this.produced.log++;
+        const t = s.target!;
+        const ware = this.finishOutdoor(def.outdoor!.kind, t);
+        this.reservedTiles.delete(this.idx(t.x, t.y));
+        s.target = null;
+        if (ware) {
+          s.carrying = ware;
+          this.produced[ware]++;
         }
-        this.reservedTrees.delete(i);
-        s.tree = null;
         s.path = [home];
         s.state = "to-home";
         return;
@@ -1022,17 +1303,19 @@ export class World {
         if (s.carrying) b.output.push(s.carrying);
         s.carrying = null;
         s.state = "home";
-        s.timer = BALANCE.woodcutterRest;
+        s.timer = (def.outdoor?.rest ?? 300) * b.settings.timeFactor;
         return;
 
-      case "working":
+      case "working": {
         s.timer -= dt;
         if (s.timer > 0) return;
-        b.output.push("board");
-        this.produced.board++;
+        const out = def.recipe!.out;
+        b.output.push(out);
+        this.produced[out]++;
         s.state = "home";
         s.timer = 300;
         return;
+      }
 
       case "to-flag": {
         const f = this.flags.get(b.flag)!;
@@ -1055,24 +1338,259 @@ export class World {
     }
   }
 
-  private findTree(b: Building): Tile | null {
-    const R = BALANCE.woodcutterRadius;
-    let best: Tile | null = null;
-    let bestD = Infinity;
-    for (let dy = -R; dy <= R; dy++) {
-      for (let dx = -R; dx <= R; dx++) {
-        const x = b.x + dx;
-        const y = b.y + dy;
-        if (!this.map.inBounds(x, y)) continue;
-        const i = this.idx(x, y);
-        if (this.map.objects[i] !== MapObject.Tree || this.reservedTrees.has(i)) continue;
-        const d = dx * dx + dy * dy;
-        if (d <= R * R && d < bestD) {
-          bestD = d;
-          best = { x, y };
-        }
+  // ---------------------------------------------------------------- Planierer
+
+  /** Die vier Ecken eines Gebäudefelds als Eckpunkt-Koordinaten (oben, rechts, unten, links). */
+  private buildingCorners(b: Building): Tile[] {
+    return [
+      { x: b.x, y: b.y },
+      { x: b.x + 1, y: b.y },
+      { x: b.x + 1, y: b.y + 1 },
+      { x: b.x, y: b.y + 1 },
+    ];
+  }
+
+  /**
+   * Eine Ecke darf nicht verändert werden, wenn sie Wasser oder ein anderes Gebäude berührt.
+   * (Gebäude können wegen der Flaggenabstände derzeit keine Ecke teilen; die Regel schützt für später.)
+   */
+  isCornerLocked(b: Building, v: Tile): boolean {
+    for (const [dx, dy] of [
+      [-1, -1],
+      [0, -1],
+      [-1, 0],
+      [0, 0],
+    ]) {
+      const x = v.x + dx;
+      const y = v.y + dy;
+      if (!this.map.inBounds(x, y)) continue;
+      const other = this.buildingAt[this.idx(x, y)];
+      if (other >= 0 && other !== b.id) return true;
+      if (this.map.getTerrain(x, y) === Terrain.Water) return true;
+    }
+    return false;
+  }
+
+  /** Zielhöhe: die Höhe einer festen Ecke, sonst der gerundete Mittelwert. */
+  private levelTargetFor(b: Building): number {
+    const corners = this.buildingCorners(b);
+    const locked = corners.find((v) => this.isCornerLocked(b, v));
+    if (locked) return this.map.vertexHeight(locked.x, locked.y);
+    return Math.round(corners.reduce((sum, v) => sum + this.map.vertexHeight(v.x, v.y), 0) / 4);
+  }
+
+  /** Nächste Ecke, die noch nicht auf Zielhöhe ist (null = fertig). */
+  private nextLevelCorner(b: Building): Tile | null {
+    const target = (b.levelTarget ??= this.levelTargetFor(b));
+    for (const v of this.buildingCorners(b)) {
+      if (!this.isCornerLocked(b, v) && this.map.vertexHeight(v.x, v.y) !== target) return v;
+    }
+    return null;
+  }
+
+  /** Eine Ecke um eine Stufe Richtung Zielhöhe verändern. */
+  private levelStep(b: Building, v: Tile): void {
+    const h = this.map.vertexHeight(v.x, v.y);
+    const target = b.levelTarget ?? h;
+    if (h === target) return;
+    this.map.setVertexHeight(v.x, v.y, h + Math.sign(target - h));
+    this.changedHeights.push(v);
+    this.staticDirty = true;
+  }
+
+  /** Sofort einebnen (Langhaus beim Start, Debug „fertigbauen“). */
+  private levelInstant(b: Building): void {
+    let v: Tile | null;
+    let guard = 0;
+    while ((v = this.nextLevelCorner(b)) && guard++ < 100) this.levelStep(b, v);
+    b.leveled = true;
+  }
+
+  /** Wo der Planierer beim Bearbeiten einer Ecke steht: etwas innerhalb des Felds. */
+  private cornerSpot(b: Building, v: Tile): Pos {
+    return { x: (b.x + 0.5) * 0.4 + v.x * 0.6, y: (b.y + 0.5) * 0.4 + v.y * 0.6 };
+  }
+
+  private updateLeveler(s: Settler, dt: number): void {
+    if (s.state === "returning") {
+      this.removeSettler(s, true);
+      return;
+    }
+    const b = s.building !== null ? this.buildings.get(s.building) : undefined;
+    if (!b || b.leveled) {
+      if (b) b.leveler = null;
+      if (b) this.sendHome(s);
+      else this.removeSettler(s, true);
+      return;
+    }
+    if (s.state === "to-level") {
+      s.state = "leveling";
+      s.timer = BALANCE.levelStepTime;
+      const v = this.nextLevelCorner(b);
+      if (v) s.path = [this.cornerSpot(b, v)];
+      return;
+    }
+    // Planieren: an der nächsten Ecke eine Stufe abtragen oder aufschütten
+    s.timer -= dt;
+    if (s.timer > 0) return;
+    const v = this.nextLevelCorner(b);
+    if (v) this.levelStep(b, v);
+    const next = this.nextLevelCorner(b);
+    if (next) {
+      s.timer = BALANCE.levelStepTime;
+      s.path = [this.cornerSpot(b, next)];
+      return;
+    }
+    b.leveled = true;
+    b.leveler = null;
+    this.sendHome(s);
+  }
+
+  // ---------------------------------------------------------------- Arbeit draußen
+
+  /** Freies Feld zum Pflanzen oder Säen: kein Objekt, keine Straße, nicht direkt an Flaggen oder Gebäuden. */
+  private isPlantable(x: number, y: number, fieldsOnly: boolean): boolean {
+    const m = this.map;
+    if (!m.inBounds(x, y)) return false;
+    const t = m.getTerrain(x, y);
+    if (fieldsOnly ? t !== Terrain.Meadow : t !== Terrain.Meadow && t !== Terrain.Forest) return false;
+    const i = this.idx(x, y);
+    if (m.objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.reservedTiles.has(i)) return false;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (this.flagIdAt(x + dx, y + dy) >= 0 || this.buildingIdAt(x + dx, y + dy) >= 0) return false;
       }
     }
-    return best;
+    return true;
+  }
+
+  private findOutdoorTarget(b: Building, kind: OutdoorKind, R: number): Tile | null {
+    const m = this.map;
+    const tiles: { t: Tile; d: number }[] = [];
+    for (let dy = -R; dy <= R; dy++) {
+      for (let dx = -R; dx <= R; dx++) {
+        const d = dx * dx + dy * dy;
+        if (d > R * R || (dx === 0 && dy === 0)) continue;
+        const x = b.x + dx;
+        const y = b.y + dy;
+        if (!m.inBounds(x, y) || this.reservedTiles.has(this.idx(x, y))) continue;
+        tiles.push({ t: { x, y }, d });
+      }
+    }
+    const nearest = (pred: (x: number, y: number) => boolean): Tile | null => {
+      let best: { t: Tile; d: number } | null = null;
+      for (const c of tiles) if ((!best || c.d < best.d) && pred(c.t.x, c.t.y)) best = c;
+      return best ? best.t : null;
+    };
+    const random = (pred: (x: number, y: number) => boolean): Tile | null => {
+      const ok = tiles.filter((c) => pred(c.t.x, c.t.y));
+      return ok.length ? ok[Math.floor(this.rng.next() * ok.length)].t : null;
+    };
+    const obj = (x: number, y: number) => m.getObject(x, y);
+
+    switch (kind) {
+      case "woodcutter":
+        return nearest((x, y) => obj(x, y) === MapObject.Tree);
+      case "quarry":
+        return nearest((x, y) => obj(x, y) === MapObject.Rock);
+      case "forester":
+        return random((x, y) => this.isPlantable(x, y, false));
+      case "farmer": {
+        const ripe = this.wanted.grain ? nearest((x, y) => obj(x, y) === MapObject.FieldRipe) : null;
+        if (ripe) return ripe;
+        let fields = 0;
+        for (const c of tiles) {
+          const o = obj(c.t.x, c.t.y);
+          if (o === MapObject.Field || o === MapObject.FieldRipe) fields++;
+        }
+        // Reservierte Felder (gerade in Arbeit) zählen mit
+        for (const i of this.reservedTiles) {
+          const x = i % m.width;
+          const y = Math.floor(i / m.width);
+          if ((x - b.x) ** 2 + (y - b.y) ** 2 <= R * R && obj(x, y) === MapObject.None) fields++;
+        }
+        if (fields >= BALANCE.maxFieldsPerFarm) return null;
+        return nearest((x, y) => this.isPlantable(x, y, true));
+      }
+      case "fisher":
+        return random((x, y) => {
+          const t = m.getTerrain(x, y);
+          if (t === Terrain.Water || t === Terrain.Swamp || this.buildingIdAt(x, y) >= 0) return false;
+          const water = (ax: number, ay: number) => m.inBounds(ax, ay) && m.getTerrain(ax, ay) === Terrain.Water;
+          return water(x + 1, y) || water(x - 1, y) || water(x, y + 1) || water(x, y - 1);
+        });
+      case "hunter":
+        return random((x, y) => {
+          const t = m.getTerrain(x, y);
+          return (t === Terrain.Meadow || t === Terrain.Forest) && this.buildingIdAt(x, y) < 0;
+        });
+    }
+  }
+
+  /** Wo der Arbeiter steht: vor Bäumen, Felsen und Feldern, sonst mitten auf dem Feld. */
+  private approachPoint(kind: OutdoorKind, t: Tile): Pos {
+    if (kind === "woodcutter" || kind === "quarry" || kind === "farmer") return { x: t.x + 0.5, y: t.y + 0.95 };
+    return center(t);
+  }
+
+  /** Ergebnis der Arbeit am Ziel. Gibt die gewonnene Ware zurück (oder null). */
+  private finishOutdoor(kind: OutdoorKind, t: Tile): WareType | null {
+    const i = this.idx(t.x, t.y);
+    const objects = this.map.objects;
+    const set = (o: MapObject) => {
+      objects[i] = o;
+      this.changedTiles.push(t);
+    };
+    switch (kind) {
+      case "woodcutter":
+        if (objects[i] !== MapObject.Tree) return null;
+        set(MapObject.None);
+        return "log";
+      case "quarry": {
+        if (objects[i] !== MapObject.Rock) return null;
+        const left = (this.rockStones.get(i) ?? BALANCE.stonesPerRock) - 1;
+        if (left <= 0) {
+          this.rockStones.delete(i);
+          set(MapObject.None);
+        } else this.rockStones.set(i, left);
+        return "stone";
+      }
+      case "forester":
+        if (objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.flagAt[i] >= 0 || this.buildingAt[i] >= 0) return null;
+        set(MapObject.Sapling);
+        this.growth.set(i, BALANCE.saplingGrowTime);
+        return null;
+      case "farmer":
+        if (objects[i] === MapObject.FieldRipe) {
+          set(MapObject.None);
+          return "grain";
+        }
+        if (objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.flagAt[i] >= 0 || this.buildingAt[i] >= 0) return null;
+        set(MapObject.Field);
+        this.growth.set(i, BALANCE.fieldGrowTime);
+        return null;
+      case "fisher":
+        return this.rng.chance(BALANCE.fishChance) ? "fish" : null;
+      case "hunter":
+        return this.rng.chance(BALANCE.huntChance) ? "meat" : null;
+    }
+  }
+
+  /** Setzlinge werden zu Bäumen, Felder reifen. */
+  private grow(dt: number): void {
+    for (const [i, left] of this.growth) {
+      const rest = left - dt;
+      if (rest > 0) {
+        this.growth.set(i, rest);
+        continue;
+      }
+      this.growth.delete(i);
+      const o = this.map.objects[i];
+      const tile = { x: i % this.map.width, y: Math.floor(i / this.map.width) };
+      if (o === MapObject.Sapling) this.map.objects[i] = MapObject.Tree;
+      else if (o === MapObject.Field) this.map.objects[i] = MapObject.FieldRipe;
+      else continue;
+      this.changedTiles.push(tile);
+    }
   }
 }

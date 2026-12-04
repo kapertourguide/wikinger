@@ -64,7 +64,13 @@ describe("Bauplätze", () => {
     map.terrain.fill(Terrain.Meadow);
     expect(map.buildSize(1, 1)).toBe(BuildSize.Large);
     map.setVertexHeight(2, 1, 2);
+    expect(map.buildSize(1, 1)).toBe(BuildSize.Large); // Neigung 2: groß mit Planierer
+    map.setVertexHeight(2, 1, 3);
     expect(map.buildSize(1, 1)).toBe(BuildSize.Medium);
+    map.setVertexHeight(2, 1, 4);
+    expect(map.buildSize(1, 1)).toBe(BuildSize.Small);
+    map.setVertexHeight(2, 1, 5);
+    expect(map.buildSize(1, 1)).toBe(BuildSize.Flag);
     map.objects[map.index(0, 0)] = MapObject.Tree;
     expect(map.buildSize(0, 0)).toBe(BuildSize.None);
     map.terrain[map.index(3, 3)] = Terrain.Water;

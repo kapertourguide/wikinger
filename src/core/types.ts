@@ -11,6 +11,12 @@ export enum MapObject {
   None = 0,
   Tree = 1,
   Rock = 2,
+  /** Junger Baum vom Förster, wird nach einer Weile zum Baum. */
+  Sapling = 3,
+  /** Frisch gesätes Getreidefeld. */
+  Field = 4,
+  /** Reifes Feld, bereit zur Ernte. */
+  FieldRipe = 5,
 }
 
 export enum Resource {
@@ -44,6 +50,9 @@ export const OBJECT_NAMES: Record<MapObject, string> = {
   [MapObject.None]: "–",
   [MapObject.Tree]: "Baum",
   [MapObject.Rock]: "Felsen",
+  [MapObject.Sapling]: "Setzling",
+  [MapObject.Field]: "Getreidefeld (wächst)",
+  [MapObject.FieldRipe]: "Getreidefeld (reif)",
 };
 
 export const RESOURCE_NAMES: Record<Resource, string> = {

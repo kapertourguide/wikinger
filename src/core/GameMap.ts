@@ -1,4 +1,4 @@
-import { MAX_HEIGHT } from "./constants";
+import { MAX_HEIGHT, MAX_SLOPE_LARGE, MAX_SLOPE_MEDIUM, MAX_SLOPE_MINE, MAX_SLOPE_SMALL } from "./constants";
 import { BuildSize, MapObject, Resource, Terrain } from "./types";
 
 /**
@@ -98,7 +98,8 @@ export class GameMap {
 
   /**
    * Was darf hier gebaut werden? Erste Version, wird mit Gebäuden und Gebiet erweitert.
-   * Regeln: Wasser/Sumpf nie; Berg = Mine; Objekte blockieren; Neigung bestimmt die Größe.
+   * Regeln: Wasser/Sumpf nie; Berg = Mine; Objekte blockieren; Neigung bestimmt die Größe
+   * (mittlere und große Gebäude werden vor dem Bau planiert).
    */
   buildSize(c: number, r: number): BuildSize {
     if (!this.inBounds(c, r)) return BuildSize.None;
@@ -106,10 +107,10 @@ export class GameMap {
     if (t === Terrain.Water || t === Terrain.Swamp) return BuildSize.None;
     if (this.getObject(c, r) !== MapObject.None) return BuildSize.None;
     const slope = this.tileSlope(c, r);
-    if (t === Terrain.Mountain) return slope <= 2 ? BuildSize.Mine : BuildSize.Flag;
-    if (slope <= 1) return BuildSize.Large;
-    if (slope <= 2) return BuildSize.Medium;
-    if (slope <= 3) return BuildSize.Small;
+    if (t === Terrain.Mountain) return slope <= MAX_SLOPE_MINE ? BuildSize.Mine : BuildSize.Flag;
+    if (slope <= MAX_SLOPE_LARGE) return BuildSize.Large;
+    if (slope <= MAX_SLOPE_MEDIUM) return BuildSize.Medium;
+    if (slope <= MAX_SLOPE_SMALL) return BuildSize.Small;
     return BuildSize.Flag;
   }
 }
