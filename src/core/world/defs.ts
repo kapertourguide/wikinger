@@ -345,7 +345,7 @@ export const BALANCE = {
   workerSpeed: 1.8,
   buildTimePerMaterial: 3000,
   /** Planierer: Zeit, um eine Ecke um eine Höhenstufe zu verändern. */
-  levelStepTime: 1500,
+  levelStepTime: 3000,
   maxRoadLength: 40,
   carrierIdleReturn: 2000,
   /** Steine pro Felsen. */

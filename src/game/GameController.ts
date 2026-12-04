@@ -205,6 +205,7 @@ export class GameController {
       this.hud.showPanel(this.panelFor(tile, this.selected !== null));
     }
     this.showWorkArea();
+    this.showDiagnosisOnMap();
     this.showStock();
   }
 
@@ -312,9 +313,11 @@ export class GameController {
             : b.leveled
               ? "baut"
               : "wartet aufs Planieren"
-          : w.hq.stock.hammer > 0
-            ? "wird geschickt"
-            : "kein Hammer im Lager",
+          : !b.leveled
+            ? "kommt nach dem Planieren"
+            : w.hq.stock.hammer > 0
+              ? "wird geschickt"
+              : "kein Hammer im Lager",
       ]);
     } else {
       const job = def.job!;
@@ -401,22 +404,55 @@ export class GameController {
     };
   }
 
-  /** Diagnose: Eckhöhen und für Flagge und jede Gebäudegröße, ob es geht und warum nicht. */
+  /**
+   * Diagnose: Eckhöhen und für Flagge und jede Gebäudegröße, ob es geht und warum nicht.
+   * Bei Mittel und Groß stehen nur die Gründe, die zu denen von Klein noch dazukommen.
+   */
   private diagnoseRows(t: Point): [string, string][] {
     const w = this.world;
     const [ht, hr, hb, hl] = w.map.tileCorners(t.x, t.y);
-    const verdict = (why: string[], ok: boolean) => (ok ? "✓ möglich" : `✗ ${why.join("; ")}`);
-    const check = (label: string, fn: (why: string[]) => boolean): [string, string] => {
-      const why: string[] = [];
-      return [label, verdict(why, fn(why))];
-    };
-    return [
-      ["Ecken o/r/u/l", `${ht} / ${hr} / ${hb} / ${hl}`],
-      check("Flagge", (why) => w.canPlaceFlag(t.x, t.y, why)),
-      check("Klein", (why) => w.canPlaceBuilding("woodcutter", t.x, t.y, why)),
-      check("Mittel", (why) => w.canPlaceBuilding("sawmill", t.x, t.y, why)),
-      check("Groß", (why) => w.canPlaceBuilding("farm", t.x, t.y, why)),
+    const flagWhy: string[] = [];
+    const flagOk = w.canPlaceFlag(t.x, t.y, flagWhy);
+    const sizes: [string, "woodcutter" | "sawmill" | "farm"][] = [
+      ["Klein", "woodcutter"],
+      ["Mittel", "sawmill"],
+      ["Groß", "farm"],
     ];
+    const rows: [string, string][] = [
+      ["Ecken o/r/u/l", `${ht} / ${hr} / ${hb} / ${hl}`],
+      ["Flagge", flagOk ? "✓ möglich" : `✗ ${flagWhy.join("; ")}`],
+    ];
+    const seen = new Set<string>();
+    let prevLabel = "";
+    for (const [label, type] of sizes) {
+      const why: string[] = [];
+      if (w.canPlaceBuilding(type, t.x, t.y, why)) {
+        rows.push([label, "✓ möglich"]);
+      } else {
+        const extra = why.filter((r) => !seen.has(r));
+        const prefix = seen.size ? `wie ${prevLabel}${extra.length ? ", außerdem: " : ""}` : "";
+        rows.push([label, `✗ ${prefix}${extra.join("; ")}`]);
+      }
+      why.forEach((r) => seen.add(r));
+      prevLabel = label;
+    }
+    return rows;
+  }
+
+  /** Debug: Flaggenplatz und störende Felder des ausgewählten freien Felds auf der Karte zeigen. */
+  private showDiagnosisOnMap(): void {
+    const w = this.world;
+    const t = this.selected;
+    const free = t && w.buildingIdAt(t.x, t.y) < 0 && w.flagIdAt(t.x, t.y) < 0 && w.segmentIdAt(t.x, t.y) < 0;
+    if (!this.debug || !t || !free) {
+      this.highlight.setDiagnosis(w.map, null, []);
+      return;
+    }
+    const blockers: Point[] = [];
+    w.canPlaceFlag(t.x, t.y, [], blockers);
+    for (const type of ["woodcutter", "sawmill", "farm"] as const) w.canPlaceBuilding(type, t.x, t.y, [], blockers);
+    const spot = w.map.inBounds(t.x + 1, t.y) ? { x: t.x + 1, y: t.y } : null;
+    this.highlight.setDiagnosis(w.map, spot, blockers);
   }
 
   private terrainPanel(t: Point): PanelContent {

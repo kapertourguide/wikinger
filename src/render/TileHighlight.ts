@@ -9,11 +9,12 @@ export class TileHighlight {
   readonly view = new Container();
   private readonly preview = new Graphics();
   private readonly area = new Graphics();
+  private readonly diagnosis = new Graphics();
   private readonly hover = new Graphics();
   private readonly selected = new Graphics();
 
   constructor() {
-    this.view.addChild(this.area, this.preview, this.hover, this.selected);
+    this.view.addChild(this.area, this.diagnosis, this.preview, this.hover, this.selected);
   }
 
   setHover(map: GameMap, tile: Point | null): void {
@@ -42,6 +43,25 @@ export class TileHighlight {
         if (!map.inBounds(x, y)) continue;
         this.area.poly(tilePolygon(map, x, y)).fill({ color: 0x5a8aff, alpha: 0.16 });
       }
+    }
+  }
+
+  /**
+   * Debug: Flaggenplatz eines Gebäudes (orange umrandet) und Felder, die das Bauen verhindern (rot).
+   */
+  setDiagnosis(map: GameMap, flagSpot: Point | null, blockers: Point[]): void {
+    this.diagnosis.clear();
+    const seen = new Set<string>();
+    for (const b of blockers) {
+      const key = `${b.x},${b.y}`;
+      if (seen.has(key) || !map.inBounds(b.x, b.y)) continue;
+      seen.add(key);
+      const poly = tilePolygon(map, b.x, b.y);
+      this.diagnosis.poly(poly).fill({ color: 0xe04030, alpha: 0.35 });
+      this.diagnosis.poly(poly, true).stroke({ width: 2, color: 0xe04030, alpha: 0.9 });
+    }
+    if (flagSpot && map.inBounds(flagSpot.x, flagSpot.y)) {
+      this.diagnosis.poly(tilePolygon(map, flagSpot.x, flagSpot.y), true).stroke({ width: 3, color: 0xff9a2a, alpha: 1 });
     }
   }
 

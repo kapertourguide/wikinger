@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GameMap } from "../GameMap";
-import { MapObject, Terrain } from "../types";
+import { generateMap } from "../mapgen";
+import { BuildSize, MapObject, Terrain } from "../types";
 import type { BuildingType } from "./defs";
 import { World } from "./World";
 
@@ -280,7 +281,11 @@ describe("Planierer", () => {
       world.tick();
       if (farm.leveler !== null) sawLeveler = true;
       expect(farm.used).toBe(0);
+      expect(farm.builder).toBeNull(); // Bauarbeiter bleibt im Lager
     }
+    // Ziel ist Höhe 1: zwei Ecken müssen je eine Stufe à 3 Sekunden verändert werden
+    expect(farm.leveled).toBe(true);
+    expect(world.time).toBeGreaterThan(6000);
     expect(sawLeveler).toBe(true);
     run(world, 60);
     expect(farm.leveled).toBe(true);
@@ -301,9 +306,9 @@ describe("Planierer", () => {
   it("verändert keine Ecken, die Wasser berühren", () => {
     // Nachbargebäude können wegen der Flaggenabstände keine Ecke teilen; Wasser schon
     const { map, world, hq } = slopedWorld();
-    map.terrain[map.index(14, 11)] = Terrain.Water; // teilt die Ecke (15,11) mit der Farm
+    map.terrain[map.index(14, 11)] = Terrain.Water; // teilt die Ecke (15,11); Wasser vorne links erlaubt „mittel“
     const shared = map.vertexHeight(15, 11);
-    const farm = world.placeBuilding("farm", 15, 10)!;
+    const farm = world.placeBuilding("mill", 15, 10)!;
     expect(farm).not.toBeNull();
     world.buildRoad(hq.flag, 16, 10);
     run(world, 120);
@@ -312,5 +317,59 @@ describe("Planierer", () => {
     // Zielhöhe ist die der festen Ecke
     expect(map.tileSlope(15, 10)).toBe(0);
     expect(map.vertexHeight(15, 10)).toBe(shared);
+  });
+});
+
+describe("Bauplatzgröße nach Umgebung", () => {
+  function flatWorld() {
+    const map = new GameMap(30, 30, 10);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    world.placeHQ(4, 4);
+    return { map, world };
+  }
+
+  it("freie Wiese ist ein großer Platz", () => {
+    const { world } = flatWorld();
+    expect(world.siteSize(15, 15)).toBe(BuildSize.Large);
+  });
+
+  it("ein Baum daneben macht ihn mittel, ein Baum dahinter klein", () => {
+    const { map, world } = flatWorld();
+    map.objects[map.index(15, 16)] = MapObject.Tree; // vorne links
+    expect(world.siteSize(15, 15)).toBe(BuildSize.Medium);
+    map.objects[map.index(15, 14)] = MapObject.Tree; // dahinter
+    expect(world.siteSize(15, 15)).toBe(BuildSize.Small);
+    const why: string[] = [];
+    world.canPlaceBuilding("farm", 15, 15, why);
+    expect(why.some((r) => r.includes("15/14") && r.includes("Baum"))).toBe(true);
+  });
+
+  it("große Gebäude belegen die drei Felder dahinter", () => {
+    const { world } = flatWorld();
+    const farm = world.placeBuilding("farm", 15, 15)!;
+    expect(farm).not.toBeNull();
+    for (const [x, y] of [[14, 15], [15, 14], [14, 14]]) {
+      expect(world.footprintAt[world.map.index(x, y)]).toBe(farm.id);
+      expect(world.canPlaceFlag(x, y)).toBe(false);
+      expect(world.canPlaceBuilding("well", x, y)).toBe(false);
+    }
+    // Straßen führen außen herum
+    const f = world.placeFlag(12, 14)!;
+    const road = world.buildRoad(f.id, 16, 13)!;
+    expect(road).not.toBeNull();
+    for (const t of road.path) expect(world.footprintAt[world.map.index(t.x, t.y)]).toBe(-1);
+    // Abreißen gibt den Platz frei
+    world.removeBuilding(farm.id);
+    expect(world.footprintAt[world.map.index(14, 14)]).toBe(-1);
+  });
+
+  it("es gibt große, mittlere und kleine Plätze auf einer Zufallskarte", () => {
+    const world = World.create(generateMap({ width: 96, height: 96, seed: 42 }));
+    const count = new Map<BuildSize, number>();
+    for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) count.set(world.buildSpot(x, y), (count.get(world.buildSpot(x, y)) ?? 0) + 1);
+    expect(count.get(BuildSize.Large) ?? 0).toBeGreaterThan(200);
+    expect(count.get(BuildSize.Medium) ?? 0).toBeGreaterThan(100);
+    expect(count.get(BuildSize.Small) ?? 0).toBeGreaterThan(100);
   });
 });

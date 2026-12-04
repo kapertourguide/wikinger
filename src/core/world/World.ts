@@ -141,6 +141,25 @@ export interface Settler {
   target: Tile | null;
 }
 
+/**
+ * Richtung eines Nachbarfelds so, wie man sie auf dem Bildschirm sieht.
+ * (dx, dy) in Feldern; +x läuft im Bild nach rechts unten, +y nach links unten.
+ */
+export function screenDirection(dx: number, dy: number): string {
+  const key = `${Math.sign(dx)},${Math.sign(dy)}`;
+  const names: Record<string, string> = {
+    "1,0": "rechts unten",
+    "-1,0": "links oben",
+    "0,1": "links unten",
+    "0,-1": "rechts oben",
+    "1,1": "direkt unten",
+    "-1,-1": "direkt oben",
+    "1,-1": "direkt rechts",
+    "-1,1": "direkt links",
+  };
+  return names[key] ?? "hier";
+}
+
 const center = (t: Tile): Pos => ({ x: t.x + 0.5, y: t.y + 0.5 });
 const emptyWares = (): Record<WareType, number> =>
   Object.fromEntries(WARE_TYPES.map((t) => [t, 0])) as Record<WareType, number>;
@@ -161,6 +180,8 @@ export class World {
   readonly flagAt: Int32Array;
   readonly roadAt: Int32Array;
   readonly buildingAt: Int32Array;
+  /** Felder, die ein großes Gebäude zusätzlich belegt (die drei Felder dahinter). */
+  readonly footprintAt: Int32Array;
 
   /** Wird true, wenn sich Straßen, Flaggen oder Gebäude ändern (für die Darstellung). */
   staticDirty = true;
@@ -189,6 +210,7 @@ export class World {
     this.flagAt = new Int32Array(n).fill(-1);
     this.roadAt = new Int32Array(n).fill(-1);
     this.buildingAt = new Int32Array(n).fill(-1);
+    this.footprintAt = new Int32Array(n).fill(-1);
     this.rng = new Random(map.seed ^ 0x5bd1e995);
   }
 
@@ -354,29 +376,36 @@ export class World {
    * Darf hier eine Flagge stehen? Mit `why` werden alle Gründe dagegen gesammelt (für die Diagnose),
    * ohne `why` bricht die Prüfung beim ersten Grund ab (schnell, für das Spiel).
    */
-  canPlaceFlag(x: number, y: number, why?: string[]): boolean {
+  canPlaceFlag(x: number, y: number, why?: string[], at?: Tile[]): boolean {
     const m = this.map;
     if (!m.inBounds(x, y)) {
       why?.push("außerhalb der Karte");
       return false;
     }
     let ok = true;
-    const fail = (reason: string) => {
+    /** Grund merken; `tile` ist das Feld, das stört (für die Debug-Anzeige auf der Karte). */
+    const fail = (reason: string, tile?: Tile) => {
       ok = false;
       why?.push(reason);
+      if (tile) at?.push(tile);
       return !why; // true = sofort abbrechen
     };
+    const here = { x, y };
     const t = m.getTerrain(x, y);
-    if ((t === Terrain.Water || t === Terrain.Swamp) && fail(`Gelände: ${TERRAIN_NAMES[t]}`)) return false;
+    if ((t === Terrain.Water || t === Terrain.Swamp) && fail(`Gelände: ${TERRAIN_NAMES[t]}`, here)) return false;
     const obj = m.getObject(x, y);
-    if (obj !== MapObject.None && fail(`${OBJECT_NAMES[obj]} im Weg`)) return false;
+    if (obj !== MapObject.None && fail(`${OBJECT_NAMES[obj]} im Weg`, here)) return false;
     const i = this.idx(x, y);
-    if (this.buildingAt[i] >= 0 && fail("hier steht ein Gebäude")) return false;
-    if (this.flagAt[i] >= 0 && fail("hier steht schon eine Flagge")) return false;
-    // Flaggen brauchen Abstand: kein Nachbarfeld (auch diagonal) darf eine Flagge haben
+    if (this.buildingAt[i] >= 0 && fail("hier steht ein Gebäude", here)) return false;
+    if (this.footprintAt[i] >= 0 && fail("Platz eines großen Gebäudes", here)) return false;
+    if (this.flagAt[i] >= 0 && fail("hier steht schon eine Flagge", here)) return false;
+    // Flaggen brauchen Abstand: kein Nachbarfeld (auch Ecke an Ecke) darf eine Flagge haben
     for (let dy = -1; dy <= 1; dy++) {
       for (let dx = -1; dx <= 1; dx++) {
-        if ((dx || dy) && this.flagIdAt(x + dx, y + dy) >= 0 && fail(`Flagge auf dem Nachbarfeld ${x + dx} / ${y + dy}`)) return false;
+        if ((dx || dy) && this.flagIdAt(x + dx, y + dy) >= 0) {
+          const touch = dx && dy ? ", Ecke an Ecke" : "";
+          if (fail(`Flagge zu nah (${x + dx}/${y + dy}, ${screenDirection(dx, dy)}${touch})`, { x: x + dx, y: y + dy })) return false;
+        }
       }
     }
     // Auf einer Straße muss die Flagge mindestens zwei Felder von den Enden entfernt sein
@@ -384,7 +413,7 @@ export class World {
     if (segId >= 0) {
       const seg = this.segments.get(segId)!;
       const k = seg.path.findIndex((p) => p.x === x && p.y === y);
-      if ((k < 2 || k > seg.path.length - 3) && fail(`zu nah am Straßenende (Feld ${k} von ${seg.path.length - 1})`)) return false;
+      if ((k < 2 || k > seg.path.length - 3) && fail(`zu nah am Straßenende (Feld ${k} von ${seg.path.length - 1})`, here)) return false;
     }
     return ok;
   }
@@ -421,7 +450,7 @@ export class World {
     if (t === Terrain.Water || t === Terrain.Swamp) return false;
     if (this.map.getObject(x, y) !== MapObject.None) return false;
     const i = this.idx(x, y);
-    return this.buildingAt[i] < 0 && this.roadAt[i] < 0 && this.flagAt[i] < 0;
+    return this.buildingAt[i] < 0 && this.footprintAt[i] < 0 && this.roadAt[i] < 0 && this.flagAt[i] < 0;
   };
 
   private roadStepCost = (fx: number, fy: number, tx: number, ty: number): number =>
@@ -538,28 +567,34 @@ export class World {
   // ---------------------------------------------------------------- Gebäude
 
   /** Darf dieses Gebäude hier stehen? `why` sammelt alle Gründe dagegen, wie bei `canPlaceFlag`. */
-  canPlaceBuilding(type: BuildingType, x: number, y: number, why?: string[]): boolean {
+  canPlaceBuilding(type: BuildingType, x: number, y: number, why?: string[], at?: Tile[]): boolean {
     const m = this.map;
     if (!m.inBounds(x, y)) {
       why?.push("außerhalb der Karte");
       return false;
     }
     let ok = true;
-    const fail = (reason: string) => {
+    const fail = (reason: string, tile?: Tile) => {
       ok = false;
       why?.push(reason);
+      if (tile) at?.push(tile);
       return !why;
     };
+    const here = { x, y };
     const need = BUILDINGS[type].size;
-    const size = m.buildSize(x, y);
+    const sizeWhy: string[] | undefined = why ? [] : undefined;
+    const size = this.siteSize(x, y, sizeWhy, need, at);
     if (size === BuildSize.Mine || size < need) {
-      if (fail(this.sizeProblem(x, y, need))) return false;
+      if (!why) return false;
+      ok = false;
+      why.push(...sizeWhy!);
     }
     const i = this.idx(x, y);
-    if (this.flagAt[i] >= 0 && fail("hier steht eine Flagge")) return false;
-    if (this.roadAt[i] >= 0 && fail("hier verläuft eine Straße")) return false;
-    if (this.buildingAt[i] >= 0 && fail("hier steht schon ein Gebäude")) return false;
-    // Jedes Gebäude hat seine Flagge vorne rechts (ein Feld weiter in x-Richtung)
+    if (this.footprintAt[i] >= 0 && fail("Platz eines großen Gebäudes", here)) return false;
+    if (this.flagAt[i] >= 0 && fail("hier steht eine Flagge", here)) return false;
+    if (this.roadAt[i] >= 0 && fail("hier verläuft eine Straße", here)) return false;
+    if (this.buildingAt[i] >= 0 && fail("hier steht schon ein Gebäude", here)) return false;
+    // Jedes Gebäude hat seine Flagge vorne rechts (ein Feld weiter in x-Richtung, im Bild rechts unten)
     const fx = x + 1;
     const fy = y;
     if (!m.inBounds(fx, fy)) {
@@ -568,16 +603,116 @@ export class World {
     }
     const existing = this.flagIdAt(fx, fy);
     if (existing >= 0) {
-      if (this.flags.get(existing)!.building !== null && fail(`Flagge auf ${fx} / ${fy} gehört schon zu einem Gebäude`)) return false;
+      if (this.flags.get(existing)!.building !== null && fail(`die Flagge rechts unten (${fx}/${fy}) gehört schon zu einem Gebäude`, { x: fx, y: fy })) return false;
     } else {
       const flagWhy: string[] | undefined = why ? [] : undefined;
-      if (!this.canPlaceFlag(fx, fy, flagWhy)) {
+      if (!this.canPlaceFlag(fx, fy, flagWhy, at)) {
         if (!why) return false;
         ok = false;
-        for (const r of flagWhy!) why.push(`Flaggenplatz ${fx} / ${fy}: ${r}`);
+        for (const r of flagWhy!) why.push(`Flaggenplatz ${fx}/${fy} (rechts unten): ${r}`);
       }
     }
     return ok;
+  }
+
+  /** Die drei Felder hinter einem Gebäude (im Bild: oben links, oben, oben rechts). */
+  private backTiles(x: number, y: number): Tile[] {
+    return [
+      { x: x - 1, y },
+      { x, y: y - 1 },
+      { x: x - 1, y: y - 1 },
+    ];
+  }
+
+  /** Warum ein Nachbarfeld einen Bauplatz verkleinert, oder null, wenn es frei ist. */
+  private blockedReason(x: number, y: number): string | null {
+    const m = this.map;
+    if (!m.inBounds(x, y)) return "Kartenrand";
+    const t = m.getTerrain(x, y);
+    if (t === Terrain.Water || t === Terrain.Swamp) return TERRAIN_NAMES[t];
+    const obj = m.getObject(x, y);
+    if (obj !== MapObject.None) return OBJECT_NAMES[obj];
+    const i = this.idx(x, y);
+    if (this.buildingAt[i] >= 0) return "Gebäude";
+    if (this.footprintAt[i] >= 0) return "Platz eines großen Gebäudes";
+    return null;
+  }
+
+  /**
+   * Größe des Bauplatzes nach Gelände UND Umgebung:
+   * - groß: Neigung bis 2, alle Nachbarfelder frei (außer der eigenen Flagge vorne rechts),
+   *   kein Nachbarfeld steiler als 3, auf den drei Feldern dahinter keine Straße oder Flagge
+   * - mittel: Neigung bis 3, die drei Felder dahinter frei
+   * - klein: Neigung bis 4
+   * Mit `why` werden die Gründe gesammelt, warum es nicht für `need` reicht.
+   */
+  siteSize(x: number, y: number, why?: string[], need: BuildSize = BuildSize.Large, at?: Tile[]): BuildSize {
+    const m = this.map;
+    const base = m.buildSize(x, y);
+    if (base === BuildSize.Mine || base < BuildSize.Small) {
+      if (base < need || base === BuildSize.Mine) {
+        why?.push(this.sizeProblem(x, y, need));
+        at?.push({ x, y });
+      }
+      return base;
+    }
+    if (base < need) {
+      why?.push(this.sizeProblem(x, y, need));
+      at?.push({ x, y });
+    }
+    let size = base;
+
+    if (size === BuildSize.Large) {
+      const problems: string[] = [];
+      const tiles: Tile[] = [];
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if ((dx === 0 && dy === 0) || (dx === 1 && dy === 0)) continue;
+          const nx = x + dx;
+          const ny = y + dy;
+          const r = this.blockedReason(nx, ny);
+          if (r) problems.push(`${r} (${nx}/${ny}, ${screenDirection(dx, dy)})`);
+          else if (m.tileSlope(nx, ny) > MAX_SLOPE_MEDIUM) problems.push(`zu steil (${nx}/${ny}, ${screenDirection(dx, dy)}, Neigung ${m.tileSlope(nx, ny)})`);
+          else continue;
+          tiles.push({ x: nx, y: ny });
+        }
+      }
+      for (const t of this.backTiles(x, y)) {
+        if (!m.inBounds(t.x, t.y)) continue;
+        const i = this.idx(t.x, t.y);
+        const where = `(${t.x}/${t.y}, ${screenDirection(t.x - x, t.y - y)})`;
+        if (this.roadAt[i] >= 0) problems.push(`Straße ${where}`);
+        else if (this.flagAt[i] >= 0) problems.push(`Flagge ${where}`);
+        else continue;
+        tiles.push(t);
+      }
+      if (problems.length) {
+        size = BuildSize.Medium;
+        if (need === BuildSize.Large) {
+          why?.push(...problems.map((p) => `Umgebung nicht frei: ${p}`));
+          at?.push(...tiles);
+        }
+      }
+    }
+
+    if (size === BuildSize.Medium) {
+      const problems: string[] = [];
+      const tiles: Tile[] = [];
+      for (const t of this.backTiles(x, y)) {
+        const r = this.blockedReason(t.x, t.y);
+        if (!r) continue;
+        problems.push(`${r} (${t.x}/${t.y}, ${screenDirection(t.x - x, t.y - y)})`);
+        tiles.push(t);
+      }
+      if (problems.length) {
+        size = BuildSize.Small;
+        if (need >= BuildSize.Medium) {
+          why?.push(...problems.map((p) => `dahinter nicht frei: ${p}`));
+          at?.push(...tiles);
+        }
+      }
+    }
+    return size;
   }
 
   /** Warum das Gelände für diese Größe nicht reicht (Spiegel der Regeln in `GameMap.buildSize`). */
@@ -623,6 +758,9 @@ export class World {
     };
     this.buildings.set(b.id, b);
     this.buildingAt[this.idx(x, y)] = b.id;
+    if (BUILDINGS[type].size === BuildSize.Large) {
+      for (const t of this.backTiles(x, y)) if (this.map.inBounds(t.x, t.y)) this.footprintAt[this.idx(t.x, t.y)] = b.id;
+    }
     this.flags.get(flagId)!.building = b.id;
     this.staticDirty = true;
     return b;
@@ -644,6 +782,9 @@ export class World {
     const flag = this.flags.get(b.flag);
     if (flag) flag.building = null;
     this.buildingAt[this.idx(b.x, b.y)] = -1;
+    for (const t of this.backTiles(b.x, b.y)) {
+      if (this.map.inBounds(t.x, t.y) && this.footprintAt[this.idx(t.x, t.y)] === b.id) this.footprintAt[this.idx(t.x, t.y)] = -1;
+    }
     this.buildings.delete(id);
     this.staticDirty = true;
     return true;
@@ -811,7 +952,8 @@ export class World {
     for (const b of this.buildings.values()) {
       if (b.type === "hq") continue;
       if (!b.done && !b.leveled && b.leveler === null) this.spawnWorker(b, "leveler");
-      if (!b.done && b.builder === null) this.spawnWorker(b, "builder");
+      // Der Bauarbeiter verlässt das Lager erst, wenn der Planierer fertig ist
+      if (!b.done && b.leveled && b.builder === null) this.spawnWorker(b, "builder");
       const job = BUILDINGS[b.type].job;
       if (b.done && job && b.worker === null) this.spawnWorker(b, job);
     }
@@ -1455,7 +1597,7 @@ export class World {
     const t = m.getTerrain(x, y);
     if (fieldsOnly ? t !== Terrain.Meadow : t !== Terrain.Meadow && t !== Terrain.Forest) return false;
     const i = this.idx(x, y);
-    if (m.objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.reservedTiles.has(i)) return false;
+    if (m.objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.footprintAt[i] >= 0 || this.reservedTiles.has(i)) return false;
     for (let dy = -1; dy <= 1; dy++) {
       for (let dx = -1; dx <= 1; dx++) {
         if (this.flagIdAt(x + dx, y + dy) >= 0 || this.buildingIdAt(x + dx, y + dy) >= 0) return false;
@@ -1556,7 +1698,7 @@ export class World {
         return "stone";
       }
       case "forester":
-        if (objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.flagAt[i] >= 0 || this.buildingAt[i] >= 0) return null;
+        if (objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.flagAt[i] >= 0 || this.buildingAt[i] >= 0 || this.footprintAt[i] >= 0) return null;
         set(MapObject.Sapling);
         this.growth.set(i, BALANCE.saplingGrowTime);
         return null;
@@ -1565,7 +1707,7 @@ export class World {
           set(MapObject.None);
           return "grain";
         }
-        if (objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.flagAt[i] >= 0 || this.buildingAt[i] >= 0) return null;
+        if (objects[i] !== MapObject.None || this.roadAt[i] >= 0 || this.flagAt[i] >= 0 || this.buildingAt[i] >= 0 || this.footprintAt[i] >= 0) return null;
         set(MapObject.Field);
         this.growth.set(i, BALANCE.fieldGrowTime);
         return null;

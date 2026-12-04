@@ -55,6 +55,23 @@ Tipps:
 | Schweinezucht | groß | 3 Bretter, 3 Steine | Getreide + Wasser → Schwein |
 | Schlachter | mittel | 2 Bretter, 2 Steine | Schwein → Fleisch |
 
+**Bauplätze:** Die Größe hängt vom Feld selbst und von seiner Umgebung ab (`siteSize` in `World.ts`):
+
+| Größe | Neigung des Felds höchstens | Umgebung | Planierer |
+| --- | --- | --- | --- |
+| groß | 2 | alle 8 Nachbarfelder frei (außer der eigenen Flagge vorne rechts), kein Nachbarfeld steiler als 3, auf den 3 Feldern dahinter keine Straße oder Flagge | ja, wenn nicht eben |
+| mittel | 3 | die 3 Felder dahinter (im Bild oben links, oben, oben rechts) frei | ja, wenn nicht eben |
+| klein | 4 | – | nein |
+
+„Frei“ heißt: kein Wasser, Sumpf, Baum, Felsen, Setzling, Feld, Gebäude oder Platz eines großen Gebäudes.
+**Große Gebäude belegen zusätzlich die 3 Felder dahinter**: Dort sind keine Gebäude, Flaggen, Straßen, Felder oder Setzlinge möglich.
+Auf offener Wiese sind etwa 20 % der Felder groß, 7 % mittel, 10 % klein; am Waldrand, am Ufer und zwischen Gebäuden werden die Plätze kleiner.
+Der Debugmodus nennt bei jedem Feld die genauen Gründe, z. B. „groß: Nachbarfeld 47/41: Baum“.
+
+Bei mittleren und großen Gebäuden auf unebenem Boden kommt zuerst ein **Planierer** (braucht eine Schaufel).
+Er gleicht die vier Ecken Schritt für Schritt an (3 s pro Höhenstufe, `levelStepTime` in `defs.ts`), das Gelände verändert sich sichtbar.
+Erst wenn er fertig ist, kommt der Bauarbeiter aus dem Lager; Baumaterial wird schon vorher angeliefert. Ecken, die Wasser berühren, bleiben fest.
+
 Jeder Arbeiter braucht sein Werkzeug aus dem Langhaus (Axt, Schaufel, Spitzhacke, Säge, Angel, Bogen, Sense, Nudelholz, Beil).
 Werkzeuge lassen sich in Version 1 noch nicht herstellen: Das Startlager bestimmt, wie viele Betriebe einer Art möglich sind.
 
@@ -142,6 +159,6 @@ Platzhalter-Grafik, bis die eigenen Sprites aus Blender da sind:
 ## Stand
 
 - Phase 1 (Fundament): fertig. 128 × 128 Felder mit 60 FPS.
-- Phase 2 (Logistik): fertig bis auf den Planierer. Test: „Holzfäller beliefert Sägewerk über drei Flaggen“.
+- Phase 2 (Logistik): fertig, inklusive Planierer. Test: „Holzfäller beliefert Sägewerk über drei Flaggen“.
 - Phase 3 (Wirtschaft), Schritt 1: alle Produktionsketten für Bau und Nahrung. Test: alle 13 Gebäude an einer Straße, 30 Minuten ohne Stau.
   Als Nächstes: Lagerhaus und Prioritäten, danach Speichern und Laden.
