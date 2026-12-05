@@ -403,3 +403,199 @@ body.debug #info {
 .row .label {
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------------ Menü / Spielstände */
+
+#menu,
+#economy {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 5, 0.55);
+  z-index: 10;
+}
+
+#menu .menu-box,
+#economy .menu-box {
+  position: relative;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+#menu .title,
+#economy .title {
+  font-weight: 600;
+  color: #e8c07a;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+#menu button,
+#economy button {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #f2ead8;
+  background: #4a3622;
+  border: 1px solid #8a6a3f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#menu button.danger,
+#economy button.danger {
+  background: #5a2a20;
+  border-color: #9a4a3a;
+}
+
+.menu-save {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.menu-save input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 15px;
+  color: #f2ead8;
+  background: #1f170f;
+  border: 1px solid #8a6a3f;
+  border-radius: 6px;
+}
+
+#save-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #c9bba0;
+}
+
+.save-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+}
+
+.save-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.save-name {
+  color: #f2ead8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.save-meta {
+  font-size: 12px;
+  color: #c9bba0;
+}
+
+.menu-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .save-row {
+    flex-wrap: wrap;
+  }
+
+  .save-info {
+    flex-basis: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------ Fenster Wirtschaft */
+
+#economy h3 {
+  margin: 14px 0 4px;
+  font-size: 15px;
+  color: #e8c07a;
+}
+
+#economy h4 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+  color: #f2ead8;
+}
+
+.eco-hint {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #c9bba0;
+}
+
+.eco-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.eco-table th,
+.eco-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.eco-table th {
+  color: #c9bba0;
+  font-weight: 500;
+}
+
+.eco-table .num {
+  text-align: right;
+}
+
+.eco-reached {
+  color: #9fd08a;
+}
+
+.eco-order {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.eco-order li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+.eco-order .eco-item {
+  flex: 1;
+}
+
+#economy .eco-order button {
+  min-height: 32px;
+  min-width: 36px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+#economy .eco-order button:disabled {
+  opacity: 0.3;
+}
+
+#economy .eco-reset {
+  margin-top: 6px;
+  min-height: 34px;
+  font-size: 13px;
+}

@@ -1,15 +1,19 @@
 import { Application, Container } from "pixi.js";
 import { mapWorldBounds, pickTile, tileCenter } from "./core/iso";
 import { generateMap } from "./core/mapgen";
-import { BALANCE } from "./core/world/defs";
+import { readSave, writeSave, type SaveFile } from "./core/save";
+import { BALANCE, TERRITORY } from "./core/world/defs";
 import { World } from "./core/world/World";
 import { GameController } from "./game/GameController";
+import { AUTOSAVE_ID, listSlots, newSlotId, saveSlot, type SlotInfo } from "./game/saveSlots";
 import { InputController } from "./input/InputController";
 import { Camera } from "./render/Camera";
 import { TerrainRenderer } from "./render/TerrainRenderer";
 import { TileHighlight } from "./render/TileHighlight";
 import { WorldRenderer } from "./render/WorldRenderer";
 import { Hud } from "./ui/Hud";
+import { EconomyWindow } from "./ui/EconomyWindow";
+import { SaveMenu } from "./ui/SaveMenu";
 
 const MAP_SIZE = 128;
 const SPEEDS = [1, 2, 4];
@@ -45,19 +49,30 @@ async function start() {
   camera.resize(app.screen.width, app.screen.height);
   const hud = new Hud();
 
-  const createWorld = (seed: number) => {
-    const map = generateMap({ width: MAP_SIZE, height: MAP_SIZE, seed });
-    const world = World.create(map);
-    terrain.build(map);
-    camera.setBounds(mapWorldBounds(map));
-    const hq = world.hq;
-    const c = tileCenter(map, hq.x, hq.y);
-    camera.centerOn(c.x, c.y);
-    camera.zoom = 1.3;
+  /** Welt anzeigen: Gelände aufbauen, Kamera setzen (gespeicherte Ansicht oder Langhaus), Seed in die Adresse. */
+  const showWorld = (w: World, view?: SaveFile["view"]) => {
+    terrain.build(w.map);
+    w.changedTiles.length = 0;
+    w.changedHeights.length = 0;
+    w.staticDirty = true;
+    camera.setBounds(mapWorldBounds(w.map));
+    if (view) {
+      camera.zoom = view.zoom;
+      camera.centerOn(view.x, view.y);
+    } else {
+      const c = tileCenter(w.map, w.hq.x, w.hq.y);
+      camera.zoom = 1.3;
+      camera.centerOn(c.x, c.y);
+    }
     const url = new URL(location.href);
-    url.searchParams.set("seed", String(seed));
+    url.searchParams.set("seed", String(w.map.seed));
     history.replaceState(null, "", url);
-    return world;
+  };
+
+  const createWorld = (seed: number) => {
+    const w = World.create(generateMap({ width: MAP_SIZE, height: MAP_SIZE, seed }));
+    showWorld(w);
+    return w;
   };
 
   const randomSeed = () => Math.floor(Math.random() * 1_000_000);
@@ -84,7 +99,45 @@ async function start() {
 
   setDebug(debugFromUrl);
 
+  // ---------------------------------------------------------------- Speichern und Laden
+  const viewState = () => ({ x: camera.x, y: camera.y, zoom: camera.zoom });
+  const slotInfo = (id: string, name: string): SlotInfo => ({
+    id,
+    name,
+    savedAt: new Date().toISOString(),
+    gameTime: world.time,
+    seed: world.map.seed,
+  });
+  const autosave = () => {
+    try {
+      saveSlot(slotInfo(AUTOSAVE_ID, "Letztes Spiel"), writeSave(world, viewState()));
+    } catch (e) {
+      console.warn("Autosave fehlgeschlagen:", e);
+    }
+  };
+  const loadGame = (json: string) => {
+    const { world: loaded, file } = readSave(json); // wirft bei Fehlern, die alte Welt bleibt dann
+    world = loaded;
+    showWorld(world, file.view);
+    controller.setWorld(world);
+    economy.close();
+  };
+  let menuPaused = false;
+  const menu = new SaveMenu({
+    save: (name) => saveSlot(slotInfo(newSlotId(), name), writeSave(world, viewState())),
+    load: loadGame,
+    setPaused: (p) => (menuPaused = p),
+    toast: (t) => hud.toast(t),
+  });
+  hud.btnMenu.addEventListener("click", () => menu.toggle());
+  const economy = new EconomyWindow(() => world);
+  hud.btnEconomy.addEventListener("click", () => economy.toggle());
+  const lastAuto = listSlots().find((s) => s.id === AUTOSAVE_ID);
+  if (lastAuto) hud.toast("Letztes Spiel gespeichert: Menü → Laden");
+
   const newMap = () => {
+    if (world.time > 60_000 && !confirm("Neue Karte starten? Das aktuelle Spiel wird vorher automatisch gespeichert.")) return;
+    autosave();
     world = createWorld(randomSeed());
     controller.setWorld(world);
   };
@@ -112,7 +165,17 @@ async function start() {
     onTap: (sx, sy, pointerType) => controller.tap(tileAtScreen(sx, sy), pointerType !== "mouse"),
     onHover: (sx, sy) => controller.hoverTile(sx === null || sy === null ? null : tileAtScreen(sx, sy)),
     onKey: (key) => {
-      if (key === "g") toggleGrid();
+      if (menu.isOpen) {
+        if (key === "escape") menu.close();
+        return;
+      }
+      if (economy.isOpen && key === "escape") {
+        economy.close();
+        return;
+      }
+      if (key === "m") menu.open();
+      else if (key === "p") economy.toggle();
+      else if (key === "g") toggleGrid();
       else if (key === "b") toggleSpots();
       else if (key === "n") newMap();
       else if (key === "i") {
@@ -140,9 +203,21 @@ async function start() {
   let accumulator = 0;
   let panelTimer = 0;
   let statsTimer = 0;
+  let announcedWinner: number | null = world.winner;
+  // Automatisch speichern: alle 2 Minuten echte Zeit, und beim Schließen oder Wegwechseln der Seite
+  let lastAutosaveGameTime = world.time;
+  setInterval(() => {
+    if (world.time !== lastAutosaveGameTime) {
+      lastAutosaveGameTime = world.time;
+      autosave();
+    }
+  }, 120_000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && world.time > 0) autosave();
+  });
   app.ticker.add((ticker) => {
     const dt = Math.min(ticker.deltaMS, 250);
-    if (!paused) accumulator += dt * speeds()[speedIndex];
+    if (!paused && !menuPaused) accumulator += dt * speeds()[speedIndex];
     let steps = 0;
     while (accumulator >= BALANCE.tickMs && steps < 40) {
       world.tick();
@@ -175,9 +250,15 @@ async function start() {
       const minutes = Math.floor(world.time / 60000);
       const seconds = Math.floor((world.time % 60000) / 1000);
       const extra = controller.debug ? ` · ${world.settlers.size} Siedler · ${world.wares.size} Waren · ${steps} Ticks/Bild` : "";
+      const land = `Gebiet ${(world.landShare(0) * 100).toFixed(1)} % von ${TERRITORY.winShare * 100} %`;
       hud.showStats(
-        `${Math.round(ticker.FPS)} FPS · Zoom ${camera.zoom.toFixed(2)} · ${visible} Chunks · Spielzeit ${minutes}:${String(seconds).padStart(2, "0")} · Seed ${world.map.seed}${extra}`,
+        `${land} · ${Math.round(ticker.FPS)} FPS · Zoom ${camera.zoom.toFixed(2)} · ${visible} Chunks · Spielzeit ${minutes}:${String(seconds).padStart(2, "0")} · Seed ${world.map.seed}${extra}`,
       );
+      // Sieg melden (ausführlicher Siegbildschirm folgt mit den KI-Gegnern)
+      if (world.winner !== null && announcedWinner !== world.winner) {
+        announcedWinner = world.winner;
+        hud.toast(world.winner === 0 ? "Gewonnen! Dir gehört die Hälfte des Landes." : `${world.players[world.winner].name} hat gewonnen.`);
+      }
     }
   });
 }

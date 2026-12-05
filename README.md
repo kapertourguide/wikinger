@@ -42,6 +42,8 @@ Tipps:
 
 | Gebäude | Größe | Kosten | Arbeit |
 | --- | --- | --- | --- |
+| Außenposten | klein | 2 Bretter, 2 Steine | beansprucht Land, wenn er Nahrung bekommt (siehe „Gebiet“) |
+| Lagerhaus | mittel | 4 Bretter, 3 Steine | zusätzliches Lager: Waren, Siedler und Werkzeug kommen vom nächstgelegenen Lager |
 | Holzfäller | klein | 2 Bretter | fällt Bäume im Umkreis von 6 Feldern → Baumstamm |
 | Förster | klein | 2 Bretter | pflanzt Setzlinge, nach 2,5 Minuten sind es Bäume |
 | Steinbruch | klein | 2 Bretter | haut Steine aus Felsen (4 Steine pro Felsen) |
@@ -66,7 +68,9 @@ Tipps:
 „Frei“ heißt: kein Wasser, Sumpf, Baum, Felsen, Setzling, Feld, Gebäude oder Platz eines großen Gebäudes.
 **Große Gebäude belegen zusätzlich die 3 Felder dahinter**: Dort sind keine Gebäude, Flaggen, Straßen, Felder oder Setzlinge möglich.
 Auf offener Wiese sind etwa 20 % der Felder groß, 7 % mittel, 10 % klein; am Waldrand, am Ufer und zwischen Gebäuden werden die Plätze kleiner.
-Der Debugmodus nennt bei jedem Feld die genauen Gründe, z. B. „groß: Nachbarfeld 47/41: Baum“.
+Der Debugmodus nennt bei jedem Feld die genauen Gründe mit Richtung im Bild, z. B. „Flaggenplatz 69/54 (rechts unten): Flagge zu nah (70/53, direkt rechts, Ecke an Ecke)“,
+und färbt auf der Karte den Flaggenplatz des Gebäudes orange und alle störenden Felder rot.
+Wichtig: Flaggen dürfen auch nicht Ecke an Ecke stehen (im Bild direkt links/rechts oder direkt über/unter einer anderen Flagge).
 
 Bei mittleren und großen Gebäuden auf unebenem Boden kommt zuerst ein **Planierer** (braucht eine Schaufel).
 Er gleicht die vier Ecken Schritt für Schritt an (3 s pro Höhenstufe, `levelStepTime` in `defs.ts`), das Gelände verändert sich sichtbar.
@@ -78,6 +82,45 @@ Werkzeuge lassen sich in Version 1 noch nicht herstellen: Das Startlager bestimm
 **Lagerziel:** Braucht kein Betrieb eine Ware und liegt im Langhaus schon genug davon, pausiert der Erzeuger
 (Pausenzeichen über dem Dach, „pausiert: Lager voll“ im Infofeld). Die Ziele stehen in `STOCK_TARGET` in `src/core/world/defs.ts`.
 Nahrung sammelt sich in Version 1 im Lager; gebraucht wird sie später von den Minen.
+
+## Gebiet und Sieg (Version 1 ohne Militär)
+
+- Jedes Feld gehört höchstens einem Reich. Gebäude, Flaggen und Straßen gibt es nur im eigenen Gebiet, und Holzfäller, Förster, Bauern usw. arbeiten nur dort.
+  Die Grenze wird in der Farbe des Reichs gezeichnet (du: blau).
+- Das Langhaus beansprucht einen Radius von 9 Feldern. Mehr Land gibt es nur über **Außenposten**:
+  Der Wächter isst jede Minute eine Nahrung (Fisch, Fleisch oder Brot, Vorrat bis 4). Nach der ersten Mahlzeit beansprucht der Posten einen Radius von 4,
+  alle 3 Mahlzeiten wächst er um 1, höchstens auf 8.
+- **Hunger:** Ist der Vorrat leer, schrumpft der Radius nach 90 Sekunden um 1, danach alle weiteren 90 Sekunden wieder (bis 0).
+  Felder mit eigenen Gebäuden (samt Platz großer Gebäude), Flaggen und Straßen bleiben immer erhalten, ebenso Land, das das Langhaus oder ein anderer
+  versorgter Außenposten abdeckt. Freies Land geht an ein fremdes Reich, wenn dessen Langhaus oder Außenposten es abdeckt, sonst an niemanden.
+  Wieder versorgt wächst der Posten erneut (alle 3 Mahlzeiten +1). Ein abgerissener Außenposten gibt sein Land nach derselben Regel frei.
+- Wer zuerst **50 % des Landes** (alle Felder außer Wasser) besitzt, gewinnt. Die Statuszeile und die Lageranzeige zeigen deinen Anteil.
+- Alle Werte stehen in `TERRITORY` in `src/core/world/defs.ts`.
+
+## Lager und Prioritäten
+
+- **Lagerhaus:** Waren, die niemand braucht, gehen ins nächstgelegene Lager (über Straßen gerechnet). Betriebe werden aus dem nächsten Lager mit Bestand beliefert,
+  Träger und Arbeiter kommen aus dem nächsten Lager (Arbeiter aus dem nächsten, das ihr Werkzeug hat) und kehren ins nächste Lager zurück.
+  Die Lageranzeige unten links zeigt die Summe aller Lager; das Lagerziel gilt für alle Lager zusammen. Beim Abriss geht der Bestand eines Lagerhauses verloren.
+- **Fenster „Wirtschaft“** (Button oder Taste `P`):
+  - Bestand je Ware, bei mehreren Lagern auch je Lager, mit Lagerziel (✓ = erreicht)
+  - **Transport-Reihenfolge:** Träger nehmen Waren weiter oben zuerst mit (Waren für Betriebe gehen immer vor Waren fürs Lager)
+  - **Verteilung knapper Waren:** Getreide (Mühle / Schweinezucht) und Wasser (Bäckerei / Schweinezucht). Ist zu wenig da, wird der Betrieb weiter oben zuerst beliefert; Baustellen haben immer Vorrang
+- Beide Einstellungen werden im Spielstand gespeichert.
+
+## Spielstände
+
+Button **„Menü“** (oder Taste `M`) öffnet die Spielstände; das Spiel ist pausiert, solange das Menü offen ist.
+
+- **Speichern:** Namen eingeben, „Speichern“. Bis zu 12 Spielstände im Browser (ein Spielstand hat etwa 90 KB).
+- **Laden, Löschen:** in der Liste. Geht beim Laden etwas schief, läuft das bisherige Spiel weiter.
+- **Export:** lädt den Spielstand als `.json`-Datei herunter, z. B. zum Sichern oder um einen Fehlerzustand weiterzugeben.
+- **Datei laden …:** importiert eine exportierte Datei (auch von einem anderen Gerät).
+- **Automatisch:** alle 2 Minuten und beim Schließen oder Wechseln der Seite als „Letztes Spiel“. „Neue Karte“ speichert vorher automatisch.
+
+Gespeichert wird die komplette Spielwelt samt Kamera-Ansicht und Gebäude-Einstellungen. Ein geladenes Spiel läuft exakt so weiter wie das Original
+(Test in `src/core/save.test.ts`). Das Format hat eine Versionsnummer (`SAVE_VERSION` in `src/core/save.ts`), damit ältere Spielstände später umgewandelt werden können.
+Die Spielstände liegen im Browser je Adresse getrennt: `localhost` und die Netzwerk-Adresse fürs Handy haben eigene Listen.
 
 ## Steuerung
 
@@ -93,6 +136,8 @@ Nahrung sammelt sich in Version 1 im Lager; gebraucht wird sie später von den M
 | Geschwindigkeit 1× / 2× / 4× | Button | Button |
 | Pause | Leertaste | – |
 | Neue Karte | `N` | Button „Neue Karte“ |
+| Spielstände | `M` | Button „Menü“ |
+| Bestände und Prioritäten | `P` | Button „Wirtschaft“ |
 | Debugmodus ein/aus | `I` | Adresse mit `?debug=1` |
 
 ## Debugmodus
@@ -128,7 +173,8 @@ src/
   render/        PixiJS-Darstellung: Gelände-Chunks, Straßen, Gebäude, Figuren, Kamera
   game/          GameController: Eingaben → Spielaktionen, Infofeld
   input/         Maus, Touch und Tastatur
-  ui/            HTML-Oberfläche über dem Spielfeld
+  core/save.ts   Spielstand schreiben und lesen (JSON mit Version)
+  ui/            HTML-Oberfläche über dem Spielfeld, Menü für Spielstände
   main.ts        Startpunkt und Spielschleife
 ```
 
@@ -161,4 +207,8 @@ Platzhalter-Grafik, bis die eigenen Sprites aus Blender da sind:
 - Phase 1 (Fundament): fertig. 128 × 128 Felder mit 60 FPS.
 - Phase 2 (Logistik): fertig, inklusive Planierer. Test: „Holzfäller beliefert Sägewerk über drei Flaggen“.
 - Phase 3 (Wirtschaft), Schritt 1: alle Produktionsketten für Bau und Nahrung. Test: alle 13 Gebäude an einer Straße, 30 Minuten ohne Stau.
-  Als Nächstes: Lagerhaus und Prioritäten, danach Speichern und Laden.
+  Speichern und Laden: fertig (Menü, Autosave, Export/Import).
+  Lagerhaus und Prioritäten: fertig. Damit ist Phase 3 abgeschlossen.
+- Phase 4 (Militär): entfällt in Version 1.
+- Phase 5 (KI-Gegner), Schritt 1: Reiche als Konzept im Kern, Gebiet mit Grenzen, Außenposten mit Nahrung, Sieg bei 50 % Land. Spielstand-Version 2 (alte Spielstände werden umgewandelt).
+  Als Nächstes: mehrere Reiche auf der Karte (Startpositionen, Dialog „Neue Partie“ mit 1–3 Gegnern), dann die KI selbst.

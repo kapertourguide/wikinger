@@ -9,6 +9,32 @@ import { BuildSize, MapObject, Resource, Terrain } from "./types";
  *   Ein Feld (c, r) hat die Ecken oben (c, r), rechts (c+1, r), unten (c+1, r+1), links (c, r+1).
  *   So entstehen weiche Hügel ohne Lücken zwischen den Feldern.
  */
+/** Gespeicherte Karte: Feld-Arrays als Base64. */
+export interface MapSave {
+  width: number;
+  height: number;
+  seed: number;
+  terrain: string;
+  objects: string;
+  resources: string;
+  heights: string;
+}
+
+export function bytesToBase64(bytes: Uint8Array): string {
+  let bin = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) bin += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  return btoa(bin);
+}
+
+export function base64ToBytes(b64: string, expectedLength: number, what: string): Uint8Array {
+  const bin = atob(b64);
+  if (bin.length !== expectedLength) throw new Error(`Spielstand beschädigt: ${what} hat ${bin.length} statt ${expectedLength} Einträge`);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
 export class GameMap {
   readonly terrain: Uint8Array;
   readonly objects: Uint8Array;
@@ -25,6 +51,28 @@ export class GameMap {
     this.objects = new Uint8Array(tiles);
     this.resources = new Uint8Array(tiles);
     this.heights = new Uint8Array((width + 1) * (height + 1));
+  }
+
+  toSave(): MapSave {
+    return {
+      width: this.width,
+      height: this.height,
+      seed: this.seed,
+      terrain: bytesToBase64(this.terrain),
+      objects: bytesToBase64(this.objects),
+      resources: bytesToBase64(this.resources),
+      heights: bytesToBase64(this.heights),
+    };
+  }
+
+  static fromSave(s: MapSave): GameMap {
+    const m = new GameMap(s.width, s.height, s.seed);
+    const tiles = s.width * s.height;
+    m.terrain.set(base64ToBytes(s.terrain, tiles, "Gelände"));
+    m.objects.set(base64ToBytes(s.objects, tiles, "Objekte"));
+    m.resources.set(base64ToBytes(s.resources, tiles, "Rohstoffe"));
+    m.heights.set(base64ToBytes(s.heights, (s.width + 1) * (s.height + 1), "Höhen"));
+    return m;
   }
 
   inBounds(c: number, r: number): boolean {

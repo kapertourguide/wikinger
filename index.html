@@ -27,6 +27,8 @@
       <div class="panel hidden" id="toast"></div>
       <div class="panel small" id="stock"></div>
       <div class="panel" id="controls">
+        <button id="btn-menu" title="Spielstände (M)">Menü</button>
+        <button id="btn-economy" title="Bestände und Prioritäten (P)">Wirtschaft</button>
         <button id="btn-zoom-in" title="Hineinzoomen (+)">+</button>
         <button id="btn-zoom-out" title="Herauszoomen (−)">−</button>
         <button id="btn-spots" title="Bauplätze anzeigen (B)">Bauplätze</button>
@@ -35,6 +37,31 @@
         <button id="btn-new" title="Neue Karte (N)">Neue Karte</button>
       </div>
       <div class="panel small" id="stats"></div>
+    </div>
+    <div id="menu" class="hidden">
+      <div class="panel menu-box">
+        <div class="title">Spielstände</div>
+        <div class="menu-save">
+          <input id="save-name" type="text" maxlength="40" placeholder="Name für den Spielstand" />
+          <button id="btn-save">Speichern</button>
+        </div>
+        <div id="save-list"></div>
+        <div class="menu-footer">
+          <button id="btn-import">Datei laden …</button>
+          <input id="file-import" type="file" accept=".json,application/json" hidden />
+          <button id="btn-menu-close">Schließen</button>
+        </div>
+      </div>
+    </div>
+    <div id="economy" class="modal hidden">
+      <div class="panel menu-box">
+        <div class="title">Wirtschaft</div>
+        <div id="economy-body"></div>
+        <div class="menu-footer">
+          <span></span>
+          <button id="btn-economy-close">Schließen</button>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

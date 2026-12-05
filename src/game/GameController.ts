@@ -2,7 +2,9 @@ import type { Point } from "../core/iso";
 import { OBJECT_NAMES, RESOURCE_NAMES, TERRAIN_NAMES, Terrain } from "../core/types";
 import {
   BUILDINGS,
+  FOOD_TYPES,
   JOB_TOOLS,
+  TERRITORY,
   PLAYER_BUILDINGS,
   STOCK_NAMES,
   TOOL_TYPES,
@@ -10,7 +12,7 @@ import {
   type OutdoorKind,
   type StockType,
 } from "../core/world/defs";
-import type { Building, Flag, Segment, SettlerState, World } from "../core/world/World";
+import { World, type Building, type Flag, type Segment, type SettlerState } from "../core/world/World";
 import type { TileHighlight } from "../render/TileHighlight";
 import type { Hud, PanelAction, PanelContent } from "../ui/Hud";
 import { buildingDebug, flagDebug, globalDebug, roadDebug, tileDebug } from "./debugPanels";
@@ -218,14 +220,20 @@ export class GameController {
     this.highlight.setArea(this.world.map, b && r ? { x: b.x, y: b.y } : null, r);
   }
 
+  /** Lageranzeige unten links: Summe über alle Lager. */
   private showStock(): void {
-    const hq = this.world.hq;
+    const stores = this.world.warehouses().length;
+    const land = `Gebiet ${Math.round(this.world.landShare(0) * 100)} %`;
+    this.hud.showStock(`${stores > 1 ? `Lager (${stores})` : "Langhaus"} · ${land}`, this.stockRows(this.world.totalStock()));
+  }
+
+  private stockRows(stock: Record<StockType, number>): [string, string][] {
     // Bretter und Steine immer zeigen, sonst nur, was da ist
-    const wares = WARE_TYPES.filter((t) => t === "board" || t === "stone" || hq.stock[t] > 0);
-    const tools = TOOL_TYPES.filter((t) => hq.stock[t] > 0);
-    const rows: [string, string][] = wares.map((t) => [STOCK_NAMES[t], String(hq.stock[t])]);
-    if (tools.length) rows.push(["Werkzeug", tools.map((t) => `${hq.stock[t]} ${STOCK_NAMES[t]}`).join(", ")]);
-    this.hud.showStock("Langhaus", rows);
+    const wares = WARE_TYPES.filter((t) => t === "board" || t === "stone" || stock[t] > 0);
+    const tools = TOOL_TYPES.filter((t) => stock[t] > 0);
+    const rows: [string, string][] = wares.map((t) => [STOCK_NAMES[t], String(stock[t])]);
+    if (tools.length) rows.push(["Werkzeug", tools.map((t) => `${stock[t]} ${STOCK_NAMES[t]}`).join(", ")]);
+    return rows;
   }
 
   private flagForTile(t: Point): Flag | null {
@@ -289,6 +297,14 @@ export class GameController {
       rows.push(["Arbeiter", String((counts.get("woodcutter") ?? 0) + (counts.get("sawyer") ?? 0))]);
       rows.push(["Bauarbeiter", String(counts.get("builder") ?? 0)]);
       rows.push(["Bretter hergestellt", String(w.produced.board)]);
+      rows.push(...this.stockRows(b.stock));
+      return { id: `b${b.id}`, title: def.name, rows, actions };
+    }
+
+    if (w.isWarehouse(b)) {
+      rows.push(["Aufgabe", def.info]);
+      rows.push(...this.stockRows(b.stock));
+      actions.push({ label: "Abreißen (Bestand geht verloren)", danger: true, onClick: this.act(() => this.demolishBuilding(b.id)) });
       return { id: `b${b.id}`, title: def.name, rows, actions };
     }
 
@@ -296,9 +312,9 @@ export class GameController {
     if (!b.done) {
       const leveler = b.leveler !== null ? w.settlers.get(b.leveler) : undefined;
       let siteState: string;
-      if (!connected) siteState = "Keine Straße zum Langhaus";
+      if (!connected) siteState = "Keine Straße zu einem Lager";
       else if (!b.leveled && leveler) siteState = leveler.state === "to-level" ? "Planierer unterwegs" : "wird planiert";
-      else if (!b.leveled) siteState = w.hq.stock.shovel > 0 ? "wartet auf Planierer" : "wartet auf Planierer (keine Schaufel im Lager)";
+      else if (!b.leveled) siteState = w.totalStock().shovel > 0 ? "wartet auf Planierer" : "wartet auf Planierer (keine Schaufel im Lager)";
       else siteState = `Baustelle ${Math.round(w.buildProgress(b) * 100)} %`;
       rows.push(["Zustand", siteState]);
       for (const [type, n] of Object.entries(def.cost)) {
@@ -315,7 +331,7 @@ export class GameController {
               : "wartet aufs Planieren"
           : !b.leveled
             ? "kommt nach dem Planieren"
-            : w.hq.stock.hammer > 0
+            : w.totalStock().hammer > 0
               ? "wird geschickt"
               : "kein Hammer im Lager",
       ]);
@@ -324,15 +340,36 @@ export class GameController {
       const worker = b.worker !== null ? w.settlers.get(b.worker) : undefined;
       const tool = JOB_TOOLS[job];
       let state: string;
-      if (worker && b.settings.stopped) state = "angehalten";
+      if (worker && def.eatsFood) {
+        const hungry = !FOOD_TYPES.some((t) => b.stock[t] > 0);
+        const left = Math.max(0, Math.ceil((TERRITORY.shrinkInterval * b.settings.timeFactor - (b.hunger ?? 0)) / 1000));
+        state =
+          worker.state === "to-work"
+            ? "Wächter unterwegs"
+            : !hungry
+              ? "bewacht das Land"
+              : (b.claim ?? 0) > 0
+                ? `hungrig: Gebiet schrumpft in ${left} s`
+                : "hungrig: wartet auf Nahrung";
+      }
+      else if (worker && b.settings.stopped) state = "angehalten";
       else if (worker && b.paused) state = "pausiert: Lager voll";
       else if (worker && worker.state === "gathering" && def.outdoor) state = GATHER_TEXT[def.outdoor.kind];
       else if (worker) state = WORKER_TEXT[worker.state] ?? "in Betrieb";
-      else if (!connected) state = "Keine Straße zum Langhaus";
-      else if (tool && w.hq.stock[tool] <= 0) state = `${STOCK_NAMES[tool]} fehlen im Lager`;
+      else if (!connected) state = "Keine Straße zu einem Lager";
+      else if (tool && w.totalStock()[tool] <= 0) state = `${STOCK_NAMES[tool]} fehlen im Lager`;
       else state = "Arbeiter wird geschickt";
       rows.push(["Zustand", state]);
       rows.push(["Aufgabe", def.info]);
+      if (def.eatsFood) {
+        const food = FOOD_TYPES.reduce((n, t) => n + b.stock[t], 0);
+        const meals = b.meals ?? 0;
+        rows.push(["Nahrung", `${food} / ${TERRITORY.foodCapacity} (Fisch, Fleisch oder Brot)`]);
+        rows.push(["Mahlzeiten", String(meals)]);
+        const r = World.outpostRadius(meals);
+        const nextAt = meals === 0 ? 1 : r >= TERRITORY.outpostMaxRadius ? null : meals + TERRITORY.mealsPerRadius - ((meals - 1) % TERRITORY.mealsPerRadius);
+        rows.push(["Gebiet", r ? `Radius ${r}${nextAt ? ` (größer nach ${nextAt - meals} Mahlzeit${nextAt - meals === 1 ? "" : "en"})` : " (höchstens)"}` : "noch keins (wartet auf Nahrung)"]);
+      }
       for (const [type, n] of Object.entries(def.inputs)) {
         rows.push([STOCK_NAMES[type as StockType], `${b.stock[type as StockType]} / ${n}`]);
       }
@@ -465,6 +502,10 @@ export class GameController {
       ["Höhe", m.tileHeight(t.x, t.y).toFixed(1)],
       ["Neigung", String(m.tileSlope(t.x, t.y))],
       ["Objekt", OBJECT_NAMES[m.getObject(t.x, t.y)]],
+      ["Gebiet", (() => {
+        const o = w.ownerAt(t.x, t.y);
+        return o < 0 ? "niemandes Land" : o === 0 ? "deins" : w.players[o].name;
+      })()],
     ];
     if (terrain === Terrain.Mountain) rows.push(["Rohstoff", RESOURCE_NAMES[m.getResource(t.x, t.y)]]);
 

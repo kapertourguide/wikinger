@@ -33,6 +33,43 @@ export const WARE_PRIORITY: Record<WareType, number> = {
   bread: 9,
 };
 
+/** Nahrung für Außenposten, in dieser Reihenfolge bevorzugt, wenn gleich viel da ist. */
+export const FOOD_TYPES: WareType[] = ["bread", "meat", "fish"];
+
+/** Gebiet und Sieg (Version 1 ohne Militär). */
+export const TERRITORY = {
+  /** Radius des Langhauses. */
+  hqRadius: 9,
+  /** Radius eines Außenpostens nach der ersten Mahlzeit. */
+  outpostStartRadius: 4,
+  /** Alle so viele Mahlzeiten wächst der Radius um 1. */
+  mealsPerRadius: 3,
+  outpostMaxRadius: 8,
+  /** Nahrungsvorrat eines Außenpostens. */
+  foodCapacity: 4,
+  /** Ein Außenposten isst alle so viele ms eine Nahrung. */
+  mealInterval: 60_000,
+  /** So lange ohne Nahrung, bis der Radius um 1 schrumpft (danach jeweils wieder so lange). */
+  shrinkInterval: 90_000,
+  /** Anteil des Landes (alle Felder außer Wasser), mit dem ein Reich gewinnt. */
+  winShare: 0.5,
+};
+
+export const PLAYER_COLORS = [0x2f6fd6, 0xd04a3a, 0xe0b030, 0x8a4ac8];
+export const PLAYER_NAMES = ["Du", "Ragnar", "Freydis", "Bjorn"];
+
+/** Lager: Langhaus und Lagerhäuser. */
+export const WAREHOUSE_TYPES: BuildingType[] = ["hq", "storehouse"];
+
+/**
+ * Verteilung knapper Waren: Welche Betriebe zuerst beliefert werden (Standard-Reihenfolge).
+ * Nur Waren mit mehreren Verbrauchern; Baustellen werden immer vor Betrieben beliefert.
+ */
+export const DEFAULT_DISTRIBUTION: Partial<Record<WareType, BuildingType[]>> = {
+  grain: ["mill", "pigfarm"],
+  water: ["bakery", "pigfarm"],
+};
+
 /**
  * Lagerziel: Betriebe pausieren, wenn niemand ihre Ware braucht und im Lager (plus unterwegs dorthin)
  * schon so viel davon liegt. Verhindert, dass Straßen mit Waren verstopfen, die keiner will.
@@ -75,6 +112,7 @@ export const STOCK_NAMES: Record<StockType, string> = {
 
 export type Job =
   | "carrier"
+  | "guard"
   | "builder"
   | "leveler"
   | "woodcutter"
@@ -92,6 +130,7 @@ export type Job =
 
 export const JOB_NAMES: Record<Job, string> = {
   carrier: "Träger",
+  guard: "Wächter",
   builder: "Bauarbeiter",
   leveler: "Planierer",
   woodcutter: "Holzfäller",
@@ -153,6 +192,8 @@ export interface OutdoorWork {
 
 export type BuildingType =
   | "hq"
+  | "storehouse"
+  | "outpost"
   | "woodcutter"
   | "forester"
   | "quarry"
@@ -179,10 +220,29 @@ export interface BuildingDef {
   inputs: Partial<Record<WareType, number>>;
   /** Kurze Beschreibung fürs Baumenü. */
   info: string;
+  /** Außenposten: braucht Nahrung (Fisch, Fleisch oder Brot) und beansprucht damit Land. */
+  eatsFood?: boolean;
 }
 
 export const BUILDINGS: Record<BuildingType, BuildingDef> = {
   hq: { name: "Langhaus", size: BuildSize.Large, cost: {}, job: null, inputs: {}, info: "Hauptquartier und Lager" },
+  outpost: {
+    name: "Außenposten",
+    size: BuildSize.Small,
+    cost: { board: 2, stone: 2 },
+    job: "guard",
+    inputs: {},
+    eatsFood: true,
+    info: "Beansprucht Land, wenn er mit Nahrung versorgt wird",
+  },
+  storehouse: {
+    name: "Lagerhaus",
+    size: BuildSize.Medium,
+    cost: { board: 4, stone: 3 },
+    job: null,
+    inputs: {},
+    info: "Zusätzliches Lager: kürzere Wege für Waren, Siedler und Werkzeug",
+  },
 
   // Bau-Kette
   woodcutter: {
@@ -299,6 +359,8 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
 
 /** Was der Spieler über das Baumenü setzen darf, in Menü-Reihenfolge (das Langhaus steht von Anfang an). */
 export const PLAYER_BUILDINGS: BuildingType[] = [
+  "outpost",
+  "storehouse",
   "woodcutter",
   "forester",
   "quarry",

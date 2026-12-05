@@ -1,10 +1,15 @@
 import { MAX_SLOPE_LARGE, MAX_SLOPE_MEDIUM, MAX_SLOPE_SMALL } from "../constants";
-import type { GameMap } from "../GameMap";
+import { base64ToBytes, bytesToBase64, GameMap, type MapSave } from "../GameMap";
 import { BuildSize, MapObject, OBJECT_NAMES, TERRAIN_NAMES, Terrain } from "../types";
 import { Random } from "../random";
 import {
   BALANCE,
   BUILDINGS,
+  DEFAULT_DISTRIBUTION,
+  FOOD_TYPES,
+  PLAYER_COLORS,
+  PLAYER_NAMES,
+  TERRITORY,
   JOB_TOOLS,
   OUTDOOR_OUTPUT,
   START_STOCK,
@@ -12,6 +17,7 @@ import {
   TOOL_TYPES,
   WARE_PRIORITY,
   WARE_TYPES,
+  WAREHOUSE_TYPES,
   type BuildingType,
   type Job,
   type OutdoorKind,
@@ -33,6 +39,7 @@ export interface Flag {
   wares: number[];
   segments: number[];
   building: number | null;
+  owner: number;
 }
 
 /** Ein Straßenabschnitt zwischen zwei Flaggen. Auf jedem arbeitet genau ein Träger. */
@@ -43,6 +50,7 @@ export interface Segment {
   /** Felder von Flagge a bis Flagge b, beide Enden eingeschlossen. */
   path: Tile[];
   carrier: number | null;
+  owner: number;
 }
 
 /** Einstellungen pro Gebäude. „Angehalten“ ist eine normale Spielfunktion, der Rest dient dem Debuggen. */
@@ -84,6 +92,12 @@ export interface Building {
   leveler: number | null;
   builder: number | null;
   worker: number | null;
+  owner: number;
+  /** Außenposten: bisher gegessene Mahlzeiten (für das Wachstum) und beanspruchter Radius. */
+  meals?: number;
+  claim?: number;
+  /** Außenposten: wie lange schon ohne Nahrung (ms); bei TERRITORY.shrinkInterval schrumpft der Radius. */
+  hunger?: number;
 }
 
 export interface Ware {
@@ -96,6 +110,7 @@ export interface Ware {
   dest: number | null;
   /** Nächster Straßenabschnitt auf dem Weg zum Ziel. */
   nextSeg: number | null;
+  owner: number;
 }
 
 export type SettlerState =
@@ -139,6 +154,54 @@ export interface Settler {
   carrying: WareType | null;
   /** Ziel draußen (Baum, Felsen, Feld, Angelplatz …), für andere reserviert. */
   target: Tile | null;
+  /** Lager, in das der Siedler gerade heimkehrt (bekommt dort sein Werkzeug zurück). */
+  home?: number | null;
+  owner: number;
+}
+
+/** Ein Reich: der Spieler oder ein KI-Gegner. Alles im Reich gehört ihm (`owner` = id). */
+export interface Player {
+  id: number;
+  name: string;
+  color: number;
+  ai: boolean;
+  hqId: number;
+  /** Transport-Reihenfolge der Waren: vorne = wird zuerst getragen. */
+  transportOrder: WareType[];
+  /** Verteilung knapper Waren: Betriebe vorne werden zuerst beliefert. */
+  distribution: Partial<Record<WareType, BuildingType[]>>;
+  produced: Record<WareType, number>;
+  /** Wird eine Ware gerade gebraucht (von einem Betrieb oder fürs Lagerziel)? */
+  wanted: Record<WareType, boolean>;
+  /** Anzahl eigener Landfelder (ohne Wasser). */
+  land: number;
+}
+
+/** Alles, was eine Welt zum Weiterspielen braucht. Belegungs-Arrays werden beim Laden neu aufgebaut. */
+export interface WorldSave {
+  map: MapSave;
+  time: number;
+  nextId: number;
+  economyTimer: number;
+  rng: number;
+  /** Nur Spielstand-Version 1 (ein Spieler): */
+  hqId?: number;
+  produced?: Record<WareType, number>;
+  wanted?: Record<WareType, boolean>;
+  flags: Flag[];
+  segments: Segment[];
+  buildings: Building[];
+  wares: Ware[];
+  settlers: Settler[];
+  growth: [number, number][];
+  rockStones: [number, number][];
+  /** Spielstand-Version 1 hatte die Einstellungen direkt in der Welt (nur ein Spieler). */
+  transportOrder?: WareType[];
+  distribution?: Partial<Record<WareType, BuildingType[]>>;
+  /** Ab Version 2: Reiche, Gebiet (Base64, Besitzer + 1) und Sieger. */
+  players?: Player[];
+  territory?: string;
+  winner?: number | null;
 }
 
 /**
@@ -189,9 +252,17 @@ export class World {
   changedTiles: Tile[] = [];
   /** Eckpunkte, deren Höhe sich geändert hat (Planierer). Die Darstellung baut das Gelände dort neu. */
   changedHeights: Tile[] = [];
-  readonly produced: Record<WareType, number> = emptyWares();
+  /** Gebiet: Besitzer je Feld (−1 = niemand). */
+  readonly territory: Int8Array;
+  /** Wird true, wenn sich Grenzen ändern (für die Darstellung). */
+  territoryDirty = true;
+  /** Alle Reiche; Index = Besitzer-Nummer. Reich 0 ist der Spieler. */
+  readonly players: Player[] = [];
+  /** Reich, das gewonnen hat (null = Spiel läuft). */
+  winner: number | null = null;
+  /** Felder, die zum Land zählen (alles außer Wasser). */
+  landTotal: number;
 
-  hqId = -1;
   time = 0;
   private nextId = 1;
   private economyTimer = 0;
@@ -202,8 +273,8 @@ export class World {
   /** Verbleibende Steine pro angebrochenem Felsen. */
   private readonly rockStones = new Map<number, number>();
   private readonly rng: Random;
-  /** Wird eine Ware gerade gebraucht (von einem Betrieb oder fürs Lagerziel)? Jede Wirtschaftsrunde neu berechnet. */
-  private wanted: Record<WareType, boolean> = Object.fromEntries(WARE_TYPES.map((t) => [t, true])) as Record<WareType, boolean>;
+  /** Transport-Rang je Reich und Ware, aus `Player.transportOrder` berechnet. */
+  private readonly transportRanks = new Map<number, Record<WareType, number>>();
 
   constructor(readonly map: GameMap) {
     const n = map.width * map.height;
@@ -211,12 +282,212 @@ export class World {
     this.roadAt = new Int32Array(n).fill(-1);
     this.buildingAt = new Int32Array(n).fill(-1);
     this.footprintAt = new Int32Array(n).fill(-1);
+    this.territory = new Int8Array(n).fill(-1);
     this.rng = new Random(map.seed ^ 0x5bd1e995);
+    this.landTotal = 0;
+    for (let i = 0; i < n; i++) if (map.terrain[i] !== Terrain.Water) this.landTotal++;
   }
 
-  /** Neue Welt mit Langhaus möglichst nahe der Kartenmitte. */
+  // ---------------------------------------------------------------- Reiche
+
+  /** Neues Reich anlegen (Farbe und Name nach Nummer). */
+  addPlayer(ai = false): Player {
+    const id = this.players.length;
+    const p: Player = {
+      id,
+      name: PLAYER_NAMES[id] ?? `Reich ${id + 1}`,
+      color: PLAYER_COLORS[id % PLAYER_COLORS.length],
+      ai,
+      hqId: -1,
+      transportOrder: [...WARE_TYPES].sort((a, b) => WARE_PRIORITY[a] - WARE_PRIORITY[b]),
+      distribution: structuredClone(DEFAULT_DISTRIBUTION),
+      produced: emptyWares(),
+      wanted: Object.fromEntries(WARE_TYPES.map((t) => [t, true])) as Record<WareType, boolean>,
+      land: 0,
+    };
+    this.players.push(p);
+    this.setTransportOrder(p.transportOrder, id);
+    return p;
+  }
+
+  player(id: number): Player {
+    return this.players[id];
+  }
+
+  /** Langhaus eines Reichs. */
+  hqOf(owner: number): Building {
+    return this.buildings.get(this.players[owner].hqId)!;
+  }
+
+  /** Langhaus des Spielers (Reich 0). */
+  get hq(): Building {
+    return this.hqOf(0);
+  }
+
+  get hqId(): number {
+    return this.players[0]?.hqId ?? -1;
+  }
+
+  /** Hergestelltes des Spielers (Reich 0). */
+  get produced(): Record<WareType, number> {
+    return this.players[0].produced;
+  }
+
+  get transportOrder(): WareType[] {
+    return this.players[0].transportOrder;
+  }
+
+  get distribution(): Partial<Record<WareType, BuildingType[]>> {
+    return this.players[0].distribution;
+  }
+
+  set distribution(d: Partial<Record<WareType, BuildingType[]>>) {
+    this.players[0].distribution = d;
+  }
+
+  // ---------------------------------------------------------------- Gebiet
+
+  ownerAt(x: number, y: number): number {
+    return this.map.inBounds(x, y) ? this.territory[this.idx(x, y)] : -1;
+  }
+
+  /** Freies Land im Umkreis für ein Reich beanspruchen (schon vergebenes Land bleibt, wie es ist). */
+  claim(owner: number, cx: number, cy: number, radius: number): number {
+    let gained = 0;
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        if (dx * dx + dy * dy > radius * radius + radius) continue; // etwas runder als ein reiner Kreis
+        const x = cx + dx;
+        const y = cy + dy;
+        if (!this.map.inBounds(x, y)) continue;
+        const i = this.idx(x, y);
+        if (this.territory[i] !== -1) continue;
+        this.territory[i] = owner;
+        if (this.map.terrain[i] !== Terrain.Water) {
+          this.players[owner].land++;
+          gained++;
+        }
+      }
+    }
+    if (gained) this.territoryDirty = true;
+    return gained;
+  }
+
+  /** Anteil des Landes, das einem Reich gehört (0 bis 1). */
+  landShare(owner: number): number {
+    return this.landTotal ? this.players[owner].land / this.landTotal : 0;
+  }
+
+  private checkWinner(): void {
+    if (this.winner !== null) return;
+    for (const p of this.players) if (this.landShare(p.id) >= TERRITORY.winShare) this.winner = p.id;
+  }
+
+  /** Debug/Tests: alles noch freie Land einem Reich geben. */
+  debugClaimAll(owner = 0): void {
+    this.claim(owner, Math.floor(this.map.width / 2), Math.floor(this.map.height / 2), Math.max(this.map.width, this.map.height));
+  }
+
+  // ---------------------------------------------------------------- Speichern und Laden
+
+  /** Momentaufnahme der Welt. Danach sofort mit JSON.stringify sichern (enthält Verweise auf lebende Objekte). */
+  toSave(): WorldSave {
+    return {
+      map: this.map.toSave(),
+      time: this.time,
+      nextId: this.nextId,
+      economyTimer: this.economyTimer,
+      rng: this.rng.getState(),
+      players: this.players,
+      territory: bytesToBase64(Uint8Array.from(this.territory, (v) => v + 1)),
+      winner: this.winner,
+      flags: [...this.flags.values()],
+      segments: [...this.segments.values()],
+      buildings: [...this.buildings.values()],
+      wares: [...this.wares.values()],
+      settlers: [...this.settlers.values()],
+      growth: [...this.growth],
+      rockStones: [...this.rockStones],
+    };
+  }
+
+  /** Welt aus einem Spielstand wiederherstellen. Reihenfolgen bleiben erhalten, damit das Spiel identisch weiterläuft. */
+  static fromSave(s: WorldSave): World {
+    const world = new World(GameMap.fromSave(s.map));
+    world.time = s.time;
+    world.nextId = s.nextId;
+    world.economyTimer = s.economyTimer;
+    world.rng.setState(s.rng);
+    world.winner = s.winner ?? null;
+    if (s.players) {
+      for (const p of s.players) {
+        world.players.push({ ...p, distribution: { ...DEFAULT_DISTRIBUTION, ...p.distribution } });
+        world.setTransportOrder(p.transportOrder, p.id);
+      }
+    } else {
+      // Spielstand-Version 1: ein Spieler, Einstellungen lagen direkt in der Welt
+      const p = world.addPlayer();
+      p.hqId = s.hqId ?? -1;
+      if (s.produced) Object.assign(p.produced, s.produced);
+      if (s.wanted) Object.assign(p.wanted, s.wanted);
+      if (s.transportOrder) world.setTransportOrder(s.transportOrder, 0);
+      if (s.distribution) p.distribution = { ...DEFAULT_DISTRIBUTION, ...s.distribution };
+    }
+    const idx = (x: number, y: number) => y * world.map.width + x;
+
+    for (const f of s.flags) {
+      world.flags.set(f.id, f);
+      world.flagAt[idx(f.x, f.y)] = f.id;
+    }
+    for (const seg of s.segments) {
+      world.segments.set(seg.id, seg);
+      for (let i = 1; i < seg.path.length - 1; i++) world.roadAt[idx(seg.path[i].x, seg.path[i].y)] = seg.id;
+    }
+    for (const b of s.buildings) {
+      // Ältere Spielstände ohne neuere Felder bekommen Standardwerte
+      b.settings = { ...DEFAULT_SETTINGS, ...b.settings };
+      world.buildings.set(b.id, b);
+      world.buildingAt[idx(b.x, b.y)] = b.id;
+      if (BUILDINGS[b.type].size === BuildSize.Large) {
+        for (const t of world.backTiles(b.x, b.y)) if (world.map.inBounds(t.x, t.y)) world.footprintAt[idx(t.x, t.y)] = b.id;
+      }
+    }
+    for (const w of s.wares) world.wares.set(w.id, w);
+    for (const st of s.settlers) {
+      world.settlers.set(st.id, st);
+      if (st.target) world.reservedTiles.add(idx(st.target.x, st.target.y));
+    }
+    for (const [i, ms] of s.growth) world.growth.set(i, ms);
+    for (const [i, n] of s.rockStones) world.rockStones.set(i, n);
+    // Spielstand-Version 1: alles gehört Reich 0
+    for (const e of [...s.flags, ...s.segments, ...s.buildings, ...s.wares, ...s.settlers]) e.owner ??= 0;
+    if (s.territory) {
+      const t = base64ToBytes(s.territory, world.territory.length, "Gebiet");
+      for (let i = 0; i < t.length; i++) world.territory[i] = t[i] - 1;
+    } else {
+      // Version 1 kannte kein Gebiet: Langhaus-Radius und etwas Land um alles Gebaute
+      const hq = world.buildings.get(world.players[0].hqId);
+      if (hq) world.claim(0, hq.x, hq.y, TERRITORY.hqRadius);
+      for (const b of s.buildings) world.claim(0, b.x, b.y, TERRITORY.outpostStartRadius);
+      for (const f of s.flags) world.claim(0, f.x, f.y, 2);
+    }
+    // Landfläche je Reich aus dem Gebiet neu zählen (sicherer als gespeicherte Zahlen)
+    for (const p of world.players) p.land = 0;
+    for (let i = 0; i < world.territory.length; i++) {
+      const o = world.territory[i];
+      if (o >= 0 && world.map.terrain[i] !== Terrain.Water) world.players[o].land++;
+    }
+    for (const p of world.players) {
+      if (!world.buildings.has(p.hqId)) throw new Error(`Spielstand beschädigt: Langhaus von ${p.name} fehlt`);
+    }
+    world.staticDirty = true;
+    return world;
+  }
+
+  /** Neue Welt mit dem Spieler und seinem Langhaus möglichst nahe der Kartenmitte. */
   static create(map: GameMap): World {
     const world = new World(map);
+    world.addPlayer();
     const cx = Math.floor(map.width / 2);
     const cy = Math.floor(map.height / 2);
     for (let radius = 0; radius < Math.max(map.width, map.height); radius++) {
@@ -233,11 +504,14 @@ export class World {
     throw new Error("Kein Platz für das Langhaus gefunden");
   }
 
-  placeHQ(x: number, y: number): Building {
-    const hq = this.placeBuilding("hq", x, y, true);
-    if (!hq) throw new Error("Langhaus kann hier nicht stehen");
+  /** Langhaus eines Reichs setzen und Startgebiet beanspruchen (legt das Reich an, falls nötig). */
+  placeHQ(x: number, y: number, owner = 0): Building {
+    while (this.players.length <= owner) this.addPlayer(this.players.length > 0);
+    if (!this.canPlaceBuilding("hq", x, y, undefined, undefined, owner)) throw new Error("Langhaus kann hier nicht stehen");
+    this.claim(owner, x, y, TERRITORY.hqRadius);
+    const hq = this.placeBuilding("hq", x, y, true, owner)!;
     hq.stock = { ...START_STOCK };
-    this.hqId = hq.id;
+    this.players[owner].hqId = hq.id;
     this.levelInstant(hq);
     // Startgebiet freiräumen, damit Platz für die ersten Straßen und Gebäude ist
     for (let dy = -3; dy <= 3; dy++) {
@@ -252,10 +526,6 @@ export class World {
       }
     }
     return hq;
-  }
-
-  get hq(): Building {
-    return this.buildings.get(this.hqId)!;
   }
 
   // ---------------------------------------------------------------- Abfragen
@@ -286,11 +556,11 @@ export class World {
   }
 
   /** Größtes, was der Spieler auf diesem Feld bauen könnte (für die Bauplatz-Markierungen). */
-  buildSpot(x: number, y: number): BuildSize {
-    if (this.canPlaceBuilding("hq", x, y)) return BuildSize.Large;
-    if (this.canPlaceBuilding("sawmill", x, y)) return BuildSize.Medium;
-    if (this.canPlaceBuilding("woodcutter", x, y)) return BuildSize.Small;
-    if (this.canPlaceFlag(x, y) && this.roadAt[this.idx(x, y)] < 0) return BuildSize.Flag;
+  buildSpot(x: number, y: number, owner = 0): BuildSize {
+    if (this.canPlaceBuilding("farm", x, y, undefined, undefined, owner)) return BuildSize.Large;
+    if (this.canPlaceBuilding("sawmill", x, y, undefined, undefined, owner)) return BuildSize.Medium;
+    if (this.canPlaceBuilding("woodcutter", x, y, undefined, undefined, owner)) return BuildSize.Small;
+    if (this.canPlaceFlag(x, y, undefined, undefined, owner) && this.roadAt[this.idx(x, y)] < 0) return BuildSize.Flag;
     return BuildSize.None;
   }
 
@@ -301,8 +571,8 @@ export class World {
   }
 
   /** Wird diese Ware gerade gebraucht (von einem Betrieb oder fürs Lagerziel)? */
-  isWanted(type: WareType): boolean {
-    return this.wanted[type];
+  isWanted(type: WareType, owner = 0): boolean {
+    return this.players[owner].wanted[type];
   }
 
   /** Waren, die gerade zu diesem Gebäude unterwegs sind. */
@@ -355,15 +625,70 @@ export class World {
   }
 
   /** Debug: Langhaus mit Baustoffen und Werkzeug auffüllen. */
-  debugFillHQ(): void {
-    const hq = this.hq;
+  debugFillHQ(owner = 0): void {
+    const hq = this.hqOf(owner);
     hq.stock.board += 30;
     hq.stock.stone += 30;
     for (const t of TOOL_TYPES) hq.stock[t] += 5;
   }
 
+  /** Mit irgendeinem Lager über Straßen verbunden? */
   isConnected(b: Building): boolean {
-    return this.routeFlags(this.hq.flag, b.flag) !== null;
+    const dist = this.flagDistances(b.flag);
+    return this.warehouses(b.owner).some((w) => dist.has(w.flag));
+  }
+
+  // ---------------------------------------------------------------- Lager und Prioritäten
+
+  isWarehouse(b: Building | undefined): boolean {
+    return !!b && b.done && WAREHOUSE_TYPES.includes(b.type);
+  }
+
+  /** Alle fertigen Lager (Langhaus und Lagerhäuser) eines Reichs. */
+  warehouses(owner = 0): Building[] {
+    return [...this.buildings.values()].filter((b) => b.owner === owner && this.isWarehouse(b));
+  }
+
+  /** Gesamtbestand aller Lager eines Reichs. */
+  totalStock(owner = 0): Record<StockType, number> {
+    const sum = emptyStock();
+    for (const w of this.warehouses(owner)) for (const k of Object.keys(sum) as StockType[]) sum[k] += w.stock[k];
+    return sum;
+  }
+
+  /** Nächstes Lager (über Straßen) zu einer Flagge, optional nur Lager, die `ok` erfüllen. */
+  private nearestWarehouse(owner: number, dist: Map<number, number>, ok: (w: Building) => boolean = () => true): Building | null {
+    let best: Building | null = null;
+    let bestD = Infinity;
+    for (const w of this.warehouses(owner)) {
+      const d = dist.get(w.flag);
+      if (d !== undefined && d < bestD && ok(w)) {
+        best = w;
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
+  /** Neue Transport-Reihenfolge setzen (fehlende Waren werden hinten angehängt). */
+  setTransportOrder(order: WareType[], owner = 0): void {
+    const clean = order.filter((t, i) => WARE_TYPES.includes(t) && order.indexOf(t) === i);
+    for (const t of WARE_TYPES) if (!clean.includes(t)) clean.push(t);
+    this.players[owner].transportOrder = clean;
+    const rank = {} as Record<WareType, number>;
+    clean.forEach((t, i) => (rank[t] = i));
+    this.transportRanks.set(owner, rank);
+  }
+
+  private transportRank(owner: number, type: WareType): number {
+    return this.transportRanks.get(owner)?.[type] ?? WARE_PRIORITY[type];
+  }
+
+  /** Rang eines Betriebs bei der Verteilung einer Ware (kleiner = zuerst). */
+  private distributionRank(b: Building, type: WareType): number {
+    const order = this.players[b.owner].distribution[type];
+    const i = order ? order.indexOf(b.type) : -1;
+    return i < 0 ? 99 : i;
   }
 
   private totalCost(type: BuildingType): number {
@@ -376,13 +701,19 @@ export class World {
    * Darf hier eine Flagge stehen? Mit `why` werden alle Gründe dagegen gesammelt (für die Diagnose),
    * ohne `why` bricht die Prüfung beim ersten Grund ab (schnell, für das Spiel).
    */
-  canPlaceFlag(x: number, y: number, why?: string[], at?: Tile[]): boolean {
+  canPlaceFlag(x: number, y: number, why?: string[], at?: Tile[], owner = 0, checkLand = true): boolean {
     const m = this.map;
     if (!m.inBounds(x, y)) {
       why?.push("außerhalb der Karte");
       return false;
     }
-    let ok = true;
+    const land = this.territory[this.idx(x, y)];
+    if (checkLand ? land !== owner : land !== owner && land !== -1) {
+      why?.push(land === -1 ? "außerhalb des eigenen Gebiets" : `Gebiet von ${this.players[land].name}`);
+      at?.push({ x, y });
+      if (!why) return false;
+    }
+    let ok = checkLand ? this.territory[this.idx(x, y)] === owner : this.territory[this.idx(x, y)] <= -1 || this.territory[this.idx(x, y)] === owner;
     /** Grund merken; `tile` ist das Feld, das stört (für die Debug-Anzeige auf der Karte). */
     const fail = (reason: string, tile?: Tile) => {
       ok = false;
@@ -418,9 +749,9 @@ export class World {
     return ok;
   }
 
-  placeFlag(x: number, y: number): Flag | null {
-    if (!this.canPlaceFlag(x, y)) return null;
-    const flag: Flag = { id: this.nextId++, x, y, wares: [], segments: [], building: null };
+  placeFlag(x: number, y: number, owner = 0, checkLand = true): Flag | null {
+    if (!this.canPlaceFlag(x, y, undefined, undefined, owner, checkLand)) return null;
+    const flag: Flag = { id: this.nextId++, x, y, wares: [], segments: [], building: null, owner };
     this.flags.set(flag.id, flag);
     const i = this.idx(x, y);
     this.flagAt[i] = flag.id;
@@ -433,7 +764,7 @@ export class World {
   removeFlag(id: number): boolean {
     const flag = this.flags.get(id);
     if (!flag) return false;
-    if (flag.building === this.hqId) return false;
+    if (flag.building !== null && this.buildings.get(flag.building)?.type === "hq") return false;
     if (flag.building !== null) this.removeBuilding(flag.building);
     for (const segId of [...flag.segments]) this.removeSegment(segId);
     for (const wid of flag.wares) this.deleteWare(wid);
@@ -445,13 +776,14 @@ export class World {
 
   // ---------------------------------------------------------------- Straßen
 
-  private roadPassable = (x: number, y: number): boolean => {
+  private roadPassable(owner: number, x: number, y: number): boolean {
+    if (this.territory[this.idx(x, y)] !== owner) return false;
     const t = this.map.getTerrain(x, y);
     if (t === Terrain.Water || t === Terrain.Swamp) return false;
     if (this.map.getObject(x, y) !== MapObject.None) return false;
     const i = this.idx(x, y);
     return this.buildingAt[i] < 0 && this.footprintAt[i] < 0 && this.roadAt[i] < 0 && this.flagAt[i] < 0;
-  };
+  }
 
   private roadStepCost = (fx: number, fy: number, tx: number, ty: number): number =>
     1 + Math.abs(this.map.tileHeight(fx, fy) - this.map.tileHeight(tx, ty)) * 0.6;
@@ -462,13 +794,14 @@ export class World {
     if (!from || !this.map.inBounds(tx, ty)) return null;
     if (from.x === tx && from.y === ty) return null;
     const target = this.flagIdAt(tx, ty);
-    if (target < 0 && !this.canPlaceFlag(tx, ty)) return null;
+    if (target >= 0 && this.flags.get(target)!.owner !== from.owner) return null;
+    if (target < 0 && !this.canPlaceFlag(tx, ty, undefined, undefined, from.owner)) return null;
     const path = findTilePath(
       { x: from.x, y: from.y },
       { x: tx, y: ty },
       this.map.width,
       this.map.height,
-      this.roadPassable,
+      (x, y) => this.roadPassable(from.owner, x, y),
       this.roadStepCost,
       BALANCE.maxRoadLength,
     );
@@ -483,7 +816,7 @@ export class World {
     if (!path) return null;
     let target = this.flagIdAt(tx, ty);
     if (target < 0) {
-      const f = this.placeFlag(tx, ty);
+      const f = this.placeFlag(tx, ty, this.flags.get(fromFlagId)!.owner);
       if (!f) return null;
       target = f.id;
     }
@@ -491,7 +824,7 @@ export class World {
   }
 
   private createSegment(a: number, b: number, path: Tile[]): Segment {
-    const seg: Segment = { id: this.nextId++, a, b, path, carrier: null };
+    const seg: Segment = { id: this.nextId++, a, b, path, carrier: null, owner: this.flags.get(a)!.owner };
     this.segments.set(seg.id, seg);
     for (let i = 1; i < path.length - 1; i++) this.roadAt[this.idx(path[i].x, path[i].y)] = seg.id;
     this.flags.get(a)!.segments.push(seg.id);
@@ -567,13 +900,21 @@ export class World {
   // ---------------------------------------------------------------- Gebäude
 
   /** Darf dieses Gebäude hier stehen? `why` sammelt alle Gründe dagegen, wie bei `canPlaceFlag`. */
-  canPlaceBuilding(type: BuildingType, x: number, y: number, why?: string[], at?: Tile[]): boolean {
+  canPlaceBuilding(type: BuildingType, x: number, y: number, why?: string[], at?: Tile[], owner = 0): boolean {
     const m = this.map;
     if (!m.inBounds(x, y)) {
       why?.push("außerhalb der Karte");
       return false;
     }
-    let ok = true;
+    // Das Langhaus kommt auf freies Land (es beansprucht sein Gebiet selbst), alles andere nur ins eigene Gebiet
+    const checkLand = type !== "hq";
+    const land = this.territory[this.idx(x, y)];
+    let ok = checkLand ? land === owner : land === -1 || land === owner;
+    if (!ok) {
+      why?.push(land === -1 ? "außerhalb des eigenen Gebiets" : `Gebiet von ${this.players[land].name}`);
+      at?.push({ x, y });
+      if (!why) return false;
+    }
     const fail = (reason: string, tile?: Tile) => {
       ok = false;
       why?.push(reason);
@@ -583,7 +924,7 @@ export class World {
     const here = { x, y };
     const need = BUILDINGS[type].size;
     const sizeWhy: string[] | undefined = why ? [] : undefined;
-    const size = this.siteSize(x, y, sizeWhy, need, at);
+    const size = this.siteSize(x, y, sizeWhy, need, at, owner);
     if (size === BuildSize.Mine || size < need) {
       if (!why) return false;
       ok = false;
@@ -603,10 +944,12 @@ export class World {
     }
     const existing = this.flagIdAt(fx, fy);
     if (existing >= 0) {
-      if (this.flags.get(existing)!.building !== null && fail(`die Flagge rechts unten (${fx}/${fy}) gehört schon zu einem Gebäude`, { x: fx, y: fy })) return false;
+      const ef = this.flags.get(existing)!;
+      if (ef.owner !== owner && fail(`die Flagge rechts unten (${fx}/${fy}) gehört einem anderen Reich`, { x: fx, y: fy })) return false;
+      if (ef.building !== null && fail(`die Flagge rechts unten (${fx}/${fy}) gehört schon zu einem Gebäude`, { x: fx, y: fy })) return false;
     } else {
       const flagWhy: string[] | undefined = why ? [] : undefined;
-      if (!this.canPlaceFlag(fx, fy, flagWhy, at)) {
+      if (!this.canPlaceFlag(fx, fy, flagWhy, at, owner, checkLand)) {
         if (!why) return false;
         ok = false;
         for (const r of flagWhy!) why.push(`Flaggenplatz ${fx}/${fy} (rechts unten): ${r}`);
@@ -646,7 +989,7 @@ export class World {
    * - klein: Neigung bis 4
    * Mit `why` werden die Gründe gesammelt, warum es nicht für `need` reicht.
    */
-  siteSize(x: number, y: number, why?: string[], need: BuildSize = BuildSize.Large, at?: Tile[]): BuildSize {
+  siteSize(x: number, y: number, why?: string[], need: BuildSize = BuildSize.Large, at?: Tile[], owner = 0): BuildSize {
     const m = this.map;
     const base = m.buildSize(x, y);
     if (base === BuildSize.Mine || base < BuildSize.Small) {
@@ -681,7 +1024,9 @@ export class World {
         if (!m.inBounds(t.x, t.y)) continue;
         const i = this.idx(t.x, t.y);
         const where = `(${t.x}/${t.y}, ${screenDirection(t.x - x, t.y - y)})`;
-        if (this.roadAt[i] >= 0) problems.push(`Straße ${where}`);
+        const land = this.territory[i];
+        if (land !== -1 && land !== owner) problems.push(`fremdes Gebiet ${where}`);
+        else if (this.roadAt[i] >= 0) problems.push(`Straße ${where}`);
         else if (this.flagAt[i] >= 0) problems.push(`Flagge ${where}`);
         else continue;
         tiles.push(t);
@@ -728,11 +1073,11 @@ export class World {
     return `zu steil: Neigung ${slope}, erlaubt höchstens ${max}`;
   }
 
-  placeBuilding(type: BuildingType, x: number, y: number, done = false): Building | null {
-    if (!this.canPlaceBuilding(type, x, y)) return null;
+  placeBuilding(type: BuildingType, x: number, y: number, done = false, owner = 0): Building | null {
+    if (!this.canPlaceBuilding(type, x, y, undefined, undefined, owner)) return null;
     let flagId = this.flagIdAt(x + 1, y);
     if (flagId < 0) {
-      const f = this.placeFlag(x + 1, y);
+      const f = this.placeFlag(x + 1, y, owner, type !== "hq");
       if (!f) return null;
       flagId = f.id;
     }
@@ -755,6 +1100,8 @@ export class World {
       leveler: null,
       builder: null,
       worker: null,
+      owner,
+      ...(BUILDINGS[type].eatsFood ? { meals: 0, claim: 0 } : {}),
     };
     this.buildings.set(b.id, b);
     this.buildingAt[this.idx(x, y)] = b.id;
@@ -768,7 +1115,7 @@ export class World {
 
   removeBuilding(id: number): boolean {
     const b = this.buildings.get(id);
-    if (!b || id === this.hqId) return false;
+    if (!b || b.type === "hq") return false;
     for (const sid of [b.leveler, b.builder, b.worker]) {
       const s = sid !== null ? this.settlers.get(sid) : undefined;
       if (s) this.removeSettler(s, true);
@@ -785,13 +1132,20 @@ export class World {
     for (const t of this.backTiles(b.x, b.y)) {
       if (this.map.inBounds(t.x, t.y) && this.footprintAt[this.idx(t.x, t.y)] === b.id) this.footprintAt[this.idx(t.x, t.y)] = -1;
     }
+    // Ein abgerissener Außenposten gibt sein Land frei (Bebautes und anderweitig Abgedecktes bleibt)
+    if ((b.claim ?? 0) > 0) {
+      const r = b.claim!;
+      b.claim = 0;
+      this.buildings.delete(id);
+      this.releaseLand(b.owner, b.x, b.y, r);
+    }
     this.buildings.delete(id);
     this.staticDirty = true;
     return true;
   }
 
   private deliver(b: Building, type: WareType): void {
-    if (b.type === "hq" || b.done) b.stock[type]++;
+    if (this.isWarehouse(b) || b.done) b.stock[type]++;
     else b.delivered[type]++;
   }
 
@@ -866,8 +1220,8 @@ export class World {
 
   // ---------------------------------------------------------------- Waren
 
-  private newWare(type: WareType, dest: number | null): Ware {
-    const w: Ware = { id: this.nextId++, type, flag: null, carrier: null, dest, nextSeg: null };
+  private newWare(type: WareType, dest: number | null, owner: number): Ware {
+    const w: Ware = { id: this.nextId++, type, flag: null, carrier: null, dest, nextSeg: null, owner };
     this.wares.set(w.id, w);
     return w;
   }
@@ -945,8 +1299,6 @@ export class World {
 
   /** Verteilt Arbeit: Träger und Arbeiter anstellen, Waren zu Bedarf zuordnen. */
   private economy(): void {
-    const hq = this.hq;
-
     for (const seg of this.segments.values()) if (seg.carrier === null) this.spawnCarrier(seg);
 
     for (const b of this.buildings.values()) {
@@ -958,7 +1310,7 @@ export class World {
       if (b.done && job && b.worker === null) this.spawnWorker(b, job);
     }
 
-    // Bedarf decken: erst freie Waren unterwegs, dann aus dem Lager
+    // Was ist schon unterwegs?
     const incoming = new Map<number, Record<WareType, number>>();
     for (const w of this.wares.values()) {
       if (w.dest === null) continue;
@@ -966,61 +1318,111 @@ export class World {
       rec[w.type]++;
       incoming.set(w.dest, rec);
     }
-    const hqFlag = this.flags.get(hq.flag)!;
-    for (const b of this.buildings.values()) {
-      if (b.type === "hq") continue;
+    const distCache = new Map<number, Map<number, number>>();
+    const distFrom = (flag: number) => {
+      let d = distCache.get(flag);
+      if (!d) distCache.set(flag, (d = this.flagDistances(flag)));
+      return d;
+    };
+
+    // Jedes Reich wirtschaftet für sich (Straßennetze verschiedener Reiche sind nie verbunden)
+    for (const player of this.players) this.economyFor(player, incoming, distFrom);
+
+    this.rerouteWares();
+    this.checkWinner();
+  }
+
+  private economyFor(
+    player: Player,
+    incoming: Map<number, Record<WareType, number>>,
+    distFrom: (flag: number) => Map<number, number>,
+  ): void {
+    const owner = player.id;
+    const warehouses = this.warehouses(owner);
+    const storeIds = new Set(warehouses.map((w) => w.id));
+    const isStore = (id: number | null) => id === null || storeIds.has(id);
+    const need = (b: Building, type: WareType): number => {
       const def = BUILDINGS[b.type];
-      const inc = incoming.get(b.id) ?? emptyWares();
-      // Entfernungen im Straßennetz ab der Gebäudeflagge, nur einmal pro Gebäude berechnet
-      let dist: Map<number, number> | null = null;
-      for (const type of WARE_TYPES) {
-        let want = b.done
-          ? (def.inputs[type] ?? 0) - b.stock[type] - inc[type]
-          : (def.cost[type] ?? 0) - b.delivered[type] - inc[type];
-        if (want <= 0) continue;
-        dist ??= this.flagDistances(b.flag);
-        if (!dist.has(hq.flag)) break; // nicht angeschlossen
-        while (want > 0) {
-          const free = this.findFreeWare(type, dist);
-          if (free) {
-            free.dest = b.id;
-            want--;
-            continue;
-          }
-          if (hq.stock[type] > 0 && hqFlag.wares.length < BALANCE.flagCapacity) {
-            hq.stock[type]--;
-            this.placeWareAtFlag(this.newWare(type, b.id), hq.flag);
-            want--;
-            continue;
-          }
-          break;
+      const inc = incoming.get(b.id)?.[type] ?? 0;
+      return b.done ? (def.inputs[type] ?? 0) - b.stock[type] - inc : (def.cost[type] ?? 0) - b.delivered[type] - inc;
+    };
+    const consumers = [...this.buildings.values()].filter((b) => b.owner === owner && !this.isWarehouse(b) && b.type !== "hq");
+
+    /** Eine Ware dieser Art für b besorgen: erst freie Ware unterwegs, dann nächstes Lager mit Bestand. */
+    const supply = (b: Building, types: WareType[], dist: Map<number, number>): WareType | null => {
+      let free: Ware | null = null;
+      let freeD = Infinity;
+      for (const type of types) {
+        const w = this.findFreeWare(type, dist, isStore, owner);
+        if (w && (dist.get(w.flag!) ?? Infinity) < freeD) {
+          free = w;
+          freeD = dist.get(w.flag!) ?? Infinity;
         }
       }
-    }
+      if (free) {
+        free.dest = b.id;
+        return free.type;
+      }
+      const store = this.nearestWarehouse(
+        owner,
+        dist,
+        (w) => types.some((t) => w.stock[t] > 0) && this.flags.get(w.flag)!.wares.length < BALANCE.flagCapacity,
+      );
+      if (!store) return null;
+      // Bei mehreren möglichen Waren (Nahrung): die nehmen, von der am meisten da ist
+      const type = types.filter((t) => store.stock[t] > 0).sort((a, c) => store.stock[c] - store.stock[a])[0];
+      store.stock[type]--;
+      this.placeWareAtFlag(this.newWare(type, b.id, owner), store.flag);
+      return type;
+    };
 
-    // Lagerziel: Ware gebraucht, wenn ein Betrieb noch Bedarf hat oder das Lager unter dem Ziel liegt
+    // Bedarf decken, je Warenart in Verteilungs-Reihenfolge: Baustellen zuerst, dann nach Rang, dann nach Alter
     const openDemand = emptyWares();
-    const toStore = emptyWares();
-    for (const b of this.buildings.values()) {
-      if (b.type === "hq") continue;
-      const def = BUILDINGS[b.type];
-      const inc = incoming.get(b.id) ?? emptyWares();
-      for (const type of WARE_TYPES) {
-        const need = b.done ? (def.inputs[type] ?? 0) - b.stock[type] - inc[type] : (def.cost[type] ?? 0) - b.delivered[type] - inc[type];
-        if (need > 0) openDemand[type] += need;
+    for (const type of WARE_TYPES) {
+      const wanting = consumers
+        .filter((b) => need(b, type) > 0)
+        .sort((a, b) => Number(a.done) - Number(b.done) || this.distributionRank(a, type) - this.distributionRank(b, type) || a.id - b.id);
+      for (const b of wanting) {
+        let want = need(b, type);
+        const dist = distFrom(b.flag);
+        while (want > 0 && supply(b, [type], dist)) want--;
+        if (want > 0) openDemand[type] += want;
       }
     }
-    for (const w of this.wares.values()) if (w.dest === null || w.dest === hq.id) toStore[w.type]++;
-    for (const type of WARE_TYPES) {
-      this.wanted[type] = openDemand[type] > 0 || hq.stock[type] + toStore[type] < STOCK_TARGET[type];
+
+    // Außenposten: Nahrung beliebiger Art bis zum Vorrat
+    for (const b of consumers) {
+      if (!b.done || !BUILDINGS[b.type].eatsFood) continue;
+      const inc = incoming.get(b.id);
+      let want = TERRITORY.foodCapacity - FOOD_TYPES.reduce((n, t) => n + b.stock[t] + (inc?.[t] ?? 0), 0);
+      const dist = distFrom(b.flag);
+      while (want > 0 && supply(b, FOOD_TYPES, dist)) want--;
+      if (want > 0) for (const t of FOOD_TYPES) openDemand[t] += want;
     }
 
-    // Was niemand braucht, geht ins Lager
-    const toHq = this.flagDistances(hq.flag);
-    for (const w of this.wares.values()) {
-      if (w.dest === null && w.flag !== null && toHq.has(w.flag)) w.dest = hq.id;
+    // Lagerziel über alle Lager: Ware gebraucht, wenn ein Betrieb noch Bedarf hat oder die Lager unter dem Ziel liegen
+    const toStore = emptyWares();
+    for (const w of this.wares.values()) if (w.owner === owner && isStore(w.dest)) toStore[w.type]++;
+    const total = this.totalStock(owner);
+    for (const type of WARE_TYPES) {
+      player.wanted[type] = openDemand[type] > 0 || total[type] + toStore[type] < STOCK_TARGET[type];
     }
-    this.rerouteWares();
+
+    // Was niemand braucht, geht ins nächstgelegene Lager
+    const storeDist = warehouses.map((w) => ({ w, d: distFrom(w.flag) }));
+    for (const ware of this.wares.values()) {
+      if (ware.owner !== owner || ware.dest !== null || ware.flag === null) continue;
+      let best: Building | null = null;
+      let bestD = Infinity;
+      for (const { w, d } of storeDist) {
+        const x = d.get(ware.flag);
+        if (x !== undefined && x < bestD) {
+          bestD = x;
+          best = w;
+        }
+      }
+      if (best) ware.dest = best.id;
+    }
   }
 
   /** Entfernung (in Feldern entlang der Straßen) von einer Flagge zu allen erreichbaren Flaggen. */
@@ -1057,12 +1459,12 @@ export class World {
   }
 
   /** Nächstgelegene freie Ware dieser Art (liegt an einer Flagge, will nur ins Lager oder noch nirgends hin). */
-  private findFreeWare(type: WareType, dist: Map<number, number>): Ware | null {
+  private findFreeWare(type: WareType, dist: Map<number, number>, isStore: (id: number | null) => boolean, owner: number): Ware | null {
     let best: Ware | null = null;
     let bestLen = Infinity;
     for (const w of this.wares.values()) {
-      if (w.type !== type || w.flag === null) continue;
-      if (w.dest !== null && w.dest !== this.hqId) continue;
+      if (w.type !== type || w.flag === null || w.owner !== owner) continue;
+      if (!isStore(w.dest)) continue;
       const len = dist.get(w.flag);
       if (len !== undefined && len < bestLen) {
         bestLen = len;
@@ -1072,7 +1474,7 @@ export class World {
     return best;
   }
 
-  private newSettler(job: Job, at: Tile): Settler {
+  private newSettler(job: Job, at: Tile, owner: number): Settler {
     const c = center(at);
     const s: Settler = {
       id: this.nextId++,
@@ -1092,6 +1494,7 @@ export class World {
       ware: null,
       carrying: null,
       target: null,
+      owner,
     };
     this.settlers.set(s.id, s);
     return s;
@@ -1099,7 +1502,10 @@ export class World {
 
   private removeSettler(s: Settler, returnTool: boolean): void {
     const tool = JOB_TOOLS[s.job];
-    if (returnTool && tool) this.hq.stock[tool]++;
+    if (returnTool && tool) {
+      const home = s.home != null ? this.buildings.get(s.home) : undefined;
+      (this.isWarehouse(home) ? home! : this.hqOf(s.owner)).stock[tool]++;
+    }
     if (s.target) this.reservedTiles.delete(this.idx(s.target.x, s.target.y));
     if (s.segment !== null) {
       const seg = this.segments.get(s.segment);
@@ -1114,19 +1520,20 @@ export class World {
     this.settlers.delete(s.id);
   }
 
+  /** Träger kommen aus dem Lager, das einem Ende des Abschnitts am nächsten liegt. */
   private spawnCarrier(seg: Segment): void {
-    const hq = this.hq;
-    const ra = this.routeFlags(hq.flag, seg.a);
-    const rb = this.routeFlags(hq.flag, seg.b);
-    const lenOf = (r: { seg: Segment }[] | null) => (r ? r.reduce((s, st) => s + st.seg.path.length, 0) : Infinity);
-    if (!ra && !rb) return;
-    const viaA = lenOf(ra) <= lenOf(rb);
-    const route = (viaA ? ra : rb)!;
+    const da = this.flagDistances(seg.a);
+    const db = this.flagDistances(seg.b);
+    const wa = this.nearestWarehouse(seg.owner, da);
+    const wb = this.nearestWarehouse(seg.owner, db);
+    if (!wa && !wb) return;
+    const viaA = !!wa && (!wb || da.get(wa.flag)! <= db.get(wb.flag)!);
+    const store = (viaA ? wa : wb)!;
+    const route = this.routeFlags(store.flag, viaA ? seg.a : seg.b)!;
     const mid = Math.floor((seg.path.length - 1) / 2);
-    const s = this.newSettler("carrier", { x: hq.x, y: hq.y });
-    const hqFlag = this.flags.get(hq.flag)!;
+    const s = this.newSettler("carrier", { x: store.x, y: store.y }, seg.owner);
     s.path = [
-      center(hqFlag),
+      center(this.flags.get(store.flag)!),
       ...this.routeWaypoints(route),
       ...this.segmentWaypoints(seg, viaA ? 0 : seg.path.length - 1, mid),
     ];
@@ -1136,15 +1543,17 @@ export class World {
     seg.carrier = s.id;
   }
 
+  /** Arbeiter kommen aus dem nächstgelegenen Lager, das das nötige Werkzeug hat. */
   private spawnWorker(b: Building, job: Job): void {
-    const hq = this.hq;
     const tool = JOB_TOOLS[job];
-    if (tool && hq.stock[tool] <= 0) return;
-    const route = this.routeFlags(hq.flag, b.flag);
+    const store = this.nearestWarehouse(b.owner, this.flagDistances(b.flag), (w) => !tool || w.stock[tool] > 0);
+    if (!store) return;
+    const route = this.routeFlags(store.flag, b.flag);
     if (!route) return;
-    if (tool) hq.stock[tool]--;
-    const s = this.newSettler(job, { x: hq.x, y: hq.y });
-    s.path = [center(this.flags.get(hq.flag)!), ...this.routeWaypoints(route), center(b)];
+    if (tool) store.stock[tool]--;
+    const s = this.newSettler(job, { x: store.x, y: store.y }, b.owner);
+    s.home = store.id; // Werkzeug geht beim Abriss hierher zurück
+    s.path = [center(this.flags.get(store.flag)!), ...this.routeWaypoints(route), center(b)];
     s.state = job === "builder" ? "to-site" : job === "leveler" ? "to-level" : "to-work";
     s.building = b.id;
     if (job === "builder") b.builder = s.id;
@@ -1215,9 +1624,9 @@ export class World {
             const w = this.wares.get(wid)!;
             if (w.carrier !== null || w.nextSeg !== seg.id) continue;
             // Reihenfolge: hier liegend vor anderer Seite, für Betriebe vor fürs Lager, dann Vorrang und Alter
-            const toStorage = w.dest === null || w.dest === this.hqId;
+            const toStorage = w.dest === null || this.isWarehouse(this.buildings.get(w.dest));
             const score =
-              (fid === atEnd ? 0 : 2000) + (toStorage ? 1000 : 0) + WARE_PRIORITY[w.type] * 100 + Math.min(99, (w.id % 1e6) / 1e4);
+              (fid === atEnd ? 0 : 2000) + (toStorage ? 1000 : 0) + this.transportRank(seg.owner, w.type) * 100 + Math.min(99, (w.id % 1e6) / 1e4);
             if (score < pickScore) {
               pick = w;
               pickEnd = endIdx;
@@ -1275,7 +1684,7 @@ export class World {
             let back: Ware | undefined;
             for (const id of f.wares) {
               const x = this.wares.get(id)!;
-              if (x.nextSeg === seg.id && x.carrier === null && (!back || WARE_PRIORITY[x.type] < WARE_PRIORITY[back.type])) back = x;
+              if (x.nextSeg === seg.id && x.carrier === null && (!back || this.transportRank(seg.owner, x.type) < this.transportRank(seg.owner, back.type))) back = x;
             }
             if (!back) return; // warten, bis Platz ist
             f.wares = f.wares.filter((id) => id !== back!.id);
@@ -1302,13 +1711,16 @@ export class World {
     }
   }
 
+  /** Zurück ins nächstgelegene Lager (dort wird das Werkzeug wieder eingelagert). */
   private sendHome(s: Settler): void {
     const b = s.building !== null ? this.buildings.get(s.building) : undefined;
-    const route = b ? this.routeFlags(b.flag, this.hq.flag) : null;
-    if (b && route) {
-      s.path = [center(this.flags.get(b.flag)!), ...this.routeWaypoints(route), center(this.hq)];
+    const store = b ? this.nearestWarehouse(b.owner, this.flagDistances(b.flag)) : null;
+    const route = b && store ? this.routeFlags(b.flag, store.flag) : null;
+    if (b && store && route) {
+      s.path = [center(this.flags.get(b.flag)!), ...this.routeWaypoints(route), center(store)];
       s.state = "returning";
       s.building = null;
+      s.home = store.id;
     } else {
       this.removeSettler(s, true);
     }
@@ -1383,6 +1795,12 @@ export class World {
         s.timer -= dt;
         if (s.timer > 0) return;
 
+        // Außenposten: der Wächter isst regelmäßig, und mit jeder Mahlzeit wächst das Gebiet
+        if (def.eatsFood) {
+          this.outpostMeal(b, s);
+          return;
+        }
+
         // Vom Spieler angehalten
         if (b.settings.stopped) {
           b.paused = false;
@@ -1391,7 +1809,7 @@ export class World {
         }
         // Lager voll und niemand braucht die Ware: Pause
         const out = def.recipe?.out ?? OUTDOOR_OUTPUT[def.outdoor?.kind ?? "forester"];
-        b.paused = out !== null && !this.wanted[out] && !b.settings.ignoreStockTarget;
+        b.paused = out !== null && !this.players[b.owner].wanted[out] && !b.settings.ignoreStockTarget;
         if (b.paused) {
           s.timer = 2000;
           return;
@@ -1434,7 +1852,7 @@ export class World {
         s.target = null;
         if (ware) {
           s.carrying = ware;
-          this.produced[ware]++;
+          this.players[b.owner].produced[ware]++;
         }
         s.path = [home];
         s.state = "to-home";
@@ -1453,7 +1871,7 @@ export class World {
         if (s.timer > 0) return;
         const out = def.recipe!.out;
         b.output.push(out);
-        this.produced[out]++;
+        this.players[b.owner].produced[out]++;
         s.state = "home";
         s.timer = 300;
         return;
@@ -1463,7 +1881,7 @@ export class World {
         const f = this.flags.get(b.flag)!;
         if (f.wares.length >= BALANCE.flagCapacity) return; // warten, bis Platz ist
         const type = b.output.shift();
-        if (type) this.placeWareAtFlag(this.newWare(type, null), f.id);
+        if (type) this.placeWareAtFlag(this.newWare(type, null, b.owner), f.id);
         s.carrying = null;
         s.path = [home];
         s.state = "from-flag";
@@ -1588,6 +2006,111 @@ export class World {
     this.sendHome(s);
   }
 
+  // ---------------------------------------------------------------- Außenposten
+
+  /** Radius, den ein Außenposten nach so vielen Mahlzeiten beansprucht. */
+  static outpostRadius(meals: number): number {
+    if (meals <= 0) return 0;
+    return Math.min(TERRITORY.outpostMaxRadius, TERRITORY.outpostStartRadius + Math.floor((meals - 1) / TERRITORY.mealsPerRadius));
+  }
+
+  /** Mahlzeiten, ab denen ein Radius erreicht ist (Umkehrung von `outpostRadius`). */
+  static mealsForRadius(r: number): number {
+    if (r < TERRITORY.outpostStartRadius) return 0;
+    return 1 + (r - TERRITORY.outpostStartRadius) * TERRITORY.mealsPerRadius;
+  }
+
+  private outpostMeal(b: Building, s: Settler): void {
+    const food = FOOD_TYPES.filter((t) => b.stock[t] > 0).sort((a, c) => b.stock[c] - b.stock[a])[0];
+    if (!food) {
+      // Nichts zu essen: hungern. Wer Land hat, verliert nach und nach Radius.
+      const check = 2000;
+      if ((b.claim ?? 0) > 0) {
+        b.hunger = (b.hunger ?? 0) + check;
+        if (b.hunger >= TERRITORY.shrinkInterval * b.settings.timeFactor) {
+          b.hunger = 0;
+          this.shrinkOutpost(b, (b.claim ?? 0) - 1);
+        }
+      }
+      s.timer = check; // bald wieder nachsehen
+      return;
+    }
+    b.hunger = 0;
+    b.stock[food]--;
+    b.meals = (b.meals ?? 0) + 1;
+    const r = World.outpostRadius(b.meals);
+    if (r > (b.claim ?? 0)) {
+      b.claim = r;
+      this.claim(b.owner, b.x, b.y, r);
+    }
+    s.timer = TERRITORY.mealInterval * b.settings.timeFactor;
+  }
+
+  /** Radius eines Außenpostens verkleinern und Land freigeben (Bebautes und anderweitig Abgedecktes bleibt). */
+  private shrinkOutpost(b: Building, radius: number): void {
+    const old = b.claim ?? 0;
+    const r = Math.max(0, radius);
+    b.claim = r;
+    // Wieder wachsen kostet so viele Mahlzeiten wie beim ersten Mal
+    b.meals = Math.min(b.meals ?? 0, World.mealsForRadius(r));
+    this.releaseLand(b.owner, b.x, b.y, old);
+  }
+
+  /** Liegt ein Feld im Umkreis wie bei `claim`? */
+  private static inClaim(dx: number, dy: number, radius: number): boolean {
+    return radius > 0 && dx * dx + dy * dy <= radius * radius + radius;
+  }
+
+  /** Alle Quellen, die Land beanspruchen: Langhaus und versorgte Außenposten, mit Radius. */
+  private claimSources(owner?: number): { b: Building; r: number }[] {
+    const out: { b: Building; r: number }[] = [];
+    for (const b of this.buildings.values()) {
+      if (owner !== undefined && b.owner !== owner) continue;
+      if (b.type === "hq") out.push({ b, r: TERRITORY.hqRadius });
+      else if (b.done && (b.claim ?? 0) > 0) out.push({ b, r: b.claim! });
+    }
+    return out;
+  }
+
+  /** Gehört dieses Feld wegen Bebauung fest zum Reich (Gebäude, Platz großer Gebäude, Flagge, Straße)? */
+  private isBuiltBy(owner: number, i: number): boolean {
+    const bid = this.buildingAt[i] >= 0 ? this.buildingAt[i] : this.footprintAt[i];
+    if (bid >= 0 && this.buildings.get(bid)?.owner === owner) return true;
+    if (this.flagAt[i] >= 0 && this.flags.get(this.flagAt[i])?.owner === owner) return true;
+    if (this.roadAt[i] >= 0 && this.segments.get(this.roadAt[i])?.owner === owner) return true;
+    return false;
+  }
+
+  /**
+   * Land im alten Umkreis prüfen und freigeben, was das Reich nicht mehr hält.
+   * Freies Land geht an ein anderes Reich, dessen Langhaus oder Außenposten es abdeckt, sonst an niemanden.
+   */
+  private releaseLand(owner: number, cx: number, cy: number, oldRadius: number): void {
+    if (oldRadius <= 0) return;
+    const own = this.claimSources(owner);
+    const others = this.claimSources().filter((s) => s.b.owner !== owner);
+    for (let dy = -oldRadius; dy <= oldRadius; dy++) {
+      for (let dx = -oldRadius; dx <= oldRadius; dx++) {
+        if (!World.inClaim(dx, dy, oldRadius)) continue;
+        const x = cx + dx;
+        const y = cy + dy;
+        if (!this.map.inBounds(x, y)) continue;
+        const i = this.idx(x, y);
+        if (this.territory[i] !== owner) continue;
+        if (this.isBuiltBy(owner, i)) continue;
+        if (own.some((s) => World.inClaim(x - s.b.x, y - s.b.y, s.r))) continue;
+        const water = this.map.terrain[i] === Terrain.Water;
+        const taker = others.find((s) => World.inClaim(x - s.b.x, y - s.b.y, s.r));
+        this.territory[i] = taker ? taker.b.owner : -1;
+        if (!water) {
+          this.players[owner].land--;
+          if (taker) this.players[taker.b.owner].land++;
+        }
+        this.territoryDirty = true;
+      }
+    }
+  }
+
   // ---------------------------------------------------------------- Arbeit draußen
 
   /** Freies Feld zum Pflanzen oder Säen: kein Objekt, keine Straße, nicht direkt an Flaggen oder Gebäuden. */
@@ -1616,6 +2139,7 @@ export class World {
         const x = b.x + dx;
         const y = b.y + dy;
         if (!m.inBounds(x, y) || this.reservedTiles.has(this.idx(x, y))) continue;
+        if (this.territory[this.idx(x, y)] !== b.owner) continue; // nur im eigenen Gebiet arbeiten
         tiles.push({ t: { x, y }, d });
       }
     }
@@ -1638,7 +2162,7 @@ export class World {
       case "forester":
         return random((x, y) => this.isPlantable(x, y, false));
       case "farmer": {
-        const ripe = this.wanted.grain ? nearest((x, y) => obj(x, y) === MapObject.FieldRipe) : null;
+        const ripe = this.players[b.owner].wanted.grain ? nearest((x, y) => obj(x, y) === MapObject.FieldRipe) : null;
         if (ripe) return ripe;
         let fields = 0;
         for (const c of tiles) {

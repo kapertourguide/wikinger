@@ -3,7 +3,17 @@ import { BuildSize } from "../core/types";
 import type { World } from "../core/world/World";
 import { drawCommands } from "./drawCommands";
 import type { ViewRect } from "./TerrainRenderer";
-import { buildingShape, buildSpotShape, flagShape, groundPoint, roadShapes, settlerShape, type Drawable } from "./worldShapes";
+import {
+  borderSegments,
+  buildingShape,
+  buildSpotShape,
+  flagShape,
+  groundPoint,
+  playerColor,
+  roadShapes,
+  settlerShape,
+  type Drawable,
+} from "./worldShapes";
 
 /**
  * Zeichnet die Spielwelt über dem Gelände:
@@ -18,6 +28,7 @@ export class WorldRenderer {
   readonly entityView = new Container();
 
   private readonly roads = new Graphics();
+  private readonly borders = new Graphics();
   private readonly spots = new Graphics();
   private readonly entities = new Graphics();
   private spotsTimer = 0;
@@ -25,7 +36,7 @@ export class WorldRenderer {
   showBuildSpots = false;
 
   constructor() {
-    this.groundView.addChild(this.roads, this.spots);
+    this.groundView.addChild(this.borders, this.roads, this.spots);
     this.entityView.addChild(this.entities);
   }
 
@@ -35,6 +46,16 @@ export class WorldRenderer {
       this.roads.clear();
       drawCommands(this.roads, roadShapes(world));
       this.spotsTimer = Infinity; // Bauplätze neu berechnen
+    }
+
+    if (world.territoryDirty) {
+      world.territoryDirty = false;
+      this.borders.clear();
+      for (const [owner, segs] of borderSegments(world)) {
+        for (let i = 0; i < segs.length; i += 4) this.borders.moveTo(segs[i], segs[i + 1]).lineTo(segs[i + 2], segs[i + 3]);
+        this.borders.stroke({ width: 2.5, color: playerColor(world, owner), alpha: 0.85, cap: "round" });
+      }
+      this.spotsTimer = Infinity;
     }
 
     this.updateSpots(world, view, deltaMs);

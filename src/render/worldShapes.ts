@@ -20,7 +20,10 @@ export interface Drawable {
   cmds: DrawCmd[];
 }
 
-export const PLAYER_COLOR = 0x2f6fd6;
+/** Farbe eines Reichs (Flaggen, Fahnen, Grenzen). */
+export function playerColor(world: World, owner: number): number {
+  return world.players[owner]?.color ?? 0x2f6fd6;
+}
 
 export const WARE_COLORS: Record<WareType, number> = {
   log: 0x7a4a24,
@@ -37,6 +40,7 @@ export const WARE_COLORS: Record<WareType, number> = {
 
 const JOB_COLORS: Record<Job, number> = {
   carrier: 0xcdb98e,
+  guard: 0x6a7a8a,
   builder: 0xd98a2b,
   leveler: 0xa8743a,
   woodcutter: 0x3f7a3a,
@@ -64,6 +68,8 @@ interface HouseStyle {
 /** Platzhalter-Häuser: Größe und Farben pro Gebäude, damit man sie auseinanderhalten kann. */
 const HOUSES: Record<BuildingType, HouseStyle> = {
   hq: { w: 27, wall: 20, roof: 24, walls: 0xb89468, roofColor: 0x8c3b2a },
+  storehouse: { w: 21, wall: 16, roof: 15, walls: 0xb59870, roofColor: 0x7a4a2c },
+  outpost: { w: 11, wall: 24, roof: 12, walls: 0x8a7a64, roofColor: 0x4a3a2a },
   woodcutter: { w: 16, wall: 11, roof: 13, walls: 0x9c7a50, roofColor: 0x55703c },
   forester: { w: 16, wall: 11, roof: 13, walls: 0xa08458, roofColor: 0x2f6a3a },
   quarry: { w: 16, wall: 10, roof: 10, walls: 0x9a948a, roofColor: 0x6a5a4a },
@@ -151,6 +157,23 @@ export function buildingShape(world: World, b: Building): Drawable {
         cmds.push({ t: "line", pts: [hx, hy, hx + Math.cos(ang) * 16, hy + Math.sin(ang) * 16], width: 2.5, color: 0x5a4030 });
       }
     }
+    if (b.type === "outpost" || b.type === "hq") {
+      // Fahne in der Farbe des Reichs auf dem Dach
+      const top = p.y - style.wall - style.roof;
+      const color = playerColor(world, b.owner);
+      cmds.push(
+        { t: "line", pts: [p.x, top, p.x, top - 14], width: 1.5, color: 0x3a2a1a },
+        { t: "poly", pts: [p.x, top - 14, p.x + 10, top - 11, p.x, top - 8], fill: color },
+      );
+    }
+    if (b.type === "outpost" && (b.meals ?? 0) === 0) {
+      // Noch keine Nahrung bekommen: kleines leeres Schälchen als Hinweis
+      const py = p.y - style.wall - style.roof - 22;
+      cmds.push(
+        { t: "circle", x: p.x - 8, y: py, r: 6, fill: 0x1d1610, alpha: 0.8 },
+        { t: "ellipse", x: p.x - 8, y: py + 1, rx: 4, ry: 2, fill: 0xd8c8a0 },
+      );
+    }
     if (b.paused) {
       // Kleines Pausenzeichen über dem Dach
       const py = p.y - style.wall - style.roof - 10;
@@ -202,7 +225,7 @@ export function flagShape(world: World, f: Flag): Drawable {
   const cmds: DrawCmd[] = [
     { t: "ellipse", x: p.x, y: p.y + 1, rx: 5, ry: 2.5, fill: 0x000000, alpha: 0.25 },
     { t: "line", pts: [p.x, p.y, p.x, p.y - 26], width: 2, color: 0x3a2a1a },
-    { t: "poly", pts: [p.x, p.y - 26, p.x + 12, p.y - 22, p.x, p.y - 17], fill: PLAYER_COLOR },
+    { t: "poly", pts: [p.x, p.y - 26, p.x + 12, p.y - 22, p.x, p.y - 17], fill: playerColor(world, f.owner) },
   ];
   f.wares.forEach((wid, i) => {
     const w = world.wares.get(wid);
@@ -252,4 +275,35 @@ export function buildSpotShape(world: World, x: number, y: number, size: BuildSi
 
 export function buildingName(type: BuildingType): string {
   return BUILDINGS[type].name;
+}
+
+/**
+ * Grenzlinien: entlang jeder Feldkante, an der das Gebiet den Besitzer wechselt, in der Farbe des Reichs.
+ * Gibt je Reich eine Liste von Linienstücken [x1, y1, x2, y2] zurück.
+ */
+export function borderSegments(world: World): Map<number, number[]> {
+  const m = world.map;
+  const out = new Map<number, number[]>();
+  const v = (i: number, j: number) => vertexToWorld(i, j, m.vertexHeight(i, j));
+  for (let r = 0; r < m.height; r++) {
+    for (let c = 0; c < m.width; c++) {
+      const o = world.ownerAt(c, r);
+      if (o < 0) continue;
+      let list = out.get(o);
+      if (!list) out.set(o, (list = []));
+      const edge = (a: Point, b: Point) => {
+        // Etwas nach innen versetzt, damit sich Grenzen zweier Reiche nicht überdecken
+        const cx = (a.x + b.x) / 2;
+        const cy = (a.y + b.y) / 2;
+        const mid = vertexToWorld(c + 0.5, r + 0.5, m.tileHeight(c, r));
+        const k = 0.12;
+        list!.push(a.x + (mid.x - cx) * k, a.y + (mid.y - cy) * k, b.x + (mid.x - cx) * k, b.y + (mid.y - cy) * k);
+      };
+      if (world.ownerAt(c, r - 1) !== o) edge(v(c, r), v(c + 1, r));
+      if (world.ownerAt(c - 1, r) !== o) edge(v(c, r), v(c, r + 1));
+      if (world.ownerAt(c + 1, r) !== o) edge(v(c + 1, r), v(c + 1, r + 1));
+      if (world.ownerAt(c, r + 1) !== o) edge(v(c, r + 1), v(c + 1, r + 1));
+    }
+  }
+  return out;
 }

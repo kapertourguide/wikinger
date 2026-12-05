@@ -22,6 +22,7 @@ describe("Straßen und Flaggen", () => {
   it("baut eine Straße und setzt am Ziel eine Flagge", () => {
     const world = new World(testMap());
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const seg = world.buildRoad(hq.flag, 15, 10);
     expect(seg).not.toBeNull();
     expect(world.flagIdAt(15, 10)).toBeGreaterThan(0);
@@ -31,6 +32,7 @@ describe("Straßen und Flaggen", () => {
   it("verbietet Flaggen direkt nebeneinander", () => {
     const world = new World(testMap());
     world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     expect(world.canPlaceFlag(10, 10)).toBe(false);
     expect(world.canPlaceFlag(10, 11)).toBe(false);
     expect(world.canPlaceFlag(11, 10)).toBe(true);
@@ -39,6 +41,7 @@ describe("Straßen und Flaggen", () => {
   it("teilt eine Straße, wenn eine Flagge darauf gesetzt wird", () => {
     const world = new World(testMap());
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     world.buildRoad(hq.flag, 17, 10);
     expect(world.segments.size).toBe(1);
     expect(world.placeFlag(13, 10)).not.toBeNull();
@@ -48,6 +51,7 @@ describe("Straßen und Flaggen", () => {
   it("schickt einen Träger auf jeden Abschnitt", () => {
     const world = new World(testMap());
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const seg = world.buildRoad(hq.flag, 15, 10)!;
     run(world, 10);
     const carrier = world.settlers.get(seg.carrier!);
@@ -60,6 +64,7 @@ describe("Meilenstein Phase 2", () => {
   it("Holzfäller beliefert ein Sägewerk über drei Flaggen", () => {
     const world = new World(testMap());
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     // Langhaus-Flagge (9,10) → (14,10) → (19,10)
     world.buildRoad(hq.flag, 14, 10);
     const f14 = world.flagIdAt(14, 10);
@@ -99,6 +104,7 @@ function economyWorld() {
 
   const world = new World(map);
   const hq = world.placeHQ(8, 24);
+  world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
   let prev = hq.flag;
   for (let x = 13; x <= 53; x += 4) {
     expect(world.buildRoad(prev, x, 24)).not.toBeNull();
@@ -159,6 +165,7 @@ describe("Phase 3: Produktionsketten", () => {
     map.terrain.fill(Terrain.Meadow);
     const world = new World(map);
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const forester = world.placeBuilding("forester", 14, 10)!;
     world.buildRoad(hq.flag, 15, 10);
     run(world, 60);
@@ -176,6 +183,7 @@ describe("Phase 3: Produktionsketten", () => {
     map.terrain.fill(Terrain.Meadow);
     const world = new World(map);
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const well = world.placeBuilding("well", 14, 10)!;
     world.buildRoad(hq.flag, 15, 10);
     run(world, 10 * 60);
@@ -193,6 +201,7 @@ describe("Gebäude-Einstellungen und Debug-Befehle", () => {
     map.terrain.fill(Terrain.Meadow);
     const world = new World(map);
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const well = world.placeBuilding("well", 14, 10)!;
     world.buildRoad(hq.flag, 15, 10);
     world.debugFinish(well);
@@ -241,6 +250,7 @@ describe("Gebäude-Einstellungen und Debug-Befehle", () => {
     map.objects[map.index(30, 10)] = MapObject.Tree; // 9 Felder vom Holzfäller entfernt
     const world = new World(map);
     const hq = world.placeHQ(8, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const wc = world.placeBuilding("woodcutter", 21, 10)!;
     world.buildRoad(hq.flag, 22, 10);
     world.debugFinish(wc);
@@ -264,6 +274,7 @@ describe("Planierer", () => {
     map.setVertexHeight(15, 11, 1);
     const world = new World(map);
     const hq = world.placeHQ(5, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     return { map, world, hq };
   }
 
@@ -326,6 +337,7 @@ describe("Bauplatzgröße nach Umgebung", () => {
     map.terrain.fill(Terrain.Meadow);
     const world = new World(map);
     world.placeHQ(4, 4);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     return { map, world };
   }
 
@@ -366,10 +378,239 @@ describe("Bauplatzgröße nach Umgebung", () => {
 
   it("es gibt große, mittlere und kleine Plätze auf einer Zufallskarte", () => {
     const world = World.create(generateMap({ width: 96, height: 96, seed: 42 }));
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
     const count = new Map<BuildSize, number>();
     for (let y = 0; y < 96; y++) for (let x = 0; x < 96; x++) count.set(world.buildSpot(x, y), (count.get(world.buildSpot(x, y)) ?? 0) + 1);
     expect(count.get(BuildSize.Large) ?? 0).toBeGreaterThan(200);
     expect(count.get(BuildSize.Medium) ?? 0).toBeGreaterThan(100);
     expect(count.get(BuildSize.Small) ?? 0).toBeGreaterThan(100);
+  });
+});
+
+describe("Lagerhaus", () => {
+  /** Lange Straße nach Osten: Langhaus im Westen, Lagerhaus und Brunnen weit im Osten. */
+  function storeWorld() {
+    const map = new GameMap(70, 30, 11);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    const hq = world.placeHQ(4, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
+    let prev = hq.flag;
+    for (let x = 9; x <= 61; x += 4) {
+      world.buildRoad(prev, x, 12);
+      prev = world.flagIdAt(x, 12);
+    }
+    const store = world.placeBuilding("storehouse", 56, 9)!;
+    world.buildRoad(store.flag, 57, 12);
+    const well = world.placeBuilding("well", 60, 9)!;
+    world.buildRoad(well.flag, 61, 12);
+    world.debugFinish(store);
+    world.debugFinish(well);
+    well.settings.ignoreStockTarget = true;
+    return { world, hq, store, well };
+  }
+
+  it("Waren gehen ins nächstgelegene Lager", () => {
+    const { world, hq, store } = storeWorld();
+    run(world, 180);
+    expect(store.stock.water).toBeGreaterThan(5);
+    expect(hq.stock.water).toBe(0);
+  });
+
+  it("Arbeiter und Träger kommen aus dem nächsten Lager mit Werkzeug", () => {
+    const map = new GameMap(70, 30, 12);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    const hq = world.placeHQ(4, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
+    const store = world.placeBuilding("storehouse", 56, 9)!;
+    world.debugFinish(store);
+    store.stock.axe = 1;
+    const wc = world.placeBuilding("woodcutter", 60, 9)!;
+    world.debugFinish(wc);
+    // Nur das Lagerhaus ist mit dem Holzfäller verbunden
+    expect(world.buildRoad(store.flag, 61, 9)).not.toBeNull();
+    run(world, 10);
+    const worker = world.settlers.get(wc.worker!);
+    expect(worker?.job).toBe("woodcutter");
+    expect(store.stock.axe).toBe(0);
+    expect(hq.stock.axe).toBe(3);
+    // Abreißen: das Werkzeug kommt ins Lager zurück, aus dem der Arbeiter kam
+    world.removeBuilding(wc.id);
+    expect(store.stock.axe).toBe(1);
+    expect(hq.stock.axe).toBe(3);
+  });
+
+  it("Bestand über alle Lager wird zusammengezählt", () => {
+    const { world, hq, store } = storeWorld();
+    store.stock.bread = 3;
+    hq.stock.bread = 2;
+    expect(world.totalStock().bread).toBe(5);
+  });
+});
+
+describe("Prioritäten", () => {
+  function grainWorld() {
+    const map = new GameMap(40, 30, 13);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    const hq = world.placeHQ(6, 10);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
+    const mill = world.placeBuilding("mill", 14, 9)!;
+    const pig = world.placeBuilding("pigfarm", 14, 16)!;
+    world.buildRoad(hq.flag, 15, 9);
+    world.buildRoad(world.flagIdAt(15, 9), 15, 16);
+    world.debugFinish(mill);
+    world.debugFinish(pig);
+    return { world, hq, mill, pig };
+  }
+
+  it("knappes Getreide geht zuerst an den Betrieb mit Vorrang", () => {
+    const a = grainWorld();
+    a.hq.stock.grain = 2;
+    run(a.world, 60);
+    expect(a.mill.stock.grain + a.world.produced.flour).toBe(2); // Standard: Mühle zuerst
+    expect(a.pig.stock.grain).toBe(0);
+
+    const b = grainWorld();
+    b.world.distribution.grain = ["pigfarm", "mill"];
+    b.hq.stock.grain = 2;
+    run(b.world, 60);
+    expect(b.pig.stock.grain + b.world.produced.pig).toBeGreaterThanOrEqual(1);
+    expect(b.mill.stock.grain).toBe(0);
+  });
+
+  it("Transport-Reihenfolge lässt sich ändern und wird bereinigt", () => {
+    const { world } = grainWorld();
+    world.setTransportOrder(["bread", "bread", "fish"]);
+    expect(world.transportOrder[0]).toBe("bread");
+    expect(world.transportOrder[1]).toBe("fish");
+    expect(world.transportOrder.length).toBe(10);
+  });
+});
+
+describe("Gebiet und Außenposten", () => {
+  function landWorld() {
+    const map = new GameMap(60, 40, 21);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    const hq = world.placeHQ(10, 20); // Radius 9, ohne debugClaimAll
+    return { map, world, hq };
+  }
+
+  it("das Langhaus beansprucht einen Radius von 9 Feldern", () => {
+    const { world } = landWorld();
+    expect(world.ownerAt(10, 20)).toBe(0);
+    expect(world.ownerAt(19, 20)).toBe(0);
+    expect(world.ownerAt(21, 20)).toBe(-1);
+    expect(world.players[0].land).toBeGreaterThan(250);
+  });
+
+  it("gebaut wird nur im eigenen Gebiet", () => {
+    const { world, hq } = landWorld();
+    expect(world.canPlaceBuilding("well", 15, 20)).toBe(true);
+    const why: string[] = [];
+    expect(world.canPlaceBuilding("well", 30, 20, why)).toBe(false);
+    expect(why[0]).toContain("außerhalb des eigenen Gebiets");
+    expect(world.canPlaceFlag(30, 20)).toBe(false);
+    // Straßen enden an der Grenze
+    expect(world.buildRoad(hq.flag, 30, 20)).toBeNull();
+  });
+
+  it("ein versorgter Außenposten beansprucht erst 4, dann mehr Felder", () => {
+    const { world, hq } = landWorld();
+    const post = world.placeBuilding("outpost", 17, 20)!;
+    expect(post).not.toBeNull();
+    world.buildRoad(hq.flag, 18, 20);
+    world.debugFinish(post);
+    hq.stock.fish = 20;
+    const before = world.players[0].land;
+    run(world, 30);
+    expect(post.meals).toBe(1);
+    expect(post.claim).toBe(4);
+    expect(world.ownerAt(21, 20)).toBe(0); // 4 Felder östlich vom Posten
+    expect(world.players[0].land).toBeGreaterThan(before);
+    // Nach 7 Mahlzeiten: Radius 6
+    run(world, 6 * 60);
+    expect(post.meals).toBeGreaterThanOrEqual(7);
+    expect(post.claim).toBe(6);
+    expect(World.outpostRadius(100)).toBe(8);
+  });
+
+  it("ohne Nahrung schrumpft das Gebiet, Bebautes bleibt", () => {
+    const { world, hq } = landWorld();
+    const post = world.placeBuilding("outpost", 17, 20)!;
+    world.buildRoad(hq.flag, 18, 20);
+    world.debugFinish(post);
+    // Genau 4 Fisch: 4 Mahlzeiten, dann ist nichts mehr da
+    hq.stock.fish = 4;
+    run(world, 5 * 60);
+    expect(post.claim).toBe(5);
+    // Eine Straße bis kurz vor den Gebietsrand: die bleibt
+    const f = world.placeFlag(21, 22)!;
+    expect(world.buildRoad(f.id, 21, 17)).not.toBeNull();
+    const landBefore = world.players[0].land;
+    // 90 s Hunger je Stufe: nach 8 Minuten ist alles bis auf Bebautes und Langhaus-Land weg
+    run(world, 8 * 60);
+    expect(post.claim).toBe(0);
+    expect(world.players[0].land).toBeLessThan(landBefore);
+    expect(world.ownerAt(22, 20)).toBe(-1); // freies Feld im alten Radius
+    expect(world.ownerAt(21, 22)).toBe(0); // Flagge bleibt
+    expect(world.ownerAt(21, 19)).toBe(0); // Straße bleibt
+    expect(world.ownerAt(17, 20)).toBe(0); // Außenposten selbst (liegt im Langhaus-Radius)
+    // Wieder versorgt: erst Radius 4, dann weiter
+    hq.stock.fish = 10;
+    run(world, 90);
+    expect(post.claim).toBe(4);
+  });
+
+  it("ein abgerissener Außenposten gibt sein Land frei, ein Nachbar übernimmt Abgedecktes", () => {
+    const { world, hq } = landWorld();
+    const post = world.placeBuilding("outpost", 17, 20)!;
+    world.buildRoad(hq.flag, 18, 20);
+    world.debugFinish(post);
+    hq.stock.fish = 6;
+    run(world, 60);
+    expect(post.claim).toBe(4);
+    expect(world.ownerAt(21, 20)).toBe(0);
+    // Zweites Reich, dessen Langhaus-Radius bis 21/20 reicht
+    world.placeHQ(30, 20, 1);
+    expect(world.ownerAt(21, 20)).toBe(0); // gehört noch Reich 0
+    world.removeBuilding(post.id);
+    expect(world.ownerAt(21, 20)).toBe(1); // jetzt Reich 1
+    const free = world.ownerAt(20, 24);
+    expect(free === -1 || free === 1).toBe(true);
+  });
+
+  it("ohne Nahrung beansprucht der Außenposten nichts", () => {
+    const { world, hq } = landWorld();
+    const post = world.placeBuilding("outpost", 17, 20)!;
+    world.buildRoad(hq.flag, 18, 20);
+    world.debugFinish(post);
+    const before = world.players[0].land;
+    run(world, 120);
+    expect(post.meals).toBe(0);
+    expect(world.players[0].land).toBe(before);
+  });
+
+  it("Gebiet anderer Reiche bleibt gesperrt", () => {
+    const { world } = landWorld();
+    world.placeHQ(45, 20, 1);
+    expect(world.players.length).toBe(2);
+    expect(world.ownerAt(45, 20)).toBe(1);
+    expect(world.canPlaceBuilding("well", 44, 18)).toBe(false); // für Reich 0
+    expect(world.canPlaceBuilding("well", 44, 18, undefined, undefined, 1)).toBe(true);
+    // Bereits beanspruchtes Land wechselt nicht den Besitzer
+    world.claim(1, 10, 20, 5);
+    expect(world.ownerAt(10, 20)).toBe(0);
+  });
+
+  it("wer 50 % des Landes besitzt, gewinnt", () => {
+    const { world } = landWorld();
+    expect(world.winner).toBeNull();
+    world.claim(0, 35, 20, 25);
+    run(world, 1);
+    expect(world.landShare(0)).toBeGreaterThanOrEqual(0.5);
+    expect(world.winner).toBe(0);
   });
 });

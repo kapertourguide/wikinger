@@ -42,6 +42,8 @@ export class Hud {
   readonly btnSpots = $<HTMLButtonElement>("btn-spots");
   readonly btnSpeed = $<HTMLButtonElement>("btn-speed");
   readonly btnNew = $<HTMLButtonElement>("btn-new");
+  readonly btnMenu = $<HTMLButtonElement>("btn-menu");
+  readonly btnEconomy = $<HTMLButtonElement>("btn-economy");
   readonly btnModeCancel = $<HTMLButtonElement>("btn-mode-cancel");
   readonly btnModeConfirm = $<HTMLButtonElement>("btn-mode-confirm");
   private stockCollapsed = window.matchMedia("(max-width: 700px)").matches;
