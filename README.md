@@ -1,4 +1,4 @@
-# Wikinger-Siedler – Phase 3 (Wirtschaft)
+# Wikinger-Siedler – Version 1
 
 Aufbau-Browsergame im Stil von Siedler 2, mit TypeScript, PixiJS und Vite.
 
@@ -36,9 +36,12 @@ Tipps:
 
 - Eine **Flagge auf einer langen Straße** teilt sie: Ein zweiter Träger kommt dazu, der Durchsatz steigt.
 - Straßen können nicht durch Bäume, Wasser, Sumpf oder Gebäude führen.
+- Straßen führen von Feld zu Feld über die Kanten und zusätzlich **im Bild waagerecht über die Ecke** (links/rechts).
+  Senkrecht über die Ecke geht es nicht; so können sich zwei Straßen nie an einer Ecke kreuzen.
+  Ein waagerechter Schritt ist im Bild etwa 1,8-mal so lang wie ein Schritt über die Kante, Träger brauchen entsprechend länger.
 - „Bauplätze“ zeigt alle möglichen Plätze: großes gelbes Häuschen = groß, orange = mittel, hell = klein, Strich = nur Flagge.
 
-## Gebäude (Version 1: Bau und Nahrung)
+## Gebäude (Version 1: Bau, Nahrung, Metall)
 
 | Gebäude | Größe | Kosten | Arbeit |
 | --- | --- | --- | --- |
@@ -56,6 +59,10 @@ Tipps:
 | Bäckerei | mittel | 2 Bretter, 2 Steine | Mehl + Wasser → Brot |
 | Schweinezucht | groß | 3 Bretter, 3 Steine | Getreide + Wasser → Schwein |
 | Schlachter | mittel | 2 Bretter, 2 Steine | Schwein → Fleisch |
+| Kohlemine | Mine (Berg) | 4 Bretter | 1 Nahrung (Fisch, Fleisch oder Brot) → Kohle, aus dem Berg im Umkreis von 2 Feldern |
+| Eisenmine | Mine (Berg) | 4 Bretter | 1 Nahrung → Eisenerz, aus dem Berg im Umkreis von 2 Feldern |
+| Eisenschmelze | mittel | 2 Bretter, 2 Steine | Eisenerz + Kohle → Eisen |
+| Werkzeugmacher | mittel | 2 Bretter, 2 Steine | Eisen + Brett → Werkzeug (wählt selbst, welches) |
 
 **Bauplätze:** Die Größe hängt vom Feld selbst und von seiner Umgebung ab (`siteSize` in `World.ts`):
 
@@ -64,6 +71,7 @@ Tipps:
 | groß | 2 | alle 8 Nachbarfelder frei (außer der eigenen Flagge vorne rechts), kein Nachbarfeld steiler als 3, auf den 3 Feldern dahinter keine Straße oder Flagge | ja, wenn nicht eben |
 | mittel | 3 | die 3 Felder dahinter (im Bild oben links, oben, oben rechts) frei | ja, wenn nicht eben |
 | klein | 4 | – | nein |
+| Mine | 2 | nur auf Berg (grauer Stolleneingang auf der Karte) | nein |
 
 „Frei“ heißt: kein Wasser, Sumpf, Baum, Felsen, Setzling, Feld, Gebäude oder Platz eines großen Gebäudes.
 **Große Gebäude belegen zusätzlich die 3 Felder dahinter**: Dort sind keine Gebäude, Flaggen, Straßen, Felder oder Setzlinge möglich.
@@ -76,12 +84,19 @@ Bei mittleren und großen Gebäuden auf unebenem Boden kommt zuerst ein **Planie
 Er gleicht die vier Ecken Schritt für Schritt an (3 s pro Höhenstufe, `levelStepTime` in `defs.ts`), das Gelände verändert sich sichtbar.
 Erst wenn er fertig ist, kommt der Bauarbeiter aus dem Lager; Baumaterial wird schon vorher angeliefert. Ecken, die Wasser berühren, bleiben fest.
 
-Jeder Arbeiter braucht sein Werkzeug aus dem Langhaus (Axt, Schaufel, Spitzhacke, Säge, Angel, Bogen, Sense, Nudelholz, Beil).
-Werkzeuge lassen sich in Version 1 noch nicht herstellen: Das Startlager bestimmt, wie viele Betriebe einer Art möglich sind.
+Jeder Arbeiter braucht sein Werkzeug aus einem Lager (Axt, Schaufel, Spitzhacke, Säge, Hammer, Angel, Bogen, Sense, Nudelholz, Beil).
+
+**Metall-Kette und Werkzeug:** Kohlemine und Eisenmine → Eisenschmelze → Werkzeugmacher.
+- Jedes Bergfeld mit Kohle oder Eisen hat 8 Einheiten (`resourcePerTile`). Ist es leer, verschwindet der Rohstoff; gibt es im Umkreis nichts mehr, steht im Infofeld „erschöpft“.
+  Tippst du ein Bergfeld an, siehst du, wie viel Kohle und Eisen eine Mine dort im Umkreis abbauen könnte.
+- Minen halten 2 Nahrung vorrätig und brauchen pro Arbeitsgang 1 davon.
+- Der Werkzeugmacher baut zuerst ein Werkzeug, auf das ein Gebäude oder eine Baustelle gerade wartet,
+  sonst das seltenste unter dem Ziel von 3 je Werkzeug (`TOOL_TARGET`). Liegen von jedem 3, pausiert er.
+- Werkzeuge werden von Trägern ins Lager gebracht, und zwar vor allen anderen Waren.
 
 **Lagerziel:** Braucht kein Betrieb eine Ware und liegt im Langhaus schon genug davon, pausiert der Erzeuger
 (Pausenzeichen über dem Dach, „pausiert: Lager voll“ im Infofeld). Die Ziele stehen in `STOCK_TARGET` in `src/core/world/defs.ts`.
-Nahrung sammelt sich in Version 1 im Lager; gebraucht wird sie später von den Minen.
+Nahrung brauchen Außenposten und Minen.
 
 ## Gebiet und Sieg (Version 1 ohne Militär)
 
@@ -211,4 +226,23 @@ Platzhalter-Grafik, bis die eigenen Sprites aus Blender da sind:
   Lagerhaus und Prioritäten: fertig. Damit ist Phase 3 abgeschlossen.
 - Phase 4 (Militär): entfällt in Version 1.
 - Phase 5 (KI-Gegner), Schritt 1: Reiche als Konzept im Kern, Gebiet mit Grenzen, Außenposten mit Nahrung, Sieg bei 50 % Land. Spielstand-Version 2 (alte Spielstände werden umgewandelt).
+  Metall-Kette: Kohle- und Eisenmine, Eisenschmelze, Werkzeugmacher. Rohstoffe im Berg gehen zur Neige. Ältere Spielstände bekommen die neuen Waren beim Laden.
   Als Nächstes: mehrere Reiche auf der Karte (Startpositionen, Dialog „Neue Partie“ mit 1–3 Gegnern), dann die KI selbst.
+
+## Veröffentlichen (GitHub Pages)
+
+Bei jedem `git push` auf `master` baut GitHub das Spiel und stellt es online (`.github/workflows/deploy.yml`).
+
+Einmalig einrichten:
+1. Auf github.com ein neues, **öffentliches** Repository anlegen (z. B. `wikinger-siedler`), ohne README.
+2. Im Projektordner:
+   ```
+   git add .
+   git commit -m "Version 1 mit Metall-Kette und GitHub Pages"
+   git remote add origin https://github.com/<dein-name>/wikinger-siedler.git
+   git push -u origin master
+   ```
+3. Auf GitHub im Repository: **Settings → Pages → Source: „GitHub Actions“** wählen.
+4. Unter **Actions** den Lauf „Auf GitHub Pages veröffentlichen“ abwarten (beim ersten Mal ggf. „Re-run“).
+   Danach ist das Spiel unter `https://<dein-name>.github.io/wikinger-siedler/` erreichbar.
+

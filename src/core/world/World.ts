@@ -1,6 +1,6 @@
 import { MAX_SLOPE_LARGE, MAX_SLOPE_MEDIUM, MAX_SLOPE_SMALL } from "../constants";
 import { base64ToBytes, bytesToBase64, GameMap, type MapSave } from "../GameMap";
-import { BuildSize, MapObject, OBJECT_NAMES, TERRAIN_NAMES, Terrain } from "../types";
+import { BuildSize, MapObject, OBJECT_NAMES, Resource, TERRAIN_NAMES, Terrain } from "../types";
 import { Random } from "../random";
 import {
   BALANCE,
@@ -12,9 +12,14 @@ import {
   TERRITORY,
   JOB_TOOLS,
   OUTDOOR_OUTPUT,
+  MATERIAL_TYPES,
   START_STOCK,
-  STOCK_TARGET,
+  stockTarget,
+  TOOL_TARGET,
   TOOL_TYPES,
+  isTool,
+  type MaterialType,
+  type ToolType,
   WARE_PRIORITY,
   WARE_TYPES,
   WAREHOUSE_TYPES,
@@ -24,7 +29,7 @@ import {
   type StockType,
   type WareType,
 } from "./defs";
-import { findTilePath, type Tile } from "./pathfinding";
+import { findTilePath, isoLength, type Tile } from "./pathfinding";
 
 export interface Pos {
   x: number;
@@ -98,6 +103,10 @@ export interface Building {
   claim?: number;
   /** Außenposten: wie lange schon ohne Nahrung (ms); bei TERRITORY.shrinkInterval schrumpft der Radius. */
   hunger?: number;
+  /** Werkzeugmacher: Werkzeug, das gerade entsteht. */
+  making?: WareType;
+  /** Mine: kein Rohstoff mehr im Umkreis. */
+  exhausted?: boolean;
 }
 
 export interface Ware {
@@ -195,6 +204,8 @@ export interface WorldSave {
   settlers: Settler[];
   growth: [number, number][];
   rockStones: [number, number][];
+  /** Ab Metall-Kette: angebrochene Rohstoff-Felder. */
+  resourceAmount?: [number, number][];
   /** Spielstand-Version 1 hatte die Einstellungen direkt in der Welt (nur ein Spieler). */
   transportOrder?: WareType[];
   distribution?: Partial<Record<WareType, BuildingType[]>>;
@@ -272,9 +283,11 @@ export class World {
   private readonly growth = new Map<number, number>();
   /** Verbleibende Steine pro angebrochenem Felsen. */
   private readonly rockStones = new Map<number, number>();
+  /** Verbleibende Rohstoff-Einheiten pro angebrochenem Bergfeld. */
+  private readonly resourceAmount = new Map<number, number>();
   private readonly rng: Random;
   /** Transport-Rang je Reich und Ware, aus `Player.transportOrder` berechnet. */
-  private readonly transportRanks = new Map<number, Record<WareType, number>>();
+  private readonly transportRanks = new Map<number, Record<MaterialType, number>>();
 
   constructor(readonly map: GameMap) {
     const n = map.width * map.height;
@@ -299,7 +312,7 @@ export class World {
       color: PLAYER_COLORS[id % PLAYER_COLORS.length],
       ai,
       hqId: -1,
-      transportOrder: [...WARE_TYPES].sort((a, b) => WARE_PRIORITY[a] - WARE_PRIORITY[b]),
+      transportOrder: [...MATERIAL_TYPES].sort((a, b) => WARE_PRIORITY[a] - WARE_PRIORITY[b]),
       distribution: structuredClone(DEFAULT_DISTRIBUTION),
       produced: emptyWares(),
       wanted: Object.fromEntries(WARE_TYPES.map((t) => [t, true])) as Record<WareType, boolean>,
@@ -408,6 +421,7 @@ export class World {
       settlers: [...this.settlers.values()],
       growth: [...this.growth],
       rockStones: [...this.rockStones],
+      resourceAmount: [...this.resourceAmount],
     };
   }
 
@@ -459,6 +473,19 @@ export class World {
     }
     for (const [i, ms] of s.growth) world.growth.set(i, ms);
     for (const [i, n] of s.rockStones) world.rockStones.set(i, n);
+    for (const [i, n] of s.resourceAmount ?? []) world.resourceAmount.set(i, n);
+    // Ältere Spielstände kennen neuere Warenarten noch nicht: fehlende Einträge auffüllen
+    const fill = (rec: Record<string, number>) => {
+      for (const t of WARE_TYPES) rec[t] ??= 0;
+    };
+    for (const b of s.buildings) {
+      fill(b.stock);
+      fill(b.delivered);
+    }
+    for (const p of world.players) {
+      fill(p.produced);
+      for (const t of WARE_TYPES) p.wanted[t] ??= true;
+    }
     // Spielstand-Version 1: alles gehört Reich 0
     for (const e of [...s.flags, ...s.segments, ...s.buildings, ...s.wares, ...s.settlers]) e.owner ??= 0;
     if (s.territory) {
@@ -557,6 +584,7 @@ export class World {
 
   /** Größtes, was der Spieler auf diesem Feld bauen könnte (für die Bauplatz-Markierungen). */
   buildSpot(x: number, y: number, owner = 0): BuildSize {
+    if (this.map.getTerrain(x, y) === Terrain.Mountain && this.canPlaceBuilding("coalmine", x, y, undefined, undefined, owner)) return BuildSize.Mine;
     if (this.canPlaceBuilding("farm", x, y, undefined, undefined, owner)) return BuildSize.Large;
     if (this.canPlaceBuilding("sawmill", x, y, undefined, undefined, owner)) return BuildSize.Medium;
     if (this.canPlaceBuilding("woodcutter", x, y, undefined, undefined, owner)) return BuildSize.Small;
@@ -672,15 +700,17 @@ export class World {
 
   /** Neue Transport-Reihenfolge setzen (fehlende Waren werden hinten angehängt). */
   setTransportOrder(order: WareType[], owner = 0): void {
-    const clean = order.filter((t, i) => WARE_TYPES.includes(t) && order.indexOf(t) === i);
-    for (const t of WARE_TYPES) if (!clean.includes(t)) clean.push(t);
+    const clean = order.filter((t, i) => (MATERIAL_TYPES as WareType[]).includes(t) && order.indexOf(t) === i) as MaterialType[];
+    for (const t of MATERIAL_TYPES) if (!clean.includes(t)) clean.push(t);
     this.players[owner].transportOrder = clean;
-    const rank = {} as Record<WareType, number>;
+    const rank = {} as Record<MaterialType, number>;
     clean.forEach((t, i) => (rank[t] = i));
     this.transportRanks.set(owner, rank);
   }
 
+  /** Transport-Rang einer Ware: Werkzeuge immer zuerst, sonst nach der Reihenfolge des Reichs. */
   private transportRank(owner: number, type: WareType): number {
+    if (isTool(type)) return -1;
     return this.transportRanks.get(owner)?.[type] ?? WARE_PRIORITY[type];
   }
 
@@ -925,7 +955,9 @@ export class World {
     const need = BUILDINGS[type].size;
     const sizeWhy: string[] | undefined = why ? [] : undefined;
     const size = this.siteSize(x, y, sizeWhy, need, at, owner);
-    if (size === BuildSize.Mine || size < need) {
+    // Minen nur auf Minenplätzen (Berg), alles andere nie dort
+    const fits = need === BuildSize.Mine ? size === BuildSize.Mine : size !== BuildSize.Mine && size >= need;
+    if (!fits) {
       if (!why) return false;
       ok = false;
       why.push(...sizeWhy!);
@@ -992,11 +1024,16 @@ export class World {
   siteSize(x: number, y: number, why?: string[], need: BuildSize = BuildSize.Large, at?: Tile[], owner = 0): BuildSize {
     const m = this.map;
     const base = m.buildSize(x, y);
-    if (base === BuildSize.Mine || base < BuildSize.Small) {
-      if (base < need || base === BuildSize.Mine) {
+    if (need === BuildSize.Mine) {
+      if (base !== BuildSize.Mine) {
         why?.push(this.sizeProblem(x, y, need));
         at?.push({ x, y });
       }
+      return base;
+    }
+    if (base === BuildSize.Mine || base < BuildSize.Small) {
+      why?.push(this.sizeProblem(x, y, need));
+      at?.push({ x, y });
       return base;
     }
     if (base < need) {
@@ -1067,6 +1104,10 @@ export class World {
     if (t === Terrain.Water || t === Terrain.Swamp) return `Gelände: ${TERRAIN_NAMES[t]}`;
     const obj = m.getObject(x, y);
     if (obj !== MapObject.None) return `${OBJECT_NAMES[obj]} im Weg`;
+    if (need === BuildSize.Mine) {
+      if (t !== Terrain.Mountain) return "Minen nur auf Bergen";
+      return `zu steil für eine Mine: Neigung ${m.tileSlope(x, y)}, erlaubt höchstens 2`;
+    }
     if (t === Terrain.Mountain) return "Berg: hier gehen nur Minen und Flaggen";
     const slope = m.tileSlope(x, y);
     const max = need === BuildSize.Large ? MAX_SLOPE_LARGE : need === BuildSize.Medium ? MAX_SLOPE_MEDIUM : MAX_SLOPE_SMALL;
@@ -1095,7 +1136,7 @@ export class World {
       output: [],
       paused: false,
       settings: { ...DEFAULT_SETTINGS },
-      leveled: done || BUILDINGS[type].size === BuildSize.Small || this.map.tileSlope(x, y) === 0,
+      leveled: done || BUILDINGS[type].size === BuildSize.Small || BUILDINGS[type].size === BuildSize.Mine || this.map.tileSlope(x, y) === 0,
       levelTarget: null,
       leveler: null,
       builder: null,
@@ -1390,11 +1431,12 @@ export class World {
       }
     }
 
-    // Außenposten: Nahrung beliebiger Art bis zum Vorrat
+    // Außenposten und Minen: Nahrung beliebiger Art bis zum Vorrat
     for (const b of consumers) {
-      if (!b.done || !BUILDINGS[b.type].eatsFood) continue;
+      const buffer = BUILDINGS[b.type].food;
+      if (!b.done || !buffer) continue;
       const inc = incoming.get(b.id);
-      let want = TERRITORY.foodCapacity - FOOD_TYPES.reduce((n, t) => n + b.stock[t] + (inc?.[t] ?? 0), 0);
+      let want = buffer - FOOD_TYPES.reduce((n, t) => n + b.stock[t] + (inc?.[t] ?? 0), 0);
       const dist = distFrom(b.flag);
       while (want > 0 && supply(b, FOOD_TYPES, dist)) want--;
       if (want > 0) for (const t of FOOD_TYPES) openDemand[t] += want;
@@ -1405,7 +1447,7 @@ export class World {
     for (const w of this.wares.values()) if (w.owner === owner && isStore(w.dest)) toStore[w.type]++;
     const total = this.totalStock(owner);
     for (const type of WARE_TYPES) {
-      player.wanted[type] = openDemand[type] > 0 || total[type] + toStore[type] < STOCK_TARGET[type];
+      player.wanted[type] = openDemand[type] > 0 || total[type] + toStore[type] < stockTarget(type);
     }
 
     // Was niemand braucht, geht ins nächstgelegene Lager
@@ -1568,7 +1610,8 @@ export class World {
       const t = s.path[0];
       const dx = t.x - s.x;
       const dy = t.y - s.y;
-      const d = Math.hypot(dx, dy);
+      // Strecke so lang, wie sie im Bild aussieht: waagerecht über die Ecke ist weiter als senkrecht
+      const d = isoLength(dx, dy);
       if (d <= dist) {
         s.x = t.x;
         s.y = t.y;
@@ -1807,22 +1850,35 @@ export class World {
           s.timer = 1000;
           return;
         }
-        // Lager voll und niemand braucht die Ware: Pause
-        const out = def.recipe?.out ?? OUTDOOR_OUTPUT[def.outdoor?.kind ?? "forester"];
-        b.paused = out !== null && !this.players[b.owner].wanted[out] && !b.settings.ignoreStockTarget;
+        // Lager voll und niemand braucht die Ware: Pause (der Werkzeugmacher wählt selbst, was gebraucht wird)
+        const ignore = b.settings.ignoreStockTarget;
+        let out: WareType | null;
+        if (def.recipe?.out === "tool") {
+          out = this.chooseTool(b.owner, ignore);
+          b.paused = out === null;
+        } else {
+          out = def.recipe ? def.recipe.out : OUTDOOR_OUTPUT[def.outdoor?.kind ?? "forester"];
+          b.paused = out !== null && !this.players[b.owner].wanted[out] && !ignore;
+        }
         if (b.paused) {
           s.timer = 2000;
           return;
         }
 
         if (def.recipe) {
-          // Werkstatt: arbeiten, sobald alle Zutaten da sind
+          // Werkstatt (und Mine): arbeiten, sobald alle Zutaten, Nahrung und Rohstoff da sind
           const needs = Object.entries(def.recipe.in) as [WareType, number][];
-          if (needs.every(([t, n]) => b.stock[t] >= n)) {
+          const food = def.mine ? FOOD_TYPES.filter((t) => b.stock[t] > 0).sort((a, c) => b.stock[c] - b.stock[a])[0] : undefined;
+          const vein = def.mine ? this.findMineTile(b) : null;
+          b.exhausted = !!def.mine && vein === null;
+          if (needs.every(([t, n]) => b.stock[t] >= n) && (!def.mine || (food && vein !== null))) {
             for (const [t, n] of needs) b.stock[t] -= n;
+            if (food) b.stock[food]--;
+            if (vein !== null) this.mineOne(vein);
+            b.making = out ?? undefined;
             s.state = "working";
             s.timer = def.recipe.time * b.settings.timeFactor;
-          } else s.timer = 500;
+          } else s.timer = b.exhausted ? 5000 : 500;
         } else if (def.outdoor) {
           // Draußen: Ziel suchen, reservieren, hingehen
           const target = this.findOutdoorTarget(b, def.outdoor.kind, this.workRadius(b));
@@ -1869,7 +1925,8 @@ export class World {
       case "working": {
         s.timer -= dt;
         if (s.timer > 0) return;
-        const out = def.recipe!.out;
+        const out = def.recipe!.out === "tool" ? b.making! : def.recipe!.out;
+        b.making = undefined;
         b.output.push(out);
         this.players[b.owner].produced[out]++;
         s.state = "home";
@@ -2004,6 +2061,108 @@ export class World {
     b.leveled = true;
     b.leveler = null;
     this.sendHome(s);
+  }
+
+  // ---------------------------------------------------------------- Werkzeug und Minen
+
+  /**
+   * Welches Werkzeug soll der Werkzeugmacher als Nächstes herstellen?
+   * 1. eines, auf das ein Gebäude (oder eine Baustelle) gerade wartet und das nirgends vorrätig ist
+   * 2. sonst das seltenste unter dem Lagerziel (TOOL_TARGET)
+   * 3. sonst keins (null = Pause), außer `force`: dann das seltenste
+   */
+  chooseTool(owner: number, force = false): ToolType | null {
+    const have = Object.fromEntries(TOOL_TYPES.map((t) => [t, 0])) as Record<ToolType, number>;
+    const stock = this.totalStock(owner);
+    for (const t of TOOL_TYPES) have[t] = stock[t];
+    for (const w of this.wares.values()) if (w.owner === owner && isTool(w.type)) have[w.type]++;
+    for (const b of this.buildings.values()) {
+      if (b.owner === owner && b.making && isTool(b.making)) have[b.making]++;
+      if (b.owner === owner) for (const t of b.output) if (isTool(t)) have[t]++;
+    }
+    // Wer wartet auf welches Werkzeug?
+    const waiting = Object.fromEntries(TOOL_TYPES.map((t) => [t, 0])) as Record<ToolType, number>;
+    for (const b of this.buildings.values()) {
+      if (b.owner !== owner || b.type === "hq") continue;
+      if (!b.done) {
+        if (!b.leveled && b.leveler === null) waiting.shovel++;
+        else if (b.leveled && b.builder === null) waiting.hammer++;
+        continue;
+      }
+      const job = BUILDINGS[b.type].job;
+      const tool = job ? JOB_TOOLS[job] : undefined;
+      if (tool && b.worker === null) waiting[tool]++;
+    }
+    let best: ToolType | null = null;
+    let bestGap = 0;
+    for (const t of TOOL_TYPES) {
+      const gap = waiting[t] - have[t];
+      if (gap > bestGap) {
+        best = t;
+        bestGap = gap;
+      }
+    }
+    if (best) return best;
+    const rarest = TOOL_TYPES.reduce((a, t) => (have[t] < have[a] ? t : a), TOOL_TYPES[0]);
+    if (have[rarest] < TOOL_TARGET || force) return rarest;
+    return null;
+  }
+
+  /** Mine: nächstes Bergfeld im Umkreis (eigenes Gebiet) mit passendem Rohstoff, oder null. */
+  findMineTile(b: Building): number | null {
+    const mine = BUILDINGS[b.type].mine;
+    if (!mine) return null;
+    const R = mine.radius;
+    let best: number | null = null;
+    let bestD = Infinity;
+    for (let dy = -R; dy <= R; dy++) {
+      for (let dx = -R; dx <= R; dx++) {
+        const x = b.x + dx;
+        const y = b.y + dy;
+        if (!this.map.inBounds(x, y)) continue;
+        const i = this.idx(x, y);
+        if (this.territory[i] !== b.owner || this.map.resources[i] !== mine.resource) continue;
+        const d = dx * dx + dy * dy;
+        if (d <= R * R + R && d < bestD) {
+          best = i;
+          bestD = d;
+        }
+      }
+    }
+    return best;
+  }
+
+  /** Rohstoff-Einheiten, die eine Mine im Umkreis noch abbauen kann. */
+  mineReserve(b: Building): number {
+    const mine = BUILDINGS[b.type].mine;
+    if (!mine) return 0;
+    let sum = 0;
+    const R = mine.radius;
+    for (let dy = -R; dy <= R; dy++) {
+      for (let dx = -R; dx <= R; dx++) {
+        const x = b.x + dx;
+        const y = b.y + dy;
+        if (!this.map.inBounds(x, y) || dx * dx + dy * dy > R * R + R) continue;
+        const i = this.idx(x, y);
+        if (this.territory[i] === b.owner && this.map.resources[i] === mine.resource) sum += this.resourceLeft(x, y);
+      }
+    }
+    return sum;
+  }
+
+  /** Verbleibende Einheiten eines Rohstoffs auf einem Bergfeld. */
+  resourceLeft(x: number, y: number): number {
+    const i = this.idx(x, y);
+    if (this.map.resources[i] === Resource.None) return 0;
+    return this.resourceAmount.get(i) ?? BALANCE.resourcePerTile;
+  }
+
+  private mineOne(i: number): void {
+    const left = (this.resourceAmount.get(i) ?? BALANCE.resourcePerTile) - 1;
+    if (left <= 0) {
+      this.resourceAmount.delete(i);
+      this.map.resources[i] = Resource.None;
+    } else this.resourceAmount.set(i, left);
   }
 
   // ---------------------------------------------------------------- Außenposten

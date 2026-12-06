@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { GameMap } from "../GameMap";
 import { generateMap } from "../mapgen";
-import { BuildSize, MapObject, Terrain } from "../types";
-import type { BuildingType } from "./defs";
+import { BuildSize, MapObject, Resource, Terrain } from "../types";
+import { MATERIAL_TYPES, type BuildingType } from "./defs";
 import { World } from "./World";
 
 /** Flache Wiese mit einem Wäldchen rechts oben. */
@@ -27,6 +27,46 @@ describe("Straßen und Flaggen", () => {
     expect(seg).not.toBeNull();
     expect(world.flagIdAt(15, 10)).toBeGreaterThan(0);
     expect(seg!.path.length).toBe(7);
+  });
+
+  it("führt Straßen im Bild waagerecht über die Ecke", () => {
+    const world = new World(testMap());
+    const hq = world.placeHQ(8, 20); // Flagge auf 9/20
+    world.debugClaimAll();
+    // 4 Felder nach rechts oben im Gitter = im Bild genau waagerecht nach rechts
+    const seg = world.buildRoad(hq.flag, 13, 16)!;
+    expect(seg).not.toBeNull();
+    expect(seg.path.length).toBe(5);
+    for (let i = 1; i < seg.path.length; i++) {
+      expect(seg.path[i].x - seg.path[i - 1].x).toBe(1);
+      expect(seg.path[i].y - seg.path[i - 1].y).toBe(-1);
+    }
+    // Ein Träger braucht dafür so lange, wie die Strecke im Bild lang ist (4 × 1,79 Feldkanten)
+    run(world, 20);
+    expect(seg.carrier).not.toBeNull();
+  });
+
+  it("Straßen kreuzen sich nie an einer Ecke", () => {
+    const map = new GameMap(40, 40, 1);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    const hq = world.placeHQ(8, 20); // Flagge auf 9/20
+    world.debugClaimAll();
+    // Waagerechte Straße entlang x + y = 29 von 9/20 bis 25/4
+    const wall = world.buildRoad(hq.flag, 25, 4)!;
+    expect(wall.path.every((t) => t.x + t.y === 29)).toBe(true);
+    // Von unterhalb (Summe 34) nach oberhalb (Summe 24): es gibt keinen Schritt senkrecht über die Ecke,
+    // also muss der Weg ein Feld mit Summe 29 betreten, und das geht nur außen um die Straße herum
+    const below = world.placeFlag(20, 14)!;
+    world.placeFlag(14, 10);
+    const path = world.previewRoad(below.id, 14, 10);
+    if (path) {
+      for (let i = 1; i < path.length; i++) {
+        const ds = path[i].x + path[i].y - (path[i - 1].x + path[i - 1].y);
+        expect(Math.abs(ds) <= 1).toBe(true);
+      }
+      for (const t of path) if (t.x + t.y === 29) expect(t.x < 9 || t.x > 25).toBe(true);
+    }
   });
 
   it("verbietet Flaggen direkt nebeneinander", () => {
@@ -485,7 +525,7 @@ describe("Prioritäten", () => {
     world.setTransportOrder(["bread", "bread", "fish"]);
     expect(world.transportOrder[0]).toBe("bread");
     expect(world.transportOrder[1]).toBe("fish");
-    expect(world.transportOrder.length).toBe(10);
+    expect(world.transportOrder.length).toBe(MATERIAL_TYPES.length);
   });
 });
 
@@ -612,5 +652,95 @@ describe("Gebiet und Außenposten", () => {
     run(world, 1);
     expect(world.landShare(0)).toBeGreaterThanOrEqual(0.5);
     expect(world.winner).toBe(0);
+  });
+});
+
+describe("Metall-Kette und Werkzeug", () => {
+  /** Wiese mit einem Berg im Norden: links Kohle, rechts Eisen. */
+  function metalWorld() {
+    const map = new GameMap(50, 30, 31);
+    map.terrain.fill(Terrain.Meadow);
+    for (let y = 2; y <= 9; y++) {
+      for (let x = 26; x <= 42; x++) {
+        const i = map.index(x, y);
+        map.terrain[i] = Terrain.Mountain;
+        map.resources[i] = x <= 33 ? Resource.Coal : Resource.Iron;
+      }
+    }
+    const world = new World(map);
+    const hq = world.placeHQ(10, 18);
+    world.debugClaimAll(); // Tests: ganze Karte gehört Reich 0
+    hq.stock.fish = 40;
+    /** Verbindet die Flagge mit der nächsten erreichbaren Flagge des Netzes. */
+    const connect = (b: { flag: number }) => {
+      const f = world.flags.get(b.flag)!;
+      const others = [...world.flags.values()]
+        .filter((o) => o.id !== f.id && (o.id === hq.flag || world.routeFlags(o.id, hq.flag) !== null))
+        .sort((a, c) => Math.hypot(a.x - f.x, a.y - f.y) - Math.hypot(c.x - f.x, c.y - f.y));
+      const ok = others.some((o) => world.buildRoad(o.id, f.x, f.y) !== null);
+      expect(ok).toBe(true);
+    };
+    return { map, world, hq, connect };
+  }
+
+  it("Minen nur auf Bergen", () => {
+    const { world } = metalWorld();
+    expect(world.canPlaceBuilding("coalmine", 30, 6)).toBe(true);
+    const why: string[] = [];
+    expect(world.canPlaceBuilding("coalmine", 20, 20, why)).toBe(false);
+    expect(why[0]).toContain("nur auf Bergen");
+    expect(world.canPlaceBuilding("well", 30, 6)).toBe(false);
+  });
+
+  it("Mine → Schmelze → Werkzeugmacher liefert das fehlende Werkzeug", () => {
+    const { world, hq, connect } = metalWorld();
+    hq.stock.axe = 0;
+    hq.stock.board += 20;
+    // Ein Holzfäller wartet auf seine Axt
+    const wc = world.placeBuilding("woodcutter", 16, 22)!;
+    connect(wc);
+    world.debugFinish(wc);
+    for (const [type, x, y] of [
+      ["coalmine", 30, 8],
+      ["ironmine", 38, 8],
+      ["smelter", 20, 14],
+      ["toolsmith", 24, 18],
+    ] as const) {
+      const b = world.placeBuilding(type, x, y)!;
+      expect(b).not.toBeNull();
+      connect(b);
+      world.debugFinish(b);
+    }
+    expect(world.chooseTool(0)).toBe("axe");
+    run(world, 12 * 60);
+    expect(world.produced.coal).toBeGreaterThan(2);
+    expect(world.produced.ironore).toBeGreaterThan(2);
+    expect(world.produced.iron).toBeGreaterThan(1);
+    expect(world.produced.axe).toBeGreaterThanOrEqual(1);
+    // Die Axt kam im Lager an und der Holzfäller hat seinen Arbeiter
+    expect(wc.worker).not.toBeNull();
+  });
+
+  it("eine Mine erschöpft, wenn der Berg leer ist", () => {
+    const { map, world, connect } = metalWorld();
+    // Nur ein einziges Kohlefeld mit 2 Einheiten im Umkreis lassen
+    for (let i = 0; i < map.resources.length; i++) map.resources[i] = Resource.None;
+    map.resources[map.index(30, 6)] = Resource.Coal;
+    const mine = world.placeBuilding("coalmine", 30, 7)!;
+    connect(mine);
+    world.debugFinish(mine);
+    expect(world.mineReserve(mine)).toBe(8);
+    run(world, 10 * 60);
+    expect(world.produced.coal).toBe(8);
+    expect(mine.exhausted).toBe(true);
+    expect(world.mineReserve(mine)).toBe(0);
+  });
+
+  it("der Werkzeugmacher pausiert, wenn von jedem Werkzeug genug da ist", () => {
+    const { world, hq } = metalWorld();
+    for (const t of ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"] as const) hq.stock[t] = 3;
+    expect(world.chooseTool(0)).toBeNull();
+    hq.stock.bow = 1;
+    expect(world.chooseTool(0)).toBe("bow");
   });
 });

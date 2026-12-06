@@ -3,15 +3,48 @@ export interface Tile {
   y: number;
 }
 
-const NEIGHBOURS: [number, number][] = [
+/**
+ * Nachbarfelder für Straßen: die vier Felder an den Kanten und dazu die beiden, die im Bild
+ * direkt links und rechts liegen (über die Ecke hinweg). Senkrecht über die Ecke geht es nicht,
+ * damit sich zwei Straßen nie an einer Ecke kreuzen können.
+ */
+export const ROAD_NEIGHBOURS: [number, number][] = [
   [1, 0],
   [-1, 0],
   [0, 1],
   [0, -1],
+  [1, -1],
+  [-1, 1],
 ];
 
 /**
- * A*-Suche für den Straßenbau über die vier Nachbarfelder.
+ * Länge eines Schritts, wie er im Bild aussieht, in Feldkanten-Längen.
+ * Im Bild ist ein Feld 64 × 32 Pixel: Kante = √(32² + 16²) ≈ 35,8 px,
+ * waagerecht über die Ecke = 64 px (≈ 1,79 Kanten), senkrecht über die Ecke = 32 px (≈ 0,89).
+ */
+export function isoLength(dx: number, dy: number): number {
+  const sx = (dx - dy) * 2;
+  const sy = dx + dy;
+  return Math.hypot(sx, sy) / Math.sqrt(5);
+}
+
+/** Kosten eines waagerechten Schritts über die Ecke (im Verhältnis zu einem Schritt über die Kante). */
+export const HORIZONTAL_STEP = isoLength(1, -1);
+
+/** Kleinste Zahl an Straßenschritten von (dx, dy) zum Ziel. */
+function minSteps(dx: number, dy: number): number {
+  const k = dx * dy < 0 ? Math.min(Math.abs(dx), Math.abs(dy)) : 0;
+  return Math.abs(dx) + Math.abs(dy) - k;
+}
+
+/** Untere Schranke der Wegkosten (für A*): waagerechte Schritte sparen Weg, wo dx und dy entgegengesetzt sind. */
+function minCost(dx: number, dy: number): number {
+  const k = dx * dy < 0 ? Math.min(Math.abs(dx), Math.abs(dy)) : 0;
+  return Math.abs(dx) + Math.abs(dy) - 2 * k + k * HORIZONTAL_STEP;
+}
+
+/**
+ * A*-Suche für den Straßenbau über die Nachbarfelder (ROAD_NEIGHBOURS).
  * `passable` entscheidet, welche Felder betreten werden dürfen (Start und Ziel sind immer erlaubt).
  * `stepCost` erlaubt teurere Schritte, z. B. bergauf.
  * Gibt den Weg inklusive Start und Ziel zurück oder null.
@@ -28,8 +61,8 @@ export function findTilePath(
   const key = (x: number, y: number) => y * width + x;
   const startKey = key(start.x, start.y);
   const goalKey = key(goal.x, goal.y);
-  const h = (x: number, y: number) => Math.abs(x - goal.x) + Math.abs(y - goal.y);
-  if (h(start.x, start.y) > maxLength) return null;
+  const h = (x: number, y: number) => minCost(goal.x - x, goal.y - y);
+  if (minSteps(goal.x - start.x, goal.y - start.y) > maxLength) return null;
 
   const g = new Map<number, number>([[startKey, 0]]);
   const came = new Map<number, number>();
@@ -84,14 +117,14 @@ export function findTilePath(
     const cy = Math.floor(cur / width);
     const curSteps = steps.get(cur)!;
     if (curSteps >= maxLength) continue;
-    for (const [dx, dy] of NEIGHBOURS) {
+    for (const [dx, dy] of ROAD_NEIGHBOURS) {
       const nx = cx + dx;
       const ny = cy + dy;
       if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
       const nk = key(nx, ny);
       if (closed.has(nk)) continue;
       if (nk !== goalKey && !passable(nx, ny)) continue;
-      const ng = g.get(cur)! + stepCost(cx, cy, nx, ny);
+      const ng = g.get(cur)! + stepCost(cx, cy, nx, ny) * (dx && dy ? HORIZONTAL_STEP : 1);
       if (ng < (g.get(nk) ?? Infinity)) {
         g.set(nk, ng);
         came.set(nk, cur);

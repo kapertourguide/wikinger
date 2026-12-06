@@ -1,8 +1,21 @@
-import { BuildSize } from "../types";
+import { BuildSize, Resource } from "../types";
 
-/** Waren, die über Straßen getragen werden. */
-export type WareType = "log" | "board" | "stone" | "fish" | "meat" | "grain" | "flour" | "water" | "bread" | "pig";
-/** Werkzeuge liegen nur im Lager und werden beim Anstellen eines Arbeiters verbraucht. */
+/** Rohstoffe und Erzeugnisse. */
+export type MaterialType =
+  | "log"
+  | "board"
+  | "stone"
+  | "fish"
+  | "meat"
+  | "grain"
+  | "flour"
+  | "water"
+  | "bread"
+  | "pig"
+  | "coal"
+  | "ironore"
+  | "iron";
+/** Werkzeuge: vom Werkzeugmacher hergestellt, ins Lager getragen und beim Anstellen eines Arbeiters verbraucht. */
 export type ToolType =
   | "axe"
   | "saw"
@@ -14,27 +27,52 @@ export type ToolType =
   | "scythe"
   | "cleaver"
   | "rollingpin";
-export type StockType = WareType | ToolType;
+/** Alles, was über Straßen getragen wird und im Lager liegt. */
+export type WareType = MaterialType | ToolType;
+export type StockType = WareType;
 
-export const WARE_TYPES: WareType[] = ["log", "board", "stone", "fish", "meat", "grain", "flour", "water", "bread", "pig"];
+export const MATERIAL_TYPES: MaterialType[] = [
+  "log",
+  "board",
+  "stone",
+  "fish",
+  "meat",
+  "grain",
+  "flour",
+  "water",
+  "bread",
+  "pig",
+  "coal",
+  "ironore",
+  "iron",
+];
 export const TOOL_TYPES: ToolType[] = ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"];
+export const WARE_TYPES: WareType[] = [...MATERIAL_TYPES, ...TOOL_TYPES];
 
-/** Transport-Vorrang: kleinere Zahl wird zuerst getragen. Baustoffe zuerst, damit Baustellen nicht warten. */
-export const WARE_PRIORITY: Record<WareType, number> = {
+export const isTool = (t: WareType): t is ToolType => (TOOL_TYPES as string[]).includes(t);
+
+/**
+ * Transport-Vorrang der Materialien: kleinere Zahl wird zuerst getragen. Baustoffe zuerst, damit Baustellen nicht warten.
+ * Werkzeuge sind selten und werden immer vor allem anderen getragen.
+ */
+export const WARE_PRIORITY: Record<MaterialType, number> = {
   board: 0,
   stone: 1,
-  log: 2,
-  grain: 3,
-  flour: 4,
-  water: 5,
-  pig: 6,
-  fish: 7,
-  meat: 8,
-  bread: 9,
+  iron: 2,
+  log: 3,
+  grain: 4,
+  flour: 5,
+  water: 6,
+  pig: 7,
+  fish: 8,
+  meat: 9,
+  bread: 10,
+  coal: 11,
+  ironore: 12,
 };
 
 /** Nahrung für Außenposten, in dieser Reihenfolge bevorzugt, wenn gleich viel da ist. */
-export const FOOD_TYPES: WareType[] = ["bread", "meat", "fish"];
+export const FOOD_TYPES: MaterialType[] = ["bread", "meat", "fish"];
 
 /** Gebiet und Sieg (Version 1 ohne Militär). */
 export const TERRITORY = {
@@ -74,7 +112,7 @@ export const DEFAULT_DISTRIBUTION: Partial<Record<WareType, BuildingType[]>> = {
  * Lagerziel: Betriebe pausieren, wenn niemand ihre Ware braucht und im Lager (plus unterwegs dorthin)
  * schon so viel davon liegt. Verhindert, dass Straßen mit Waren verstopfen, die keiner will.
  */
-export const STOCK_TARGET: Record<WareType, number> = {
+export const STOCK_TARGET: Record<MaterialType, number> = {
   log: 20,
   board: 40,
   stone: 40,
@@ -85,7 +123,18 @@ export const STOCK_TARGET: Record<WareType, number> = {
   fish: 30,
   meat: 30,
   bread: 30,
+  coal: 10,
+  ironore: 10,
+  iron: 8,
 };
+
+/** Lagerziel je Werkzeug: Der Werkzeugmacher pausiert, wenn von jedem Werkzeug so viele da sind und keiner wartet. */
+export const TOOL_TARGET = 3;
+
+/** Lagerziel einer Ware (Werkzeuge: TOOL_TARGET). */
+export function stockTarget(t: WareType): number {
+  return isTool(t) ? TOOL_TARGET : STOCK_TARGET[t];
+}
 
 export const STOCK_NAMES: Record<StockType, string> = {
   log: "Baumstämme",
@@ -98,6 +147,9 @@ export const STOCK_NAMES: Record<StockType, string> = {
   water: "Wasser",
   bread: "Brot",
   pig: "Schweine",
+  coal: "Kohle",
+  ironore: "Eisenerz",
+  iron: "Eisen",
   axe: "Äxte",
   saw: "Sägen",
   hammer: "Hämmer",
@@ -126,7 +178,10 @@ export type Job =
   | "miller"
   | "baker"
   | "pigbreeder"
-  | "butcher";
+  | "butcher"
+  | "miner"
+  | "smelter"
+  | "toolsmith";
 
 export const JOB_NAMES: Record<Job, string> = {
   carrier: "Träger",
@@ -145,6 +200,9 @@ export const JOB_NAMES: Record<Job, string> = {
   baker: "Bäcker",
   pigbreeder: "Schweinezüchter",
   butcher: "Metzger",
+  miner: "Bergmann",
+  smelter: "Schmelzer",
+  toolsmith: "Werkzeugmacher",
 };
 
 export const JOB_TOOLS: Partial<Record<Job, ToolType>> = {
@@ -159,6 +217,8 @@ export const JOB_TOOLS: Partial<Record<Job, ToolType>> = {
   farmer: "scythe",
   baker: "rollingpin",
   butcher: "cleaver",
+  miner: "pickaxe",
+  toolsmith: "hammer",
 };
 
 /** Arbeit draußen in der Umgebung des Gebäudes. */
@@ -176,8 +236,15 @@ export const OUTDOOR_OUTPUT: Record<OutdoorKind, WareType | null> = {
 
 export interface Recipe {
   in: Partial<Record<WareType, number>>;
-  out: WareType;
+  /** "tool" = der Werkzeugmacher wählt selbst, welches Werkzeug gebraucht wird. */
+  out: MaterialType | "tool";
   time: number;
+}
+
+/** Mine: baut einen Rohstoff aus dem Berg im Umkreis ab. */
+export interface MineWork {
+  resource: Resource;
+  radius: number;
 }
 
 export interface OutdoorWork {
@@ -205,11 +272,15 @@ export type BuildingType =
   | "mill"
   | "bakery"
   | "pigfarm"
-  | "slaughterhouse";
+  | "slaughterhouse"
+  | "coalmine"
+  | "ironmine"
+  | "smelter"
+  | "toolsmith";
 
 export interface BuildingDef {
   name: string;
-  size: BuildSize.Small | BuildSize.Medium | BuildSize.Large;
+  size: BuildSize.Small | BuildSize.Medium | BuildSize.Large | BuildSize.Mine;
   cost: Partial<Record<WareType, number>>;
   job: Job | null;
   /** Werkstatt: verarbeitet Waren. */
@@ -220,8 +291,12 @@ export interface BuildingDef {
   inputs: Partial<Record<WareType, number>>;
   /** Kurze Beschreibung fürs Baumenü. */
   info: string;
-  /** Außenposten: braucht Nahrung (Fisch, Fleisch oder Brot) und beansprucht damit Land. */
+  /** Außenposten: der Wächter isst und beansprucht damit Land. */
   eatsFood?: boolean;
+  /** Vorrat an Nahrung beliebiger Art (Fisch, Fleisch oder Brot), den das Gebäude halten will. */
+  food?: number;
+  /** Mine: verbraucht pro Arbeitsgang 1 Nahrung und 1 Einheit Rohstoff aus dem Berg. */
+  mine?: MineWork;
 }
 
 export const BUILDINGS: Record<BuildingType, BuildingDef> = {
@@ -233,6 +308,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
     job: "guard",
     inputs: {},
     eatsFood: true,
+    food: 4,
     info: "Beansprucht Land, wenn er mit Nahrung versorgt wird",
   },
   storehouse: {
@@ -355,6 +431,48 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
     inputs: { pig: 2 },
     info: "Schwein → Fleisch",
   },
+
+  // Metall-Kette
+  coalmine: {
+    name: "Kohlemine",
+    size: BuildSize.Mine,
+    cost: { board: 4 },
+    job: "miner",
+    recipe: { in: {}, out: "coal", time: 6000 },
+    food: 2,
+    mine: { resource: Resource.Coal, radius: 2 },
+    inputs: {},
+    info: "Nahrung → Kohle (nur am Berg mit Kohle)",
+  },
+  ironmine: {
+    name: "Eisenmine",
+    size: BuildSize.Mine,
+    cost: { board: 4 },
+    job: "miner",
+    recipe: { in: {}, out: "ironore", time: 6000 },
+    food: 2,
+    mine: { resource: Resource.Iron, radius: 2 },
+    inputs: {},
+    info: "Nahrung → Eisenerz (nur am Berg mit Eisen)",
+  },
+  smelter: {
+    name: "Eisenschmelze",
+    size: BuildSize.Medium,
+    cost: { board: 2, stone: 2 },
+    job: "smelter",
+    recipe: { in: { ironore: 1, coal: 1 }, out: "iron", time: 7000 },
+    inputs: { ironore: 2, coal: 2 },
+    info: "Eisenerz + Kohle → Eisen",
+  },
+  toolsmith: {
+    name: "Werkzeugmacher",
+    size: BuildSize.Medium,
+    cost: { board: 2, stone: 2 },
+    job: "toolsmith",
+    recipe: { in: { iron: 1, board: 1 }, out: "tool", time: 8000 },
+    inputs: { iron: 2, board: 2 },
+    info: "Eisen + Brett → Werkzeug (das am dringendsten gebraucht wird)",
+  },
 };
 
 /** Was der Spieler über das Baumenü setzen darf, in Menü-Reihenfolge (das Langhaus steht von Anfang an). */
@@ -373,6 +491,10 @@ export const PLAYER_BUILDINGS: BuildingType[] = [
   "bakery",
   "pigfarm",
   "slaughterhouse",
+  "coalmine",
+  "ironmine",
+  "smelter",
+  "toolsmith",
 ];
 
 export const START_STOCK: Record<StockType, number> = {
@@ -386,10 +508,13 @@ export const START_STOCK: Record<StockType, number> = {
   water: 0,
   bread: 0,
   pig: 0,
+  coal: 0,
+  ironore: 0,
+  iron: 0,
   axe: 3,
   saw: 2,
   hammer: 4,
-  pickaxe: 2,
+  pickaxe: 3,
   shovel: 3,
   rod: 2,
   bow: 1,
@@ -420,4 +545,6 @@ export const BALANCE = {
   maxFieldsPerFarm: 6,
   fishChance: 0.7,
   huntChance: 0.55,
+  /** Einheiten Rohstoff je Bergfeld (Kohle, Eisen …), bevor es erschöpft ist. */
+  resourcePerTile: 8,
 };

@@ -1,5 +1,5 @@
 import type { Point } from "../core/iso";
-import { OBJECT_NAMES, RESOURCE_NAMES, TERRAIN_NAMES, Terrain } from "../core/types";
+import { OBJECT_NAMES, RESOURCE_NAMES, Resource, TERRAIN_NAMES, Terrain } from "../core/types";
 import {
   BUILDINGS,
   FOOD_TYPES,
@@ -7,8 +7,8 @@ import {
   TERRITORY,
   PLAYER_BUILDINGS,
   STOCK_NAMES,
+  MATERIAL_TYPES,
   TOOL_TYPES,
-  WARE_TYPES,
   type OutdoorKind,
   type StockType,
 } from "../core/world/defs";
@@ -229,7 +229,7 @@ export class GameController {
 
   private stockRows(stock: Record<StockType, number>): [string, string][] {
     // Bretter und Steine immer zeigen, sonst nur, was da ist
-    const wares = WARE_TYPES.filter((t) => t === "board" || t === "stone" || stock[t] > 0);
+    const wares = MATERIAL_TYPES.filter((t) => t === "board" || t === "stone" || stock[t] > 0);
     const tools = TOOL_TYPES.filter((t) => stock[t] > 0);
     const rows: [string, string][] = wares.map((t) => [STOCK_NAMES[t], String(stock[t])]);
     if (tools.length) rows.push(["Werkzeug", tools.map((t) => `${stock[t]} ${STOCK_NAMES[t]}`).join(", ")]);
@@ -353,7 +353,10 @@ export class GameController {
                 : "hungrig: wartet auf Nahrung";
       }
       else if (worker && b.settings.stopped) state = "angehalten";
-      else if (worker && b.paused) state = "pausiert: Lager voll";
+      else if (worker && b.paused) state = def.recipe?.out === "tool" ? "pausiert: von jedem Werkzeug genug" : "pausiert: Lager voll";
+      else if (worker && def.mine && b.exhausted) state = `erschöpft: ${RESOURCE_NAMES[def.mine.resource]} im Umkreis abgebaut`;
+      else if (worker && def.mine && worker.state === "home" && !FOOD_TYPES.some((t) => b.stock[t] > 0)) state = "wartet auf Nahrung";
+      else if (worker && b.making) state = `stellt ${STOCK_NAMES[b.making]} her`;
       else if (worker && worker.state === "gathering" && def.outdoor) state = GATHER_TEXT[def.outdoor.kind];
       else if (worker) state = WORKER_TEXT[worker.state] ?? "in Betrieb";
       else if (!connected) state = "Keine Straße zu einem Lager";
@@ -369,6 +372,11 @@ export class GameController {
         const r = World.outpostRadius(meals);
         const nextAt = meals === 0 ? 1 : r >= TERRITORY.outpostMaxRadius ? null : meals + TERRITORY.mealsPerRadius - ((meals - 1) % TERRITORY.mealsPerRadius);
         rows.push(["Gebiet", r ? `Radius ${r}${nextAt ? ` (größer nach ${nextAt - meals} Mahlzeit${nextAt - meals === 1 ? "" : "en"})` : " (höchstens)"}` : "noch keins (wartet auf Nahrung)"]);
+      }
+      if (def.mine) {
+        const food = FOOD_TYPES.reduce((n, t) => n + b.stock[t], 0);
+        rows.push(["Nahrung", `${food} / ${def.food ?? 0} (Fisch, Fleisch oder Brot)`]);
+        rows.push([`${RESOURCE_NAMES[def.mine.resource]} im Berg`, `noch ${w.mineReserve(b)}`]);
       }
       for (const [type, n] of Object.entries(def.inputs)) {
         rows.push([STOCK_NAMES[type as StockType], `${b.stock[type as StockType]} / ${n}`]);
@@ -507,7 +515,22 @@ export class GameController {
         return o < 0 ? "niemandes Land" : o === 0 ? "deins" : w.players[o].name;
       })()],
     ];
-    if (terrain === Terrain.Mountain) rows.push(["Rohstoff", RESOURCE_NAMES[m.getResource(t.x, t.y)]]);
+    if (terrain === Terrain.Mountain) {
+      const res = m.getResource(t.x, t.y);
+      rows.push(["Rohstoff", res === Resource.None ? RESOURCE_NAMES[res] : `${RESOURCE_NAMES[res]} (noch ${w.resourceLeft(t.x, t.y)})`]);
+      // Was eine Mine hier im Umkreis abbauen könnte
+      const around = new Map<Resource, number>();
+      for (let dy = -2; dy <= 2; dy++) {
+        for (let dx = -2; dx <= 2; dx++) {
+          const x = t.x + dx;
+          const y = t.y + dy;
+          if (!m.inBounds(x, y) || dx * dx + dy * dy > 6) continue;
+          const r = m.getResource(x, y);
+          if (r !== Resource.None) around.set(r, (around.get(r) ?? 0) + w.resourceLeft(x, y));
+        }
+      }
+      rows.push(["Im Umkreis", around.size ? [...around].map(([r, n]) => `${RESOURCE_NAMES[r]} ${n}`).join(", ") : "nichts"]);
+    }
 
     const actions: PanelAction[] = [];
     for (const type of PLAYER_BUILDINGS) {
