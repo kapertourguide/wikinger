@@ -154,7 +154,7 @@ async function start() {
     renderer.update(w, view, still ? 0 : acc / BALANCE.tickMs, ticker.deltaMS);
   });
   // Für Prüfungen von außen
-  (window as unknown as { spriteTest: unknown }).spriteTest = { world: w, camera };
+  (window as unknown as { spriteTest: unknown }).spriteTest = { world: w, camera, renderer, terrain };
 }
 
 start();

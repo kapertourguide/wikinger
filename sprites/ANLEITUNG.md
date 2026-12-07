@@ -239,3 +239,9 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
   Gebäudebild, Name und Kosten-Icons (`PanelAction.icon/name/cost`). Alle `building_*` haben `ICON = True`; ein Modell kann mit
   `build_icon(s, anim, t)` eine eigene Icon-Fassung bauen (Mühle mit Flügeln). `ICON_ROTATE = 35` stellt lange, flache Icons schräg
   (Werkzeuge, Baumstamm), damit sie die Kachel füllen.
+
+### 2026-12-07 – Leben auf der Karte
+- **Rauch:** Modelle können `SMOKE = [(x, y, z), …]` (Schornstein-Punkte in Kachel-Einheiten) setzen; render.py schreibt sie als `meta.smoke`. Im Spiel steigen 6 Rauchkreise auf, solange das Gebäude besetzt und nicht pausiert ist (Bäckerei, Eisenschmelze, Werkzeugmacher).
+- **Fallender Baum:** In den letzten 0,9 s des Fällens kippt der Baum-Sprite um seinen Fußpunkt vom Holzfäller weg (SpritePart `rotation`, beschleunigt bis ~83°).
+- **Baumstumpf** (`models/stump.py`, Objekt-Preset): Er wird nur dargestellt und bleibt 60 s stehen. In den letzten 10 s blendet er aus (SpritePart `alpha`) und verschwindet, sobald auf dem Feld wieder etwas wächst. Der Spielkern bleibt unverändert.
+- **Wild** (`models/deer.py`, Settler-Preset, 6 Richtungen, `graze` mit 8 Frames): Es wird nur dargestellt. Solange ein Jäger jagt, grast der Hirsch etwa 1,6 Felder hinter dem Ziel und schaut vom Jäger weg.
