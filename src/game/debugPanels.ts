@@ -185,23 +185,25 @@ export function tileDebug(world: World, t: Point): [string, string][] {
 /** Überblick über die ganze Wirtschaft, wenn nichts ausgewählt ist. */
 export function globalDebug(world: World, act: Act): DebugSection {
   const jobs = new Map<Job, number>();
-  for (const s of world.settlers.values()) jobs.set(s.job, (jobs.get(s.job) ?? 0) + 1);
+  for (const s of world.settlers.values()) if (s.owner === 0) jobs.set(s.job, (jobs.get(s.job) ?? 0) + 1);
   let atFlags = 0;
   let carried = 0;
   for (const w of world.wares.values()) {
+    if (w.owner !== 0) continue;
     if (w.flag !== null) atFlags++;
     else carried++;
   }
-  const fullFlags = [...world.flags.values()].filter((f) => f.wares.length >= 8).length;
+  const fullFlags = [...world.flags.values()].filter((f) => f.owner === 0 && f.wares.length >= 8).length;
   const notWanted = WARE_TYPES.filter((t) => !world.isWanted(t)).map((t) => STOCK_NAMES[t]);
-  const sites = [...world.buildings.values()].filter((b) => !b.done).length;
+  const sites = [...world.buildings.values()].filter((b) => b.owner === 0 && !b.done).length;
   return {
     rows: [
       ["Spielzeit", `${Math.floor(world.time / 60000)} min ${Math.floor((world.time % 60000) / 1000)} s`],
       ["Siedler", [...jobs].map(([j, n]) => `${n} ${JOB_NAMES[j]}`).join(", ") || "–"],
       ["Waren", `${atFlags} an Flaggen, ${carried} getragen`],
       ["Volle Flaggen", String(fullFlags)],
-      ["Flaggen / Straßen", `${world.flags.size} / ${world.segments.size}`],
+      ["Flaggen / Straßen", `${[...world.flags.values()].filter((f) => f.owner === 0).length} / ${[...world.segments.values()].filter((s) => s.owner === 0).length}`],
+      ["Freies Land", `${(world.freeLandShare() * 100).toFixed(1)} %, unverändert seit ${Math.floor(world.stalemateFor / 60000)} min`],
       ["Baustellen", String(sites)],
       ["Lager", String(world.warehouses().length)],
       ["Gebiet", world.players.map((p) => `${p.name} ${(world.landShare(p.id) * 100).toFixed(1)} %`).join(", ")],
@@ -215,9 +217,10 @@ export function globalDebug(world: World, act: Act): DebugSection {
         label: "Alle Baustellen fertig",
         enabled: sites > 0,
         onClick: act(() => {
-          for (const b of [...world.buildings.values()]) if (!b.done) world.debugFinish(b);
+          for (const b of [...world.buildings.values()]) if (b.owner === 0 && !b.done) world.debugFinish(b);
         }),
       },
+      { label: "Alles freie Land nehmen (Sieg testen)", enabled: world.winner === null, onClick: act(() => world.debugClaimAll(0)) },
     ],
   };
 }

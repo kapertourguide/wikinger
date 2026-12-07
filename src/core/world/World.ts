@@ -18,6 +18,7 @@ import {
   TOOL_TARGET,
   TOOL_TYPES,
   isTool,
+  type AiLevel,
   type MaterialType,
   type ToolType,
   WARE_PRIORITY,
@@ -174,6 +175,8 @@ export interface Player {
   name: string;
   color: number;
   ai: boolean;
+  /** Nur KI-Reiche: Schwierigkeit. */
+  aiLevel?: AiLevel;
   hqId: number;
   /** Transport-Reihenfolge der Waren: vorne = wird zuerst getragen. */
   transportOrder: WareType[];
@@ -213,6 +216,8 @@ export interface WorldSave {
   players?: Player[];
   territory?: string;
   winner?: number | null;
+  winReason?: "share" | "stalemate" | null;
+  landChangedAt?: number;
 }
 
 /**
@@ -271,6 +276,11 @@ export class World {
   readonly players: Player[] = [];
   /** Reich, das gewonnen hat (null = Spiel läuft). */
   winner: number | null = null;
+  /** Warum das Spiel endete: 50 % erreicht oder Stillstand. */
+  winReason: "share" | "stalemate" | null = null;
+  /** Zuletzt gesehene Gebietsgrößen (als Prüfsumme) und wann sie sich zuletzt geändert haben. */
+  private landSignature = 0;
+  private landChangedAt = 0;
   /** Felder, die zum Land zählen (alles außer Wasser). */
   landTotal: number;
 
@@ -288,6 +298,9 @@ export class World {
   private readonly rng: Random;
   /** Transport-Rang je Reich und Ware, aus `Player.transportOrder` berechnet. */
   private readonly transportRanks = new Map<number, Record<MaterialType, number>>();
+  /** Zähler für Änderungen am Straßennetz; Wege-Zwischenspeicher gilt nur für denselben Stand. */
+  private routeVersion = 0;
+  private readonly routeCache = new Map<number, { v: number; dist: Map<number, number>; parent: Map<number, Segment> }>();
 
   constructor(readonly map: GameMap) {
     const n = map.width * map.height;
@@ -393,7 +406,40 @@ export class World {
 
   private checkWinner(): void {
     if (this.winner !== null) return;
-    for (const p of this.players) if (this.landShare(p.id) >= TERRITORY.winShare) this.winner = p.id;
+    for (const p of this.players) {
+      if (this.landShare(p.id) >= TERRITORY.winShare) {
+        this.winner = p.id;
+        this.winReason = "share";
+        return;
+      }
+    }
+    // Stillstand: Hat sich lange an keinem Gebiet etwas geändert, gewinnt das größte Reich
+    const sum = this.players.reduce((n, p) => n * 31 + p.land, 7);
+    if (sum !== this.landSignature) {
+      this.landSignature = sum;
+      this.landChangedAt = this.time;
+    }
+    if (
+      this.players.length > 1 &&
+      this.time >= TERRITORY.stalemateMinTime &&
+      this.time - this.landChangedAt >= TERRITORY.stalemateTime &&
+      this.freeLandShare() <= TERRITORY.stalemateFreeShare
+    ) {
+      const best = [...this.players].sort((a, b) => b.land - a.land)[0];
+      this.winner = best.id;
+      this.winReason = "stalemate";
+    }
+  }
+
+  /** Anteil des Landes, das noch niemandem gehört. */
+  freeLandShare(): number {
+    const taken = this.players.reduce((n, p) => n + p.land, 0);
+    return this.landTotal ? 1 - taken / this.landTotal : 0;
+  }
+
+  /** Wie lange sich schon an keinem Gebiet etwas geändert hat (ms). */
+  get stalemateFor(): number {
+    return this.time - this.landChangedAt;
   }
 
   /** Debug/Tests: alles noch freie Land einem Reich geben. */
@@ -414,6 +460,8 @@ export class World {
       players: this.players,
       territory: bytesToBase64(Uint8Array.from(this.territory, (v) => v + 1)),
       winner: this.winner,
+      winReason: this.winReason,
+      landChangedAt: this.landChangedAt,
       flags: [...this.flags.values()],
       segments: [...this.segments.values()],
       buildings: [...this.buildings.values()],
@@ -433,6 +481,8 @@ export class World {
     world.economyTimer = s.economyTimer;
     world.rng.setState(s.rng);
     world.winner = s.winner ?? null;
+    world.winReason = s.winReason ?? (world.winner !== null ? "share" : null);
+    world.landChangedAt = s.landChangedAt ?? s.time;
     if (s.players) {
       for (const p of s.players) {
         world.players.push({ ...p, distribution: { ...DEFAULT_DISTRIBUTION, ...p.distribution } });
@@ -685,7 +735,7 @@ export class World {
   }
 
   /** Nächstes Lager (über Straßen) zu einer Flagge, optional nur Lager, die `ok` erfüllen. */
-  private nearestWarehouse(owner: number, dist: Map<number, number>, ok: (w: Building) => boolean = () => true): Building | null {
+  private nearestWarehouse(owner: number, dist: ReadonlyMap<number, number>, ok: (w: Building) => boolean = () => true): Building | null {
     let best: Building | null = null;
     let bestD = Infinity;
     for (const w of this.warehouses(owner)) {
@@ -856,6 +906,7 @@ export class World {
   private createSegment(a: number, b: number, path: Tile[]): Segment {
     const seg: Segment = { id: this.nextId++, a, b, path, carrier: null, owner: this.flags.get(a)!.owner };
     this.segments.set(seg.id, seg);
+    this.routeVersion++;
     for (let i = 1; i < path.length - 1; i++) this.roadAt[this.idx(path[i].x, path[i].y)] = seg.id;
     this.flags.get(a)!.segments.push(seg.id);
     this.flags.get(b)!.segments.push(seg.id);
@@ -874,6 +925,7 @@ export class World {
       if (f) f.segments = f.segments.filter((s) => s !== seg.id);
     }
     this.segments.delete(seg.id);
+    this.routeVersion++;
     this.staticDirty = true;
   }
 
@@ -1195,9 +1247,28 @@ export class World {
   /** Kürzeste Folge von Abschnitten zwischen zwei Flaggen (Dijkstra), [] wenn gleich, null wenn getrennt. */
   routeFlags(from: number, to: number): { seg: Segment; from: number }[] | null {
     if (from === to) return [];
-    const dist = new Map<number, number>([[from, 0]]);
-    const prev = new Map<number, { seg: Segment; from: number }>();
-    const open = new Set<number>([from]);
+    const t = this.routeTree(to);
+    if (!t.dist.has(from)) return null;
+    const steps: { seg: Segment; from: number }[] = [];
+    let cur = from;
+    while (cur !== to) {
+      const seg = t.parent.get(cur)!;
+      steps.push({ seg, from: cur });
+      cur = seg.a === cur ? seg.b : seg.a;
+    }
+    return steps;
+  }
+
+  /**
+   * Kürzeste Wege im Flaggen-Netz zu einer Flagge (Dijkstra vom Ziel aus). Ergebnis wird zwischengespeichert,
+   * bis sich das Netz ändert: `parent` ist je Flagge der erste Abschnitt Richtung Ziel.
+   */
+  private routeTree(root: number): { dist: Map<number, number>; parent: Map<number, Segment> } {
+    const cached = this.routeCache.get(root);
+    if (cached && cached.v === this.routeVersion) return cached;
+    const dist = new Map<number, number>([[root, 0]]);
+    const parent = new Map<number, Segment>();
+    const open = new Set<number>([root]);
     const done = new Set<number>();
     while (open.size) {
       let cur = -1;
@@ -1210,7 +1281,6 @@ export class World {
         }
       }
       open.delete(cur);
-      if (cur === to) break;
       done.add(cur);
       const flag = this.flags.get(cur);
       if (!flag) continue;
@@ -1221,25 +1291,20 @@ export class World {
         const nd = best + seg.path.length - 1;
         if (nd < (dist.get(other) ?? Infinity)) {
           dist.set(other, nd);
-          prev.set(other, { seg, from: cur });
+          parent.set(other, seg);
           open.add(other);
         }
       }
     }
-    if (!prev.has(to)) return null;
-    const steps: { seg: Segment; from: number }[] = [];
-    let f = to;
-    while (f !== from) {
-      const p = prev.get(f)!;
-      steps.push(p);
-      f = p.from;
-    }
-    return steps.reverse();
+    if (this.routeCache.size > 4000) this.routeCache.clear();
+    const t = { v: this.routeVersion, dist, parent };
+    this.routeCache.set(root, t);
+    return t;
   }
 
   private firstHop(from: number, to: number): number | null {
-    const r = this.routeFlags(from, to);
-    return r && r.length ? r[0].seg.id : null;
+    if (from === to) return null;
+    return this.routeTree(to).parent.get(from)?.id ?? null;
   }
 
   /** Feldmitten entlang der Straßen von Flagge zu Flagge (ohne das Startfeld). */
@@ -1359,7 +1424,7 @@ export class World {
       rec[w.type]++;
       incoming.set(w.dest, rec);
     }
-    const distCache = new Map<number, Map<number, number>>();
+    const distCache = new Map<number, ReadonlyMap<number, number>>();
     const distFrom = (flag: number) => {
       let d = distCache.get(flag);
       if (!d) distCache.set(flag, (d = this.flagDistances(flag)));
@@ -1376,7 +1441,7 @@ export class World {
   private economyFor(
     player: Player,
     incoming: Map<number, Record<WareType, number>>,
-    distFrom: (flag: number) => Map<number, number>,
+    distFrom: (flag: number) => ReadonlyMap<number, number>,
   ): void {
     const owner = player.id;
     const warehouses = this.warehouses(owner);
@@ -1390,7 +1455,7 @@ export class World {
     const consumers = [...this.buildings.values()].filter((b) => b.owner === owner && !this.isWarehouse(b) && b.type !== "hq");
 
     /** Eine Ware dieser Art für b besorgen: erst freie Ware unterwegs, dann nächstes Lager mit Bestand. */
-    const supply = (b: Building, types: WareType[], dist: Map<number, number>): WareType | null => {
+    const supply = (b: Building, types: WareType[], dist: ReadonlyMap<number, number>): WareType | null => {
       let free: Ware | null = null;
       let freeD = Infinity;
       for (const type of types) {
@@ -1431,8 +1496,9 @@ export class World {
       }
     }
 
-    // Außenposten und Minen: Nahrung beliebiger Art bis zum Vorrat
-    for (const b of consumers) {
+    // Außenposten und Minen: Nahrung beliebiger Art bis zum Vorrat. Minen zuerst, sonst fehlt am Ende Werkzeug.
+    const eaters = consumers.filter((b) => b.done && BUILDINGS[b.type].food).sort((a, c) => (BUILDINGS[a.type].mine ? 0 : 1) - (BUILDINGS[c.type].mine ? 0 : 1));
+    for (const b of eaters) {
       const buffer = BUILDINGS[b.type].food;
       if (!b.done || !buffer) continue;
       const inc = incoming.get(b.id);
@@ -1468,40 +1534,13 @@ export class World {
   }
 
   /** Entfernung (in Feldern entlang der Straßen) von einer Flagge zu allen erreichbaren Flaggen. */
-  flagDistances(from: number): Map<number, number> {
-    const dist = new Map<number, number>([[from, 0]]);
-    const open = new Set<number>([from]);
-    const done = new Set<number>();
-    while (open.size) {
-      let cur = -1;
-      let best = Infinity;
-      for (const f of open) {
-        const d = dist.get(f)!;
-        if (d < best) {
-          best = d;
-          cur = f;
-        }
-      }
-      open.delete(cur);
-      done.add(cur);
-      const flag = this.flags.get(cur);
-      if (!flag) continue;
-      for (const sid of flag.segments) {
-        const seg = this.segments.get(sid)!;
-        const other = seg.a === cur ? seg.b : seg.a;
-        if (done.has(other)) continue;
-        const nd = best + seg.path.length - 1;
-        if (nd < (dist.get(other) ?? Infinity)) {
-          dist.set(other, nd);
-          open.add(other);
-        }
-      }
-    }
-    return dist;
+  /** Wegstrecke von einer Flagge zu allen erreichbaren Flaggen (zwischengespeichert; nicht verändern). */
+  flagDistances(from: number): ReadonlyMap<number, number> {
+    return this.routeTree(from).dist;
   }
 
   /** Nächstgelegene freie Ware dieser Art (liegt an einer Flagge, will nur ins Lager oder noch nirgends hin). */
-  private findFreeWare(type: WareType, dist: Map<number, number>, isStore: (id: number | null) => boolean, owner: number): Ware | null {
+  private findFreeWare(type: WareType, dist: ReadonlyMap<number, number>, isStore: (id: number | null) => boolean, owner: number): Ware | null {
     let best: Ware | null = null;
     let bestLen = Infinity;
     for (const w of this.wares.values()) {

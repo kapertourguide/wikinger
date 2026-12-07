@@ -76,22 +76,32 @@ export const FOOD_TYPES: MaterialType[] = ["bread", "meat", "fish"];
 
 /** Gebiet und Sieg (Version 1 ohne Militär). */
 export const TERRITORY = {
+  /** Stillstand: Ändert sich so lange an keinem Gebiet etwas, gewinnt das größte Reich … */
+  stalemateTime: 10 * 60_000,
+  /** … aber frühestens nach dieser Spielzeit. */
+  stalemateMinTime: 30 * 60_000,
+  /** … und nur, wenn höchstens so viel Land noch frei ist (sonst kann noch jemand wachsen). */
+  stalemateFreeShare: 0.3,
   /** Radius des Langhauses. */
   hqRadius: 9,
   /** Radius eines Außenpostens nach der ersten Mahlzeit. */
-  outpostStartRadius: 4,
+  outpostStartRadius: 5,
   /** Alle so viele Mahlzeiten wächst der Radius um 1. */
-  mealsPerRadius: 3,
-  outpostMaxRadius: 8,
+  mealsPerRadius: 2,
+  outpostMaxRadius: 9,
   /** Nahrungsvorrat eines Außenpostens. */
   foodCapacity: 4,
   /** Ein Außenposten isst alle so viele ms eine Nahrung. */
-  mealInterval: 60_000,
+  mealInterval: 120_000,
   /** So lange ohne Nahrung, bis der Radius um 1 schrumpft (danach jeweils wieder so lange). */
   shrinkInterval: 90_000,
   /** Anteil des Landes (alle Felder außer Wasser), mit dem ein Reich gewinnt. */
   winShare: 0.5,
 };
+
+/** Schwierigkeit der KI-Gegner. */
+export type AiLevel = "easy" | "normal" | "hard";
+export const AI_LEVEL_NAMES: Record<AiLevel, string> = { easy: "leicht", normal: "mittel", hard: "schwer" };
 
 export const PLAYER_COLORS = [0x2f6fd6, 0xd04a3a, 0xe0b030, 0x8a4ac8];
 export const PLAYER_NAMES = ["Du", "Ragnar", "Freydis", "Bjorn"];
@@ -304,7 +314,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
   outpost: {
     name: "Außenposten",
     size: BuildSize.Small,
-    cost: { board: 2, stone: 2 },
+    cost: { board: 2, stone: 1 },
     job: "guard",
     inputs: {},
     eatsFood: true,
@@ -536,7 +546,7 @@ export const BALANCE = {
   maxRoadLength: 40,
   carrierIdleReturn: 2000,
   /** Steine pro Felsen. */
-  stonesPerRock: 4,
+  stonesPerRock: 6,
   /** Wachstum vom Setzling zum Baum. */
   saplingGrowTime: 150_000,
   /** Wachstum vom gesäten zum reifen Feld. */

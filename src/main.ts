@@ -1,11 +1,12 @@
 import { Application, Container } from "pixi.js";
 import { mapWorldBounds, pickTile, tileCenter } from "./core/iso";
-import { generateMap } from "./core/mapgen";
+import { AiController } from "./core/ai/AiPlayer";
+import { createMatch, type MatchOptions } from "./core/match";
 import { readSave, writeSave, type SaveFile } from "./core/save";
 import { BALANCE, TERRITORY } from "./core/world/defs";
 import { World } from "./core/world/World";
 import { GameController } from "./game/GameController";
-import { AUTOSAVE_ID, listSlots, newSlotId, saveSlot, type SlotInfo } from "./game/saveSlots";
+import { AUTOSAVE_ID, listSlots, loadSlot, newSlotId, saveSlot, type SlotInfo } from "./game/saveSlots";
 import { InputController } from "./input/InputController";
 import { Camera } from "./render/Camera";
 import { TerrainRenderer } from "./render/TerrainRenderer";
@@ -13,9 +14,10 @@ import { TileHighlight } from "./render/TileHighlight";
 import { WorldRenderer } from "./render/WorldRenderer";
 import { Hud } from "./ui/Hud";
 import { EconomyWindow } from "./ui/EconomyWindow";
+import { NewGameDialog } from "./ui/NewGameDialog";
 import { SaveMenu } from "./ui/SaveMenu";
+import { VictoryDialog } from "./ui/VictoryDialog";
 
-const MAP_SIZE = 128;
 const SPEEDS = [1, 2, 4];
 /** Im Debugmodus zusätzlich schneller vorspulen. */
 const DEBUG_SPEEDS = [1, 2, 4, 8, 16];
@@ -69,14 +71,16 @@ async function start() {
     history.replaceState(null, "", url);
   };
 
-  const createWorld = (seed: number) => {
-    const w = World.create(generateMap({ width: MAP_SIZE, height: MAP_SIZE, seed }));
+  const createWorld = (opts: MatchOptions) => {
+    const w = createMatch(opts);
     showWorld(w);
     return w;
   };
 
   const randomSeed = () => Math.floor(Math.random() * 1_000_000);
-  let world = createWorld(seedFromUrl() ?? randomSeed());
+  const urlSeed = seedFromUrl();
+  let world = createWorld({ size: 128, seed: urlSeed ?? randomSeed(), opponents: 2, level: "normal" });
+  let ai = new AiController(world);
   const controller = new GameController(world, hud, highlight);
   // Debugmodus: Adresse mit ?debug=1 öffnen oder Taste I (wird weiter unten eingeschaltet)
   const debugFromUrl = new URLSearchParams(location.search).has("debug");
@@ -118,6 +122,8 @@ async function start() {
   const loadGame = (json: string) => {
     const { world: loaded, file } = readSave(json); // wirft bei Fehlern, die alte Welt bleibt dann
     world = loaded;
+    ai = new AiController(world);
+    announcedWinner = world.winner;
     showWorld(world, file.view);
     controller.setWorld(world);
     economy.close();
@@ -133,14 +139,45 @@ async function start() {
   const economy = new EconomyWindow(() => world);
   hud.btnEconomy.addEventListener("click", () => economy.toggle());
   const lastAuto = listSlots().find((s) => s.id === AUTOSAVE_ID);
-  if (lastAuto) hud.toast("Letztes Spiel gespeichert: Menü → Laden");
 
-  const newMap = () => {
-    if (world.time > 60_000 && !confirm("Neue Karte starten? Das aktuelle Spiel wird vorher automatisch gespeichert.")) return;
-    autosave();
-    world = createWorld(randomSeed());
+  let started = false;
+  const startMatch = (opts: MatchOptions) => {
+    if (started && world.time > 60_000) autosave(); // das laufende Spiel bleibt unter „Letztes Spiel“ erhalten
+    try {
+      world = createWorld(opts);
+    } catch (e) {
+      hud.toast(e instanceof Error ? e.message : String(e));
+      newGame.open(started);
+      return;
+    }
+    started = true;
+    ai = new AiController(world);
+    announcedWinner = null;
     controller.setWorld(world);
+    economy.close();
   };
+  const newGame = new NewGameDialog({
+    start: startMatch,
+    continueLast: lastAuto
+      ? () => {
+          const json = loadSlot(AUTOSAVE_ID);
+          if (!json) return;
+          try {
+            loadGame(json);
+            started = true;
+          } catch (e) {
+            hud.toast(e instanceof Error ? e.message : String(e));
+            newGame.open(false);
+          }
+        }
+      : null,
+    setPaused: (p) => (dialogPaused = p),
+  });
+  let dialogPaused = false;
+  const victory = new VictoryDialog({ newGame: () => newGame.open(true), setPaused: (p) => (dialogPaused = p) });
+  const newMap = () => newGame.open(started);
+  if (urlSeed !== null) started = true; // Entwickeln: mit ?seed= direkt losspielen
+  else newGame.open(false);
   const toggleGrid = () => {
     terrain.gridVisible = !terrain.gridVisible;
     hud.setActive(hud.btnGrid, terrain.gridVisible);
@@ -165,6 +202,10 @@ async function start() {
     onTap: (sx, sy, pointerType) => controller.tap(tileAtScreen(sx, sy), pointerType !== "mouse"),
     onHover: (sx, sy) => controller.hoverTile(sx === null || sy === null ? null : tileAtScreen(sx, sy)),
     onKey: (key) => {
+      if (newGame.isOpen || victory.isOpen) {
+        if (key === "escape") newGame.isOpen ? newGame.close() : victory.close();
+        return;
+      }
       if (menu.isOpen) {
         if (key === "escape") menu.close();
         return;
@@ -217,10 +258,11 @@ async function start() {
   });
   app.ticker.add((ticker) => {
     const dt = Math.min(ticker.deltaMS, 250);
-    if (!paused && !menuPaused) accumulator += dt * speeds()[speedIndex];
+    if (!paused && !menuPaused && !dialogPaused) accumulator += dt * speeds()[speedIndex];
     let steps = 0;
     while (accumulator >= BALANCE.tickMs && steps < 40) {
       world.tick();
+      ai.update(BALANCE.tickMs);
       accumulator -= BALANCE.tickMs;
       steps++;
     }
@@ -254,10 +296,10 @@ async function start() {
       hud.showStats(
         `${land} · ${Math.round(ticker.FPS)} FPS · Zoom ${camera.zoom.toFixed(2)} · ${visible} Chunks · Spielzeit ${minutes}:${String(seconds).padStart(2, "0")} · Seed ${world.map.seed}${extra}`,
       );
-      // Sieg melden (ausführlicher Siegbildschirm folgt mit den KI-Gegnern)
+      hud.showRealms(world, controller.debug ? (id) => ai.planOf(id) : null);
       if (world.winner !== null && announcedWinner !== world.winner) {
         announcedWinner = world.winner;
-        hud.toast(world.winner === 0 ? "Gewonnen! Dir gehört die Hälfte des Landes." : `${world.players[world.winner].name} hat gewonnen.`);
+        victory.open(world);
       }
     }
   });

@@ -407,7 +407,9 @@ body.debug #info {
 /* ------------------------------------------------------------------ Menü / Spielstände */
 
 #menu,
-#economy {
+#economy,
+#newgame,
+#victory {
   position: fixed;
   inset: 0;
   display: flex;
@@ -418,7 +420,9 @@ body.debug #info {
 }
 
 #menu .menu-box,
-#economy .menu-box {
+#economy .menu-box,
+#newgame .menu-box,
+#victory .menu-box {
   position: relative;
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100vh - 48px);
@@ -427,7 +431,9 @@ body.debug #info {
 }
 
 #menu .title,
-#economy .title {
+#economy .title,
+#newgame .title,
+#victory .title {
   font-weight: 600;
   color: #e8c07a;
   font-size: 16px;
@@ -435,7 +441,9 @@ body.debug #info {
 }
 
 #menu button,
-#economy button {
+#economy button,
+#newgame button,
+#victory button {
   min-height: 40px;
   padding: 0 12px;
   font-size: 14px;
@@ -447,7 +455,9 @@ body.debug #info {
 }
 
 #menu button.danger,
-#economy button.danger {
+#economy button.danger,
+#newgame button.danger,
+#victory button.danger {
   background: #5a2a20;
   border-color: #9a4a3a;
 }
@@ -598,4 +608,150 @@ body.debug #info {
   margin-top: 6px;
   min-height: 34px;
   font-size: 13px;
+}
+
+/* ------------------------------------------------------------------ Neue Partie und Sieg */
+
+.ng-row {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ng-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#newgame .ng-choices button.active {
+  background: #8a6a3f;
+  border-color: #e8c07a;
+  color: #fff;
+}
+
+.ng-row input {
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 16px;
+  color: #f2ead8;
+  background: #1f170f;
+  border: 1px solid #8a6a3f;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.ng-note {
+  color: #c9bba0;
+  font-size: 13px;
+  margin: -4px 0 12px;
+}
+
+#victory .vic-sub {
+  color: #c9bba0;
+  margin-bottom: 12px;
+}
+
+#victory table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+
+#victory th,
+#victory td {
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(232, 192, 122, 0.2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+#victory th:first-child,
+#victory td:first-child {
+  text-align: left;
+}
+
+.realm-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+#realms {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: flex-end;
+}
+
+#realms .realm.me {
+  color: #f2ead8;
+  font-weight: 600;
+}
+
+#realms .stalemate {
+  flex-basis: 100%;
+  text-align: right;
+  color: #e8c07a;
+}
+
+#newgame .menu-footer {
+  flex-wrap: wrap;
+}
+
+#newgame .menu-footer span {
+  flex: 1;
+}
+
+#newgame button.hidden,
+#victory .hidden {
+  display: none;
+}
+
+#victory table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Handy: Rangliste der Reiche als schmale Leiste oben, das Infofeld rückt darunter */
+@media (max-width: 700px) {
+  #stats {
+    display: block;
+    top: calc(8px + env(safe-area-inset-top));
+    left: calc(8px + env(safe-area-inset-left));
+    right: calc(8px + env(safe-area-inset-right));
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  #stats:has(#realms:empty) {
+    display: none;
+  }
+
+  #stats-text {
+    display: none;
+  }
+
+  #realms {
+    margin-top: 0;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+
+  body:has(#realms:not(:empty)) #info {
+    top: calc(42px + env(safe-area-inset-top));
+    max-height: calc(34vh - 34px);
+  }
 }

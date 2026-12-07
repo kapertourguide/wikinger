@@ -24,6 +24,9 @@ Weitere Befehle:
 
 ## So spielst du
 
+0. Beim Start öffnet sich **„Neue Partie“**: 0–3 KI-Gegner, ihre Stärke (leicht, mittel, schwer), die Kartengröße (96 bis 192) und
+   auf Wunsch ein Startwert für dieselbe Karte. Gibt es ein gespeichertes Spiel, lässt es sich dort auch fortsetzen.
+   Mit `?seed=123` in der Adresse startet das Spiel ohne Fenster sofort (zum Entwickeln).
 1. Das **Langhaus** steht schon. Es hat Bretter, Steine und Werkzeug im Lager (Anzeige unten links).
 2. Ein freies Feld antippen. Im Infofeld erscheinen die möglichen Gebäude: **Holzfäller** (nahe am Wald) oder **Sägewerk**.
 3. Nach dem Setzen startet automatisch der **Straßenbau** an der Flagge des Gebäudes. Eine Flagge oder ein freies Feld antippen: Die Straße wird gebaut.
@@ -45,11 +48,11 @@ Tipps:
 
 | Gebäude | Größe | Kosten | Arbeit |
 | --- | --- | --- | --- |
-| Außenposten | klein | 2 Bretter, 2 Steine | beansprucht Land, wenn er Nahrung bekommt (siehe „Gebiet“) |
+| Außenposten | klein | 2 Bretter, 1 Stein | beansprucht Land, wenn er Nahrung bekommt (siehe „Gebiet“) |
 | Lagerhaus | mittel | 4 Bretter, 3 Steine | zusätzliches Lager: Waren, Siedler und Werkzeug kommen vom nächstgelegenen Lager |
 | Holzfäller | klein | 2 Bretter | fällt Bäume im Umkreis von 6 Feldern → Baumstamm |
 | Förster | klein | 2 Bretter | pflanzt Setzlinge, nach 2,5 Minuten sind es Bäume |
-| Steinbruch | klein | 2 Bretter | haut Steine aus Felsen (4 Steine pro Felsen) |
+| Steinbruch | klein | 2 Bretter | haut Steine aus Felsen (6 Steine pro Felsen) |
 | Sägewerk | mittel | 2 Bretter, 2 Steine | Baumstamm → Brett |
 | Fischer | klein | 2 Bretter | angelt am Ufer → Fisch |
 | Jäger | klein | 2 Bretter | jagt → Fleisch |
@@ -103,13 +106,31 @@ Nahrung brauchen Außenposten und Minen.
 - Jedes Feld gehört höchstens einem Reich. Gebäude, Flaggen und Straßen gibt es nur im eigenen Gebiet, und Holzfäller, Förster, Bauern usw. arbeiten nur dort.
   Die Grenze wird in der Farbe des Reichs gezeichnet (du: blau).
 - Das Langhaus beansprucht einen Radius von 9 Feldern. Mehr Land gibt es nur über **Außenposten**:
-  Der Wächter isst jede Minute eine Nahrung (Fisch, Fleisch oder Brot, Vorrat bis 4). Nach der ersten Mahlzeit beansprucht der Posten einen Radius von 4,
-  alle 3 Mahlzeiten wächst er um 1, höchstens auf 8.
+  Der Wächter isst alle 2 Minuten eine Nahrung (Fisch, Fleisch oder Brot, Vorrat bis 4). Nach der ersten Mahlzeit beansprucht der Posten einen Radius von 5,
+  alle 2 Mahlzeiten wächst er um 1, höchstens auf 9. Minen werden vor den Außenposten mit Nahrung beliefert.
 - **Hunger:** Ist der Vorrat leer, schrumpft der Radius nach 90 Sekunden um 1, danach alle weiteren 90 Sekunden wieder (bis 0).
   Felder mit eigenen Gebäuden (samt Platz großer Gebäude), Flaggen und Straßen bleiben immer erhalten, ebenso Land, das das Langhaus oder ein anderer
   versorgter Außenposten abdeckt. Freies Land geht an ein fremdes Reich, wenn dessen Langhaus oder Außenposten es abdeckt, sonst an niemanden.
-  Wieder versorgt wächst der Posten erneut (alle 3 Mahlzeiten +1). Ein abgerissener Außenposten gibt sein Land nach derselben Regel frei.
-- Wer zuerst **50 % des Landes** (alle Felder außer Wasser) besitzt, gewinnt. Die Statuszeile und die Lageranzeige zeigen deinen Anteil.
+  Wieder versorgt wächst der Posten erneut (alle 2 Mahlzeiten +1). Ein abgerissener Außenposten gibt sein Land nach derselben Regel frei.
+- Wer zuerst **50 % des Landes** (alle Felder außer Wasser) besitzt, gewinnt. Die Rangliste oben rechts (auf dem Handy oben) zeigt alle Reiche.
+- **Stillstand:** Mit mehreren Gegnern kommt oft keiner auf 50 %. Sind höchstens 30 % des Landes noch frei und ändert sich 10 Minuten lang
+  an keinem Gebiet etwas (frühestens nach 30 Minuten Spielzeit), gewinnt das größte Reich. Die Rangliste kündigt das 5 Minuten vorher an.
+- Am Ende zeigt der **Siegbildschirm** alle Reiche mit Gebiet, Gebäuden, Außenposten und hergestellten Waren. „Weiterspielen“ ist möglich.
+- Richtwerte aus KI-gegen-KI-Partien: Eine Partie dauert bei 1× etwa 2 bis 3 Stunden (mit 4× entsprechend kürzer), auf der kleinen Karte schneller.
+
+## Neue Partie und KI-Gegner
+
+- **Startplätze:** weit auseinander und möglichst gleich gut: Bäume, Felsen, Bauland, Platz zum Wachsen und ein Minenplatz im Startgebiet.
+  Am Minenplatz liegen immer Kohle und Eisen, damit jedes Reich Werkzeug herstellen kann. Wer welchen Platz bekommt, ist Zufall.
+- **KI** (`src/core/ai/AiPlayer.ts`): Sie nutzt dieselben Befehle wie du (Gebäude setzen, Straßen bauen, Flaggen setzen), mit denselben Startwaren
+  und Regeln. Sie schummelt nicht. Ablauf: Holz, Steine, Bretter → Nahrung → Außenposten (nur so viele, wie die Nahrung trägt) →
+  Metall-Kette, sobald Werkzeug fehlt → Brot- und Fleischkette → Lagerhaus, wenn das Reich groß wird. Fehlt im Gebiet ein Rohstoff
+  (Kohle, Eisen, Felsen, Bäume, Ufer), setzt sie Außenposten in diese Richtung. Lange Straßen teilt sie mit Flaggen.
+- **Stufen:** leicht (denkt alle 8 s, 1 Baustelle, teilt keine Straßen, baut vorsichtig), mittel (4 s, 2 Baustellen), schwer (2,5 s, 2 Baustellen,
+  sucht gründlicher nach Bauplätzen und rechnet knapper mit Nahrung). In Probepartien gewinnt mittel deutlich gegen leicht und schwer knapp gegen mittel;
+  der Startplatz macht oft mehr aus als die Stufe.
+- Fremde Gebäude, Flaggen und Straßen lassen sich antippen und ansehen, aber nicht verändern. Im Debugmodus zeigt die Rangliste beim Darüberfahren,
+  was eine KI gerade vorhat.
 - Alle Werte stehen in `TERRITORY` in `src/core/world/defs.ts`.
 
 ## Lager und Prioritäten
@@ -131,7 +152,7 @@ Button **„Menü“** (oder Taste `M`) öffnet die Spielstände; das Spiel ist 
 - **Laden, Löschen:** in der Liste. Geht beim Laden etwas schief, läuft das bisherige Spiel weiter.
 - **Export:** lädt den Spielstand als `.json`-Datei herunter, z. B. zum Sichern oder um einen Fehlerzustand weiterzugeben.
 - **Datei laden …:** importiert eine exportierte Datei (auch von einem anderen Gerät).
-- **Automatisch:** alle 2 Minuten und beim Schließen oder Wechseln der Seite als „Letztes Spiel“. „Neue Karte“ speichert vorher automatisch.
+- **Automatisch:** alle 2 Minuten und beim Schließen oder Wechseln der Seite als „Letztes Spiel“. „Neue Partie“ speichert vorher automatisch.
 
 Gespeichert wird die komplette Spielwelt samt Kamera-Ansicht und Gebäude-Einstellungen. Ein geladenes Spiel läuft exakt so weiter wie das Original
 (Test in `src/core/save.test.ts`). Das Format hat eine Versionsnummer (`SAVE_VERSION` in `src/core/save.ts`), damit ältere Spielstände später umgewandelt werden können.
@@ -150,7 +171,7 @@ Die Spielstände liegen im Browser je Adresse getrennt: `localhost` und die Netz
 | Raster ein/aus | `G` | Button „Raster“ |
 | Geschwindigkeit 1× / 2× / 4× | Button | Button |
 | Pause | Leertaste | – |
-| Neue Karte | `N` | Button „Neue Karte“ |
+| Neue Partie | `N` | Button „Neue Partie“ |
 | Spielstände | `M` | Button „Menü“ |
 | Bestände und Prioritäten | `P` | Button „Wirtschaft“ |
 | Debugmodus ein/aus | `I` | Adresse mit `?debug=1` |
@@ -189,7 +210,9 @@ src/
   game/          GameController: Eingaben → Spielaktionen, Infofeld
   input/         Maus, Touch und Tastatur
   core/save.ts   Spielstand schreiben und lesen (JSON mit Version)
-  ui/            HTML-Oberfläche über dem Spielfeld, Menü für Spielstände
+  core/match.ts  Neue Partie: Karte, faire Startplätze, Langhäuser aller Reiche
+  core/ai/       KI-Gegner (regelbasierter Planer)
+  ui/            HTML-Oberfläche über dem Spielfeld, Menü für Spielstände, Neue Partie, Siegbildschirm
   main.ts        Startpunkt und Spielschleife
 ```
 
@@ -227,7 +250,9 @@ Platzhalter-Grafik, bis die eigenen Sprites aus Blender da sind:
 - Phase 4 (Militär): entfällt in Version 1.
 - Phase 5 (KI-Gegner), Schritt 1: Reiche als Konzept im Kern, Gebiet mit Grenzen, Außenposten mit Nahrung, Sieg bei 50 % Land. Spielstand-Version 2 (alte Spielstände werden umgewandelt).
   Metall-Kette: Kohle- und Eisenmine, Eisenschmelze, Werkzeugmacher. Rohstoffe im Berg gehen zur Neige. Ältere Spielstände bekommen die neuen Waren beim Laden.
-  Als Nächstes: mehrere Reiche auf der Karte (Startpositionen, Dialog „Neue Partie“ mit 1–3 Gegnern), dann die KI selbst.
+  Schritt 2–4: mehrere Reiche mit fairen Startplätzen, Dialog „Neue Partie“, KI-Gegner in drei Stufen, Stillstand-Regel, Siegbildschirm, Rangliste.
+  Abgestimmt mit KI-gegen-KI-Partien (Außenposten größer und genügsamer, Felsen ergiebiger, Wege im Straßennetz zwischengespeichert: Simulation etwa 3× schneller).
+  **Damit ist Version 1 fertig.**
 
 ## Veröffentlichen (GitHub Pages)
 

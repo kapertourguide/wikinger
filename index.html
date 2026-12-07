@@ -34,9 +34,9 @@
         <button id="btn-spots" title="Bauplätze anzeigen (B)">Bauplätze</button>
         <button id="btn-grid" title="Raster ein/aus (G)">Raster</button>
         <button id="btn-speed" title="Spielgeschwindigkeit (Leertaste = Pause)">1×</button>
-        <button id="btn-new" title="Neue Karte (N)">Neue Karte</button>
+        <button id="btn-new" title="Neue Partie (N)">Neue Partie</button>
       </div>
-      <div class="panel small" id="stats"></div>
+      <div class="panel small" id="stats"><div id="stats-text"></div><div id="realms"></div></div>
     </div>
     <div id="menu" class="hidden">
       <div class="panel menu-box">
@@ -60,6 +60,34 @@
         <div class="menu-footer">
           <span></span>
           <button id="btn-economy-close">Schließen</button>
+        </div>
+      </div>
+    </div>
+    <div id="newgame" class="modal hidden">
+      <div class="panel menu-box">
+        <div class="title">Neue Partie</div>
+        <div class="ng-row"><span>Gegner</span><div class="ng-choices" id="ng-opponents"></div></div>
+        <div class="ng-row"><span>Stärke</span><div class="ng-choices" id="ng-level"></div></div>
+        <div class="ng-row"><span>Karte</span><div class="ng-choices" id="ng-size"></div></div>
+        <div class="ng-row"><span>Startwert</span><input id="ng-seed" type="text" inputmode="numeric" placeholder="zufällig" maxlength="9" /></div>
+        <div class="ng-note" id="ng-note"></div>
+        <div class="menu-footer">
+          <button id="ng-continue" class="hidden">Letztes Spiel fortsetzen</button>
+          <span></span>
+          <button id="ng-cancel">Abbrechen</button>
+          <button id="ng-start">Starten</button>
+        </div>
+      </div>
+    </div>
+    <div id="victory" class="modal hidden">
+      <div class="panel menu-box">
+        <div class="title" id="vic-title"></div>
+        <div class="vic-sub" id="vic-sub"></div>
+        <table id="vic-table"></table>
+        <div class="menu-footer">
+          <span></span>
+          <button id="vic-continue">Weiterspielen</button>
+          <button id="vic-new">Neue Partie</button>
         </div>
       </div>
     </div>

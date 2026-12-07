@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GameMap } from "../GameMap";
 import { generateMap } from "../mapgen";
 import { BuildSize, MapObject, Resource, Terrain } from "../types";
-import { MATERIAL_TYPES, type BuildingType } from "./defs";
+import { MATERIAL_TYPES, TERRITORY, type BuildingType } from "./defs";
 import { World } from "./World";
 
 /** Flache Wiese mit einem Wäldchen rechts oben. */
@@ -557,7 +557,7 @@ describe("Gebiet und Außenposten", () => {
     expect(world.buildRoad(hq.flag, 30, 20)).toBeNull();
   });
 
-  it("ein versorgter Außenposten beansprucht erst 4, dann mehr Felder", () => {
+  it("ein versorgter Außenposten beansprucht erst 5, dann mehr Felder", () => {
     const { world, hq } = landWorld();
     const post = world.placeBuilding("outpost", 17, 20)!;
     expect(post).not.toBeNull();
@@ -567,14 +567,14 @@ describe("Gebiet und Außenposten", () => {
     const before = world.players[0].land;
     run(world, 30);
     expect(post.meals).toBe(1);
-    expect(post.claim).toBe(4);
-    expect(world.ownerAt(21, 20)).toBe(0); // 4 Felder östlich vom Posten
+    expect(post.claim).toBe(TERRITORY.outpostStartRadius);
+    expect(world.ownerAt(22, 20)).toBe(0); // 5 Felder östlich vom Posten
     expect(world.players[0].land).toBeGreaterThan(before);
-    // Nach 7 Mahlzeiten: Radius 6
-    run(world, 6 * 60);
+    // Nach 7 Mahlzeiten (alle 2 Minuten eine): Radius 5 + 3 = 8
+    run(world, 13 * 60);
     expect(post.meals).toBeGreaterThanOrEqual(7);
-    expect(post.claim).toBe(6);
-    expect(World.outpostRadius(100)).toBe(8);
+    expect(post.claim).toBe(8);
+    expect(World.outpostRadius(100)).toBe(TERRITORY.outpostMaxRadius);
   });
 
   it("ohne Nahrung schrumpft das Gebiet, Bebautes bleibt", () => {
@@ -584,24 +584,24 @@ describe("Gebiet und Außenposten", () => {
     world.debugFinish(post);
     // Genau 4 Fisch: 4 Mahlzeiten, dann ist nichts mehr da
     hq.stock.fish = 4;
-    run(world, 5 * 60);
-    expect(post.claim).toBe(5);
+    run(world, 8 * 60);
+    expect(post.claim).toBe(6);
     // Eine Straße bis kurz vor den Gebietsrand: die bleibt
     const f = world.placeFlag(21, 22)!;
     expect(world.buildRoad(f.id, 21, 17)).not.toBeNull();
     const landBefore = world.players[0].land;
-    // 90 s Hunger je Stufe: nach 8 Minuten ist alles bis auf Bebautes und Langhaus-Land weg
-    run(world, 8 * 60);
+    // 90 s Hunger je Stufe: nach 11 Minuten ist alles bis auf Bebautes und Langhaus-Land weg
+    run(world, 11 * 60);
     expect(post.claim).toBe(0);
     expect(world.players[0].land).toBeLessThan(landBefore);
     expect(world.ownerAt(22, 20)).toBe(-1); // freies Feld im alten Radius
     expect(world.ownerAt(21, 22)).toBe(0); // Flagge bleibt
     expect(world.ownerAt(21, 19)).toBe(0); // Straße bleibt
     expect(world.ownerAt(17, 20)).toBe(0); // Außenposten selbst (liegt im Langhaus-Radius)
-    // Wieder versorgt: erst Radius 4, dann weiter
+    // Wieder versorgt: erst der Startradius, dann weiter
     hq.stock.fish = 10;
     run(world, 90);
-    expect(post.claim).toBe(4);
+    expect(post.claim).toBe(TERRITORY.outpostStartRadius);
   });
 
   it("ein abgerissener Außenposten gibt sein Land frei, ein Nachbar übernimmt Abgedecktes", () => {
@@ -611,7 +611,7 @@ describe("Gebiet und Außenposten", () => {
     world.debugFinish(post);
     hq.stock.fish = 6;
     run(world, 60);
-    expect(post.claim).toBe(4);
+    expect(post.claim).toBe(TERRITORY.outpostStartRadius);
     expect(world.ownerAt(21, 20)).toBe(0);
     // Zweites Reich, dessen Langhaus-Radius bis 21/20 reicht
     world.placeHQ(30, 20, 1);

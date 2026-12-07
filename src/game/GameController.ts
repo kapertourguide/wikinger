@@ -1,6 +1,7 @@
 import type { Point } from "../core/iso";
 import { OBJECT_NAMES, RESOURCE_NAMES, Resource, TERRAIN_NAMES, Terrain } from "../core/types";
 import {
+  AI_LEVEL_NAMES,
   BUILDINGS,
   FOOD_TYPES,
   JOB_TOOLS,
@@ -270,11 +271,31 @@ export class GameController {
       content = this.terrainPanel(t);
       if (this.debug) content.debug = { rows: [...this.diagnoseRows(t), ...tileDebug(w, t)], actions: [] };
     }
+    // Fremdes Reich: nur ansehen
+    const owner = this.ownerOfObjectAt(t);
+    if (owner !== null && owner !== 0) {
+      const p = w.players[owner];
+      content.title = `${content.title} · ${p.name}`;
+      content.rows.unshift(["Reich", p.ai ? `${p.name} (KI, ${AI_LEVEL_NAMES[p.aiLevel ?? "normal"]})` : p.name]);
+      content.actions = [];
+    }
     if (!withActions) {
       content.actions = [];
       if (content.debug) content.debug.actions = [];
     }
     return content;
+  }
+
+  /** Besitzer des Gebäudes, der Flagge oder der Straße auf dem Feld (null = nichts davon). */
+  private ownerOfObjectAt(t: Point): number | null {
+    const w = this.world;
+    const bid = w.buildingIdAt(t.x, t.y);
+    if (bid >= 0) return w.buildings.get(bid)!.owner;
+    const fid = w.flagIdAt(t.x, t.y);
+    if (fid >= 0) return w.flags.get(fid)!.owner;
+    const sid = w.segmentIdAt(t.x, t.y);
+    if (sid >= 0) return w.segments.get(sid)!.owner;
+    return null;
   }
 
   private act(fn: () => unknown): () => void {
@@ -292,11 +313,11 @@ export class GameController {
 
     if (b.type === "hq") {
       const counts = new Map<string, number>();
-      for (const s of w.settlers.values()) counts.set(s.job, (counts.get(s.job) ?? 0) + 1);
+      for (const s of w.settlers.values()) if (s.owner === b.owner) counts.set(s.job, (counts.get(s.job) ?? 0) + 1);
       rows.push(["Träger", String(counts.get("carrier") ?? 0)]);
       rows.push(["Arbeiter", String((counts.get("woodcutter") ?? 0) + (counts.get("sawyer") ?? 0))]);
       rows.push(["Bauarbeiter", String(counts.get("builder") ?? 0)]);
-      rows.push(["Bretter hergestellt", String(w.produced.board)]);
+      rows.push(["Bretter hergestellt", String(w.player(b.owner).produced.board)]);
       rows.push(...this.stockRows(b.stock));
       return { id: `b${b.id}`, title: def.name, rows, actions };
     }

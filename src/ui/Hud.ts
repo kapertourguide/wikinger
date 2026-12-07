@@ -1,3 +1,5 @@
+import { TERRITORY } from "../core/world/defs";
+import type { World } from "../core/world/World";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export interface PanelAction {
@@ -24,7 +26,8 @@ export class Hud {
   private readonly infoTitle = $<HTMLDivElement>("info-title");
   private readonly infoRows = $<HTMLDivElement>("info-rows");
   private readonly infoActions = $<HTMLDivElement>("info-actions");
-  private readonly stats = $<HTMLDivElement>("stats");
+  private readonly stats = $<HTMLDivElement>("stats-text");
+  private readonly realms = $<HTMLDivElement>("realms");
   private readonly stock = $<HTMLDivElement>("stock");
   private readonly banner = $<HTMLDivElement>("mode-banner");
   private readonly bannerText = $<HTMLSpanElement>("mode-text");
@@ -106,6 +109,36 @@ export class Hud {
 
   showStats(text: string): void {
     this.stats.textContent = text;
+  }
+
+  /** Rangliste der Reiche nach Gebiet; im Debugmodus mit dem Plan der KI als Tooltip. */
+  showRealms(world: World, plan: ((id: number) => string) | null): void {
+    if (world.players.length < 2) {
+      this.realms.replaceChildren();
+      return;
+    }
+    const items = [...world.players]
+      .sort((a, b) => b.land - a.land)
+      .map((p) => {
+        const span = document.createElement("span");
+        span.className = p.id === 0 ? "realm me" : "realm";
+        const dot = document.createElement("span");
+        dot.className = "realm-dot";
+        dot.style.background = `#${p.color.toString(16).padStart(6, "0")}`;
+        span.append(dot, document.createTextNode(`${p.name} ${(world.landShare(p.id) * 100).toFixed(1)} %`));
+        if (plan && p.ai) span.title = plan(p.id);
+        return span;
+      });
+    // Stillstand ankündigen, sobald er absehbar wird
+    const still = world.stalemateFor;
+    if (world.winner === null && world.time >= TERRITORY.stalemateMinTime - 5 * 60_000 && still >= 5 * 60_000 && world.freeLandShare() <= TERRITORY.stalemateFreeShare) {
+      const left = Math.max(0, TERRITORY.stalemateTime - still, TERRITORY.stalemateMinTime - world.time);
+      const note = document.createElement("span");
+      note.className = "stalemate";
+      note.textContent = `Stillstand: in ${Math.ceil(left / 60_000)} min gewinnt das größte Reich`;
+      items.push(note);
+    }
+    this.realms.replaceChildren(...items);
   }
 
   /** Hinweisleiste oben; mit `canConfirm` erscheint zusätzlich der Button „Bauen“. */
