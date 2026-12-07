@@ -245,3 +245,8 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
 - **Fallender Baum:** In den letzten 0,9 s des Fällens kippt der Baum-Sprite um seinen Fußpunkt vom Holzfäller weg (SpritePart `rotation`, beschleunigt bis ~83°).
 - **Baumstumpf** (`models/stump.py`, Objekt-Preset): Er wird nur dargestellt und bleibt 60 s stehen. In den letzten 10 s blendet er aus (SpritePart `alpha`) und verschwindet, sobald auf dem Feld wieder etwas wächst. Der Spielkern bleibt unverändert.
 - **Wild** (`models/deer.py`, Settler-Preset, 6 Richtungen, `graze` mit 8 Frames): Es wird nur dargestellt. Solange ein Jäger jagt, grast der Hirsch etwa 1,6 Felder hinter dem Ziel und schaut vom Jäger weg.
+
+### 2026-12-07 – Minen als Loch im Boden
+- Neu in iso.py: `s.hole([(x, y), …])` legt eine Öffnung im Boden an (konvexes Vieleck bei z = 0). Geometrie unter z = 0 ist nur innerhalb dieser Öffnung sichtbar. Der Boden ringsum wirft Schatten hinein (nur Schatten, kein Bild), und mit der Tiefe wird es dunkler (Faktor 5 je Einheit, mindestens 12 %).
+- `models/_mine.py` enthält die gemeinsamen Teile: Schacht (Bretterverschalung, unten dunkle Sohle), Balkenkranz, Eckpflöcke, flacher Aushub, Seilwinde mit Eimer im Schacht, Schienen und Lore.
+- Kohle- und Eisenmine sind derselbe Schacht, nur mit anderer Ladung (Kohle oder Erz). Die Baustelle hat 4 Stufen: ausgehobene Erdgrube mit Pflöcken → halb verschalt mit Balkenkranz → Windenpfosten → Winde und Schienen.

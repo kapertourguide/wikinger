@@ -260,6 +260,8 @@ class Scene:
     def __init__(self):
         self.P, self.N, self.M = [], [], []
         self.mats = []
+        self.openings = []  # Löcher im Boden: Vielecke (z = 0); Unterirdisches nur darin sichtbar
+        self.shadow_only = []  # Dreiecke, die nur Schatten werfen (Boden um ein Loch)
         self._mid = {}
         self._stack = [np.eye(4)]
 
@@ -317,6 +319,20 @@ class Scene:
         """Konvexes Vieleck (Liste von 3D-Punkten) als Fächer."""
         for i in range(1, len(pts) - 1):
             self.tri(pts[0], pts[i], pts[i + 1], mat)
+
+    def hole(self, pts_xy, rim=0.6):
+        """Öffnung im Boden (konvexes Vieleck in xy). Alles unter z = 0 ist nur durch sie sichtbar;
+        der Boden rundherum wirft Schatten hinein."""
+        pts = self._xf([(x, y, 0.0) for x, y in pts_xy])
+        self.openings.append(pts)
+        c = pts.mean(0)
+        n = len(pts)
+        for i in range(n):
+            a, b = pts[i], pts[(i + 1) % n]
+            ao = c + (a - c) * (1 + rim / max(np.linalg.norm(a - c), 1e-6))
+            bo = c + (b - c) * (1 + rim / max(np.linalg.norm(b - c), 1e-6))
+            for q in ((a, b, bo), (a, bo, ao)):
+                self.shadow_only.append(np.array(q) - [0, 0, 0.004])
 
     def box(self, x, y, z, sx, sy, sz, mat, top=None, rot=0.0):
         """Quader: Mitte (x, y), Unterkante z, Größe sx × sy × sz."""
@@ -469,8 +485,9 @@ def _rot_y(a):
 
 
 # ---------------------------------------------------------------- Rasterisierer
-def raster(scr, w, h, bary=True):
-    """scr (N, 3, 3): Bildschirm-x, -y, Tiefe. Gibt Tiefe, Dreieck-Nr. und Baryzentren je Pixel zurück."""
+def raster(scr, w, h, bary=True, under=None, allow=None):
+    """scr (N, 3, 3): Bildschirm-x, -y, Tiefe. Gibt Tiefe, Dreieck-Nr. und Baryzentren je Pixel zurück.
+    under (N,) bool + allow (h, w) bool: markierte Dreiecke nur dort zeichnen, wo allow gilt."""
     zb = np.full((h, w), np.inf, np.float32)
     ids = np.full((h, w), -1, np.int32)
     bb = np.zeros((h, w, 3), np.float32) if bary else None
@@ -490,6 +507,8 @@ def raster(scr, w, h, bary=True):
         w1 = ((x2 - X) * (y0 - Y) - (x0 - X) * (y2 - Y)) / area
         w2 = 1 - w0 - w1
         inside = (w0 >= -1e-5) & (w1 >= -1e-5) & (w2 >= -1e-5)
+        if under is not None and under[t]:
+            inside &= allow[miny:maxy + 1, minx:maxx + 1]
         if not inside.any():
             continue
         Z = w0 * z0 + w1 * z1 + w2 * z2
@@ -566,10 +585,21 @@ def render(scene, preset, phi=0.0, shadow=True):
             ppu = min(w, h) / max(ext, 1e-6)
             cx = w / 2 - (xs.max() + xs.min()) / 2 * ppu
             cy = h / 2 + (ys.max() + ys.min()) / 2 * ppu
-    scr = np.stack([cx + (Pr @ right) * ppu, cy - (Pr @ up) * ppu, -(Pr @ back)], -1)
-    zb, ids, bb = raster(scr, w, h)
+    proj = lambda Q: np.stack([cx + (Q @ right) * ppu, cy - (Q @ up) * ppu, -(Q @ back)], -1)
+    scr = proj(Pr)
+    under, allow = None, None
+    if scene.openings:
+        under = Pr[:, :, 2].min(1) < -0.003
+        allow = np.zeros((h, w), bool)
+        for op in scene.openings:
+            o = proj(op @ R.T)
+            tris = np.array([[o[0], o[i], o[i + 1]] for i in range(1, len(o) - 1)])
+            _, oid, _ = raster(tris, w, h, bary=False)
+            allow |= oid >= 0
+    zb, ids, bb = raster(scr, w, h, under=under, allow=allow)
 
-    sm = ShadowMap(Pr) if shadow else None
+    shadow_P = Pr if not scene.shadow_only else np.concatenate([Pr, np.array(scene.shadow_only) @ R.T])
+    sm = ShadowMap(shadow_P) if shadow else None
     rgba = np.zeros((h, w, 4), np.float32)
     mask = ids >= 0
     player_px = np.zeros((h, w), bool)
@@ -601,6 +631,7 @@ def render(scene, preset, phi=0.0, shadow=True):
         amb = AMBIENT + SKY * nrm[:, 2]
         ao = 0.7 + 0.3 * np.clip(ppos[:, 2] / 0.18, 0, 1)
         light = amb * ao + SUN_K * lam * lit
+        light *= np.clip(1 + np.minimum(ppos[:, 2], 0) * 5.0, 0.12, 1)  # unter der Erde wird es dunkel
         col = to_lin(alb) * light[:, None] + to_lin(alb) * emit[:, None]
         rgba[mask, :3] = col
         rgba[mask, 3] = 1
