@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gebäude auswählen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Werkstatt-Musterbuch eines Baumeisters, ruhig und handfest.
+   IDEA: ein Musterbogen mit Bauentwürfen, auf dem man je Haus einen Entwurf ankreuzt.
+   PICTURE: die Sprites selbst auf ihren Wiesenfeldern, groß, als Karten zum Antippen.
+   COLOUR/TYPE: Tannengrün als Grund, Holzbraun als Stütze, Bernstein für die Wahl; Alegreya Sans SC + Alegreya Sans.
+   LAYOUT: Kopf mit Fortschritt, dann je Gebäude eine Reihe Karten, unten feste Leiste mit Kopieren. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eee4,#132620);--card:light-dark(#fbfcf8,#1c3830);--ink:light-dark(#1d2a24,#eef2ea);--soft:light-dark(#57655c,#a9b8ad);--line:light-dark(#cbd5c8,#2f4f44);--wood:light-dark(#7a5230,#c9925a);--pick:#e0a23c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+h1,h2{font-family:"Alegreya Sans SC","Alegreya Sans",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.head{padding:clamp(24px,4vw,48px) max(5vw,16px) 12px;max-width:1240px;margin:0 auto}
+.head h1{font-size:clamp(32px,5vw,48px);color:var(--wood)}
+.head p{margin:.5em 0 0;max-width:62ch;color:var(--soft)}
+.prog{margin-top:16px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pick);transition:width .25s}
+</style>
+<header class="head">
+  <h1>Gebäude für Wikinger-Siedler auswählen</h1>
+  <p>Je Gebäude eine Variante antippen. Wünsche zu einer Variante kannst du darunter notieren, zum Beispiel „A, aber mit Grasdach“. Zum Schluss unten auf „Auswahl kopieren“ tippen und den Text im Chat einfügen.</p>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+</header>
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:22px 0;border-top:1px solid var(--line)}
+section h2{font-size:26px}
+section .sub{color:var(--soft);font-size:15px;margin:2px 0 12px}
+.row{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.card{flex:0 0 auto;width:min(300px,82vw);scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--wood)}
+.card:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.card[aria-pressed=true]{border-color:var(--pick);box-shadow:0 0 0 2px var(--pick) inset}
+.pic{background:#3a4532;border-radius:8px;display:grid;place-items:center;height:210px;overflow:hidden}
+.pic img{max-width:100%;max-height:100%;image-rendering:auto}
+.lbl{display:flex;align-items:center;gap:8px;font-weight:700}
+.lbl b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--line);font-size:16px}
+.card[aria-pressed=true] .lbl b{background:var(--pick);color:#20160a}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.note{width:100%;max-width:620px;font:16px "Alegreya Sans",sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+</style>
+<main id="list"></main>
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--wood);padding:12px max(5vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar output{flex:1 1 260px;font-size:15px;color:var(--soft)}
+.bar button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--wood);color:#fff;font:700 16px "Alegreya Sans",sans-serif;cursor:pointer}
+.bar button.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.bar button:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+#out{display:none;width:100%;font:14px/1.4 ui-monospace,monospace;min-height:110px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+<div class="bar">
+  <output id="count">0 von 0 gewählt</output>
+  <button class="sec" id="reset" type="button">Zurücksetzen</button>
+  <button id="copy" type="button">Auswahl kopieren</button>
+  <textarea id="out" readonly aria-label="Auswahl als Text"></textarea>
+</div>
+<script>
+{
+const DATA = /*DATA*/[];
+let pick = {}, notes = {};
+try { const s = JSON.parse(localStorage.getItem("wiki-auswahl") || "{}"); pick = s.pick || {}; notes = s.notes || {}; } catch (e) {}
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list = document.getElementById("list");
+list.innerHTML = DATA.map(b => `
+  <section id="${esc(b.key)}">
+    <h2>${esc(b.title)}</h2>
+    <div class="sub">${esc(b.sub)}</div>
+    <div class="row">${b.variants.map(v => `
+      <button class="card" type="button" data-b="${esc(b.key)}" data-v="${esc(v.id)}" aria-pressed="false">
+        <div class="pic"><img src="${v.img}" width="${v.w}" height="${v.h}" alt="${esc(b.title)} Variante ${esc(v.id)}"></div>
+        <div class="lbl"><b>${esc(v.id)}</b>Variante ${esc(v.id)}</div>
+        <p>${esc(v.text)}</p>
+      </button>`).join("")}</div>
+    <input class="note" data-b="${esc(b.key)}" placeholder="Wünsche (optional)" aria-label="Wünsche zu ${esc(b.title)}">
+  </section>`).join("");
+const save = () => { try { localStorage.setItem("wiki-auswahl", JSON.stringify({pick, notes})); } catch (e) {} };
+const text = () => DATA.map(b => `${b.title}: ${pick[b.key] || "–"}${notes[b.key] ? " (" + notes[b.key] + ")" : ""}`).join("\n");
+const render = () => {
+  document.querySelectorAll(".card").forEach(c => c.setAttribute("aria-pressed", pick[c.dataset.b] === c.dataset.v ? "true" : "false"));
+  document.querySelectorAll(".note").forEach(n => { if (document.activeElement !== n) n.value = notes[n.dataset.b] || ""; });
+  const n = DATA.filter(b => pick[b.key]).length;
+  document.getElementById("count").textContent = `${n} von ${DATA.length} gewählt`;
+  document.getElementById("bar").style.width = (100 * n / DATA.length) + "%";
+};
+list.addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  pick[c.dataset.b] = pick[c.dataset.b] === c.dataset.v ? undefined : c.dataset.v;
+  save(); render();
+});
+list.addEventListener("input", e => { if (e.target.classList.contains("note")) { notes[e.target.dataset.b] = e.target.value.trim(); save(); render(); } });
+document.getElementById("reset").addEventListener("click", () => { pick = {}; notes = {}; save(); render(); });
+document.getElementById("copy").addEventListener("click", async () => {
+  const t = text(), out = document.getElementById("out"), btn = document.getElementById("copy");
+  out.value = t; out.style.display = "block";
+  try { await navigator.clipboard.writeText(t); btn.textContent = "Kopiert ✓"; }
+  catch (e) { out.focus(); out.select(); btn.textContent = "Text markiert – kopieren"; }
+  setTimeout(() => { btn.textContent = "Auswahl kopieren"; }, 2500);
+});
+render();
+}
+</script>
+</body>
+</html>

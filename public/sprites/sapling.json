@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "sapling": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8214
+   },
+   "opaque": {
+    "x": 172,
+    "y": 302,
+    "w": 65,
+    "h": 90
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "sapling.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 448
+  },
+  "scale": "4"
+ }
+}

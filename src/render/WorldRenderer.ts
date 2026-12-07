@@ -1,7 +1,11 @@
-import { Container, Graphics } from "pixi.js";
-import { BuildSize } from "../core/types";
+import { Container, Graphics, Sprite } from "pixi.js";
+import { HEIGHT_STEP, MAX_HEIGHT } from "../core/constants";
+import { tileCenter, worldToFlatTile } from "../core/iso";
+import { BuildSize, MapObject } from "../core/types";
 import type { World } from "../core/world/World";
 import { drawCommands } from "./drawCommands";
+import { isStandingObject, objectSprite } from "./objectShapes";
+import { sprites } from "./sprites";
 import type { ViewRect } from "./TerrainRenderer";
 import {
   borderSegments,
@@ -30,14 +34,15 @@ export class WorldRenderer {
   private readonly roads = new Graphics();
   private readonly borders = new Graphics();
   private readonly spots = new Graphics();
-  private readonly entities = new Graphics();
+  /** Wiederverwendete Zeichenflächen und Sprites für Gebäude, Flaggen und Siedler. */
+  private readonly gfxPool: Graphics[] = [];
+  private readonly spritePool: Sprite[] = [];
   private spotsTimer = 0;
   private lastSpotsView = "";
   showBuildSpots = false;
 
   constructor() {
     this.groundView.addChild(this.borders, this.roads, this.spots);
-    this.entityView.addChild(this.entities);
   }
 
   update(world: World, view: ViewRect, alpha: number, deltaMs: number): void {
@@ -51,9 +56,15 @@ export class WorldRenderer {
     if (world.territoryDirty) {
       world.territoryDirty = false;
       this.borders.clear();
-      for (const [owner, segs] of borderSegments(world)) {
-        for (let i = 0; i < segs.length; i += 4) this.borders.moveTo(segs[i], segs[i + 1]).lineTo(segs[i + 2], segs[i + 3]);
-        this.borders.stroke({ width: 2.5, color: playerColor(world, owner), alpha: 0.85, cap: "round" });
+      for (const [owner, lines] of borderSegments(world)) {
+        for (const line of lines) {
+          const p = line.pts;
+          if (p.length < 4) continue;
+          this.borders.moveTo(p[0], p[1]);
+          for (let i = 2; i < p.length; i += 2) this.borders.lineTo(p[i], p[i + 1]);
+          if (line.closed) this.borders.closePath();
+        }
+        this.borders.stroke({ width: 2.5, color: playerColor(world, owner), alpha: 0.85, cap: "round", join: "round" });
       }
       this.spotsTimer = Infinity;
     }
@@ -76,9 +87,82 @@ export class WorldRenderer {
       }
       if (inView(s.x, s.y)) items.push(settlerShape(world, s, alpha));
     }
+    this.collectObjects(world, view, items);
     items.sort((a, b) => a.depth - b.depth);
-    this.entities.clear();
-    for (const it of items) drawCommands(this.entities, it.cmds);
+    this.drawItems(items);
+  }
+
+  /**
+   * Bäume, Felsen und Setzlinge im sichtbaren Ausschnitt als Sprites einreihen, damit sie richtig vor oder hinter
+   * Gebäuden und Siedlern liegen. Ohne Sprite zeichnet sie das Gelände als Platzhalter.
+   */
+  private collectObjects(world: World, view: ViewRect, items: Drawable[]): void {
+    const m = world.map;
+    const below = MAX_HEIGHT * HEIGHT_STEP + 140; // Erhöhte Felder und hohe Bäume ragen von unten ins Bild
+    const pts = [
+      worldToFlatTile(view.minX, view.minY - 20),
+      worldToFlatTile(view.maxX, view.minY - 20),
+      worldToFlatTile(view.minX, view.maxY + below),
+      worldToFlatTile(view.maxX, view.maxY + below),
+    ];
+    const c0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p.x))) - 1);
+    const c1 = Math.min(m.width - 1, Math.ceil(Math.max(...pts.map((p) => p.x))) + 1);
+    const r0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p.y))) - 1);
+    const r1 = Math.min(m.height - 1, Math.ceil(Math.max(...pts.map((p) => p.y))) + 1);
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        const obj = m.getObject(c, r);
+        if (!isStandingObject(obj)) continue;
+        const p = tileCenter(m, c, r);
+        if (p.x < view.minX - 70 || p.x > view.maxX + 70 || p.y < view.minY - 20 || p.y - 140 > view.maxY) continue;
+        const os = objectSprite(obj, p.x, p.y, c, r, m.seed, obj === MapObject.Rock ? world.stonesLeft(c, r) : undefined);
+        if (!os) continue;
+        items.push({ depth: c + r + 1, cmds: [], sprites: [{ key: os.key, x: os.x, y: os.y, scale: os.scale }] });
+      }
+    }
+  }
+
+  /**
+   * Zeichnet in Tiefenreihenfolge. Aufeinanderfolgende Platzhalter teilen sich eine Grafik;
+   * ein Sprite dazwischen beginnt eine neue, damit die Reihenfolge stimmt.
+   */
+  private drawItems(items: Drawable[]): void {
+    this.entityView.removeChildren();
+    let gi = 0;
+    let si = 0;
+    let g: Graphics | null = null;
+    for (const it of items) {
+      if (it.sprites) {
+        for (const part of it.sprites) {
+          const tex = sprites.texture(part.key);
+          if (!tex) continue;
+          let spr = this.spritePool[si++];
+          if (!spr) {
+            spr = new Sprite();
+            this.spritePool.push(spr);
+          }
+          spr.texture = tex;
+          spr.anchor.set(tex.defaultAnchor?.x ?? 0.5, tex.defaultAnchor?.y ?? 1);
+          spr.position.set(part.x, part.y);
+          spr.tint = part.tint ?? 0xffffff;
+          spr.scale.set(part.scale ?? 1);
+          this.entityView.addChild(spr);
+          g = null;
+        }
+      }
+      if (it.cmds.length > 0) {
+        if (!g) {
+          g = this.gfxPool[gi++];
+          if (!g) {
+            g = new Graphics();
+            this.gfxPool.push(g);
+          }
+          g.clear();
+          this.entityView.addChild(g);
+        }
+        drawCommands(g, it.cmds);
+      }
+    }
   }
 
   private updateSpots(world: World, view: ViewRect, deltaMs: number): void {

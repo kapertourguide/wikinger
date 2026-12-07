@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_toolsmith": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 576
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 576
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 188,
+    "y": 333,
+    "w": 185,
+    "h": 182
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_toolsmith.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 576
+  },
+  "scale": "4"
+ }
+}

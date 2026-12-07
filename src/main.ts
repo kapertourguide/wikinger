@@ -12,6 +12,7 @@ import { Camera } from "./render/Camera";
 import { TerrainRenderer } from "./render/TerrainRenderer";
 import { TileHighlight } from "./render/TileHighlight";
 import { WorldRenderer } from "./render/WorldRenderer";
+import { sprites } from "./render/sprites";
 import { Hud } from "./ui/Hud";
 import { EconomyWindow } from "./ui/EconomyWindow";
 import { NewGameDialog } from "./ui/NewGameDialog";
@@ -38,6 +39,10 @@ async function start() {
   });
   document.getElementById("game")!.appendChild(app.canvas);
 
+  // Sprites aus public/sprites laden; was fehlt, zeichnet das Spiel als Platzhalter
+  const spriteCount = await sprites.load();
+  if (spriteCount > 0) console.info(`${spriteCount} Spritesheets geladen`);
+
   // Ebenen: Gelände (mit Straßen) → Markierungen → Gebäude und Siedler
   const worldView = new Container();
   const terrain = new TerrainRenderer();
@@ -53,7 +58,7 @@ async function start() {
 
   /** Welt anzeigen: Gelände aufbauen, Kamera setzen (gespeicherte Ansicht oder Langhaus), Seed in die Adresse. */
   const showWorld = (w: World, view?: SaveFile["view"]) => {
-    terrain.build(w.map);
+    terrain.build(w.map, (x, y) => w.stonesLeft(x, y));
     w.changedTiles.length = 0;
     w.changedHeights.length = 0;
     w.staticDirty = true;
@@ -279,6 +284,7 @@ async function start() {
     camera.apply(worldView);
     const view = camera.viewRect();
     const visible = terrain.cull(view);
+    terrain.animate(dt);
     worldRenderer.update(world, view, accumulator / BALANCE.tickMs, dt);
 
     panelTimer += dt;

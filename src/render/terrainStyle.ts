@@ -1,6 +1,7 @@
 import type { GameMap } from "../core/GameMap";
 import { hash2 } from "../core/random";
 import { Terrain } from "../core/types";
+import { spriteInfo } from "./spriteInfo";
 
 /**
  * Farben und Schattierung der Platzhalter-Grafik.
@@ -51,6 +52,79 @@ export function tileColor(map: GameMap, c: number, r: number): number {
 
   const light = 1 + (hr + hb - ht - hl) * 0.07;
   return scale(color, noise * Math.max(0.55, Math.min(1.4, light)));
+}
+
+const TEXTURE: Record<Terrain, string> = {
+  [Terrain.Water]: "terrain_water",
+  [Terrain.Sand]: "terrain_sand",
+  [Terrain.Meadow]: "terrain_meadow",
+  [Terrain.Forest]: "terrain_forest",
+  [Terrain.Swamp]: "terrain_swamp",
+  [Terrain.Mountain]: "terrain_mountain",
+};
+
+/** Tönung eines ebenen Felds; die Texturen sind um diesen Faktor heller gerendert (TINT_FLAT in sprites/terrain.py). */
+export const TINT_FLAT = 0.78;
+
+/**
+ * Bodentextur und Tönung (Grauwert) eines Felds, oder null, wenn es keine Textur gibt (dann tileColor).
+ * Gleiches Licht wie tileColor: nach links oben geneigte Flächen heller.
+ */
+export function terrainTexture(map: GameMap, c: number, r: number): { key: string; tint: number } | null {
+  const t = map.getTerrain(c, r);
+  const [ht, hr, hb, hl] = map.tileCorners(c, r);
+  let key = TEXTURE[t];
+  if (t === Terrain.Mountain && (ht + hr + hb + hl) / 4 >= 9.5) key = "terrain_snow";
+  if (!spriteInfo.has(key)) return null;
+  let f: number;
+  if (t === Terrain.Water) {
+    f = 0.97 + hash2(c, r, map.seed + 1) * 0.06;
+  } else {
+    // Nur leichte Unruhe je Feld: die Textur bringt genug Abwechslung, sonst wirkt die Karte wie ein Schachbrett
+    const noise = 0.985 + hash2(c, r, map.seed) * 0.03;
+    const light = 1 + (hr + hb - ht - hl) * 0.07;
+    f = noise * Math.max(0.55, Math.min(1.4, light));
+  }
+  const g = Math.round(Math.max(0, Math.min(1, f * TINT_FLAT)) * 255);
+  return { key, tint: (g << 16) | (g << 8) | g };
+}
+
+/**
+ * Vorrang bei Übergängen: An einer Kante franst die Bodenart mit dem höheren Rang ins Nachbarfeld aus
+ * (Sand über Wasser, Gras über Sand und Fels, Schnee über Fels).
+ */
+const PRIORITY: Record<string, number> = {
+  terrain_water: 0,
+  terrain_sand: 1,
+  terrain_mountain: 2,
+  terrain_swamp: 3,
+  terrain_meadow: 4,
+  terrain_forest: 5,
+  terrain_snow: 6,
+};
+
+export function terrainPriority(key: string): number {
+  return PRIORITY[key] ?? 0;
+}
+
+/** Wie tief der Rand ins Nachbarfeld reicht (Anteil bis zur Feldmitte) und wie fein er unterteilt ist. */
+export const FRINGE_DEPTH = 0.42;
+export const FRINGE_STEPS = 10;
+
+/**
+ * Tiefe des Rands an Stelle s (0..1) einer Kante zwischen den Eckpunkten va und vb.
+ * Hängt nur von der Kante ab (nicht davon, von welcher Seite man sie zeichnet), damit es immer gleich aussieht.
+ */
+export function fringeDepth(va: [number, number], vb: [number, number], s: number, seed: number): number {
+  const swap = va[0] > vb[0] || (va[0] === vb[0] && va[1] > vb[1]);
+  const [p, q] = swap ? [vb, va] : [va, vb];
+  const u = swap ? 1 - s : s;
+  const k = u * 4;
+  const i = Math.floor(k);
+  const f = k - i;
+  const rnd = (n: number) => hash2(p[0] * 31 + q[0] * 17 + n * 7, p[1] * 29 + q[1] * 13 + n * 5, seed + 4242);
+  const sm = f * f * (3 - 2 * f);
+  return 0.3 + 0.7 * (rnd(i) * (1 - sm) + rnd(i + 1) * sm);
 }
 
 export const GRID_COLOR = 0x000000;

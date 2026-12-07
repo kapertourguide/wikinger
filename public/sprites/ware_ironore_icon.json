@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_ironore_icon": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "opaque": {
+    "x": 24,
+    "y": 13,
+    "w": 208,
+    "h": 229
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_ironore_icon.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 256,
+   "h": 256
+  },
+  "scale": "4"
+ }
+}

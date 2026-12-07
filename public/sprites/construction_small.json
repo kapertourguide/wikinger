@@ -1,0 +1,142 @@
+{
+ "frames": {
+  "construction_small_stage_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7857
+   },
+   "opaque": {
+    "x": 119,
+    "y": 306,
+    "w": 156,
+    "h": 103
+   }
+  },
+  "construction_small_stage_01": {
+   "frame": {
+    "x": 384,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7857
+   },
+   "opaque": {
+    "x": 119,
+    "y": 309,
+    "w": 156,
+    "h": 98
+   }
+  },
+  "construction_small_stage_02": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7857
+   },
+   "opaque": {
+    "x": 119,
+    "y": 270,
+    "w": 175,
+    "h": 135
+   }
+  },
+  "construction_small_stage_03": {
+   "frame": {
+    "x": 1152,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7857
+   },
+   "opaque": {
+    "x": 119,
+    "y": 248,
+    "w": 175,
+    "h": 150
+   }
+  }
+ },
+ "animations": {
+  "stage": [
+   "construction_small_stage_00",
+   "construction_small_stage_01",
+   "construction_small_stage_02",
+   "construction_small_stage_03"
+  ]
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "construction_small.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1536,
+   "h": 448
+  },
+  "scale": "4"
+ }
+}

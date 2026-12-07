@@ -1,0 +1,74 @@
+{
+ "frames": {
+  "building_hq": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 182,
+    "y": 379,
+    "w": 440,
+    "h": 347
+   }
+  },
+  "building_hq_player": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 387,
+    "y": 560,
+    "w": 17,
+    "h": 26
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_hq.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1536,
+   "h": 768
+  },
+  "scale": "4"
+ }
+}

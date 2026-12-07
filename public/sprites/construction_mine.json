@@ -1,0 +1,142 @@
+{
+ "frames": {
+  "construction_mine_stage_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7812
+   },
+   "opaque": {
+    "x": 183,
+    "y": 324,
+    "w": 154,
+    "h": 142
+   }
+  },
+  "construction_mine_stage_01": {
+   "frame": {
+    "x": 512,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7812
+   },
+   "opaque": {
+    "x": 183,
+    "y": 324,
+    "w": 164,
+    "h": 142
+   }
+  },
+  "construction_mine_stage_02": {
+   "frame": {
+    "x": 1024,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7812
+   },
+   "opaque": {
+    "x": 183,
+    "y": 324,
+    "w": 170,
+    "h": 142
+   }
+  },
+  "construction_mine_stage_03": {
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7812
+   },
+   "opaque": {
+    "x": 183,
+    "y": 324,
+    "w": 170,
+    "h": 142
+   }
+  }
+ },
+ "animations": {
+  "stage": [
+   "construction_mine_stage_00",
+   "construction_mine_stage_01",
+   "construction_mine_stage_02",
+   "construction_mine_stage_03"
+  ]
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "construction_mine.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 512
+  },
+  "scale": "4"
+ }
+}

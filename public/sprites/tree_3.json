@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "tree_3": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8214
+   },
+   "opaque": {
+    "x": 141,
+    "y": 184,
+    "w": 206,
+    "h": 262
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "tree_3.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 448
+  },
+  "scale": "4"
+ }
+}

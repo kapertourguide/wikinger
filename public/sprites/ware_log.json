@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_log": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 11,
+    "y": 38,
+    "w": 50,
+    "h": 21
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_log.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 64,
+   "h": 64
+  },
+  "scale": "4"
+ }
+}

@@ -229,6 +229,10 @@ Wichtige Regeln:
 - Jede **Ware** kennt ihr Zielgebäude und berechnet an jeder Flagge den nächsten Abschnitt (kürzester Weg im Flaggen-Netz).
 - Träger nehmen zuerst Waren an ihrem Standort, dann Waren für Betriebe vor Waren fürs Lager, dann nach Vorrang (Baustoffe zuerst).
 - Ist die Zielflagge voll, **tauscht** der Träger seine Ware gegen eine, die in die Gegenrichtung will. Das verhindert Verklemmen.
+- **Arbeiter zu Fuß:** Wer zur Arbeit nach draußen geht (Holzfäller, Förster, Steinmetz, Fischer, Jäger, Bauer), verlässt das Haus über die Flagge
+  und läuft von dort um Gebäude, Bäume, Felsen und Wasser herum zum Ziel (`walkPath` in `World.ts`); zurück geht es ebenso über die Flagge ins Haus.
+  Wegpunkte sind freie Feldmitten und Feldecken: Bäume und Felsen stehen in der Feldmitte, auf den Kanten dazwischen ist Platz,
+  so geht es auch durch dichten Wald. Kanten und Ecken an Gebäuden sind gesperrt.
 - Alle 0,5 Sekunden verteilt die **Wirtschaft** Arbeit: Träger und Arbeiter anstellen, Bedarf von Baustellen und Sägewerk erst aus freien Waren, dann aus dem Langhaus decken. Was niemand braucht, geht ins Langhaus.
 
 ## Maße (passend zum Blender-Render-Setup)

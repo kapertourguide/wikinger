@@ -1,0 +1,111 @@
+{
+ "frames": {
+  "rock_1_stage_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8214
+   },
+   "opaque": {
+    "x": 122,
+    "y": 287,
+    "w": 151,
+    "h": 119
+   }
+  },
+  "rock_1_stage_01": {
+   "frame": {
+    "x": 384,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8214
+   },
+   "opaque": {
+    "x": 144,
+    "y": 304,
+    "w": 112,
+    "h": 102
+   }
+  },
+  "rock_1_stage_02": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8214
+   },
+   "opaque": {
+    "x": 136,
+    "y": 322,
+    "w": 102,
+    "h": 76
+   }
+  }
+ },
+ "animations": {
+  "stage": [
+   "rock_1_stage_00",
+   "rock_1_stage_01",
+   "rock_1_stage_02"
+  ]
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "rock_1.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1152,
+   "h": 448
+  },
+  "scale": "4"
+ }
+}

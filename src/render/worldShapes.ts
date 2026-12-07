@@ -3,6 +3,7 @@ import { vertexToWorld, type Point } from "../core/iso";
 import { BuildSize } from "../core/types";
 import { BUILDINGS, type BuildingType, type Job, type WareType } from "../core/world/defs";
 import type { Building, Flag, Settler, World } from "../core/world/World";
+import { animFrame, spriteInfo } from "./spriteInfo";
 
 /**
  * Platzhalter-Grafik für Straßen, Gebäude, Flaggen, Waren und Siedler als einfache Zeichenbefehle.
@@ -11,13 +12,25 @@ import type { Building, Flag, Settler, World } from "../core/world/World";
  */
 export type DrawCmd =
   | { t: "poly"; pts: number[]; fill: number; alpha?: number }
-  | { t: "line"; pts: number[]; width: number; color: number; alpha?: number }
+  | { t: "line"; pts: number[]; width: number; color: number; alpha?: number; texture?: string }
   | { t: "circle"; x: number; y: number; r: number; fill: number; alpha?: number }
   | { t: "ellipse"; x: number; y: number; rx: number; ry: number; fill: number; alpha?: number };
+
+/** Ein Sprite aus public/sprites, gezeichnet vor den Zeichenbefehlen desselben Objekts. */
+export interface SpritePart {
+  key: string;
+  x: number;
+  y: number;
+  /** Einfärben (Teile in Spielerfarbe). */
+  tint?: number;
+  /** Größe (Bäume und Felsen variieren je Feld). */
+  scale?: number;
+}
 
 export interface Drawable {
   depth: number;
   cmds: DrawCmd[];
+  sprites?: SpritePart[];
 }
 
 /** Farbe eines Reichs (Flaggen, Fahnen, Grenzen). */
@@ -114,18 +127,34 @@ export function groundPoint(map: GameMap, x: number, y: number): Point {
   return vertexToWorld(x, y, map.heightAt(x, y));
 }
 
-/** Straßen als Linien durch die Feldmitten. */
+/**
+ * Straßen als Linien durch die Feldmitten. Gezeichnet in Lagen über alle Straßen hinweg
+ * (erst alle Ränder, dann alle Wegflächen, dann alle Mitten), damit an Kreuzungen kein Rand über einem anderen Weg liegt.
+ */
 export function roadShapes(world: World): DrawCmd[] {
-  const out: DrawCmd[] = [];
+  const paths: number[][] = [];
   for (const seg of world.segments.values()) {
     const pts: number[] = [];
     for (const t of seg.path) {
       const p = groundPoint(world.map, t.x + 0.5, t.y + 0.5);
       pts.push(p.x, p.y);
     }
-    out.push({ t: "line", pts, width: 9, color: 0x6e5333, alpha: 0.55 });
-    out.push({ t: "line", pts, width: 5, color: 0xc8a56e, alpha: 0.95 });
+    paths.push(pts);
   }
+  const layers: Omit<Extract<DrawCmd, { t: "line" }>, "t" | "pts">[] = spriteInfo.has("terrain_road")
+    ? [
+        // Erdweg: weicher dunkler Rand ins Gras, Weg mit Textur, ausgetretene hellere Mitte
+        { width: 13, color: 0x3e3020, alpha: 0.22 },
+        { width: 10, color: 0x5a4630, alpha: 0.35 },
+        { width: 8, color: 0xc7c7c7, texture: "terrain_road" },
+        { width: 3.5, color: 0xffffff, alpha: 0.35, texture: "terrain_road" },
+      ]
+    : [
+        { width: 9, color: 0x6e5333, alpha: 0.55 },
+        { width: 5, color: 0xc8a56e, alpha: 0.95 },
+      ];
+  const out: DrawCmd[] = [];
+  for (const layer of layers) for (const pts of paths) out.push({ t: "line", pts, ...layer });
   return out;
 }
 
@@ -162,34 +191,58 @@ function boxCmds(p: Point, s: HouseStyle, wallH: number, withRoof: boolean): Dra
   return cmds;
 }
 
+/** Name des Baustellen-Sprites je Gebäudegröße. */
+const CONSTRUCTION_SPRITE: Partial<Record<BuildSize, string>> = {
+  [BuildSize.Small]: "construction_small",
+  [BuildSize.Medium]: "construction_medium",
+  [BuildSize.Large]: "construction_large",
+  [BuildSize.Mine]: "construction_mine",
+};
+
 export function buildingShape(world: World, b: Building): Drawable {
   const p = groundPoint(world.map, b.x + 0.5, b.y + 0.5);
   const style = HOUSES[b.type];
+  const color = playerColor(world, b.owner);
   let cmds: DrawCmd[];
+  const sprites: SpritePart[] = [];
   if (b.done) {
-    cmds = boxCmds(p, style, style.wall, true);
+    const key = `building_${b.type}`;
+    const useSprite = spriteInfo.has(key);
+    let roofTop: number;
+    if (useSprite) {
+      cmds = [];
+      sprites.push({ key, x: p.x, y: p.y });
+      if (spriteInfo.has(`${key}_player`)) sprites.push({ key: `${key}_player`, x: p.x, y: p.y, tint: color });
+      roofTop = p.y - spriteInfo.top(key);
+    } else {
+      cmds = boxCmds(p, style, style.wall, true);
+      roofTop = p.y - style.wall - style.roof;
+    }
     if (b.type === "mill") {
-      // Windmühlenflügel
-      const hx = p.x + 2;
-      const hy = p.y - style.wall - 4;
-      const a = b.paused ? 0.4 : world.time / 900;
-      for (let k = 0; k < 4; k++) {
-        const ang = a + (k * Math.PI) / 2;
-        cmds.push({ t: "line", pts: [hx, hy, hx + Math.cos(ang) * 16, hy + Math.sin(ang) * 16], width: 2.5, color: 0x5a4030 });
+      const frame = animFrame("building_mill_sails", "spin", b.paused ? 0 : world.time, 70);
+      if (frame) {
+        sprites.push({ key: frame, x: p.x, y: p.y });
+      } else {
+        // Windmühlenflügel
+        const hx = p.x + 2;
+        const hy = useSprite ? roofTop + 12 : p.y - style.wall - 4;
+        const a = b.paused ? 0.4 : world.time / 900;
+        for (let k = 0; k < 4; k++) {
+          const ang = a + (k * Math.PI) / 2;
+          cmds.push({ t: "line", pts: [hx, hy, hx + Math.cos(ang) * 16, hy + Math.sin(ang) * 16], width: 2.5, color: 0x5a4030 });
+        }
       }
     }
-    if (b.type === "outpost" || b.type === "hq") {
+    if ((b.type === "outpost" || b.type === "hq") && !spriteInfo.has(`building_${b.type}_player`)) {
       // Fahne in der Farbe des Reichs auf dem Dach
-      const top = p.y - style.wall - style.roof;
-      const color = playerColor(world, b.owner);
       cmds.push(
-        { t: "line", pts: [p.x, top, p.x, top - 14], width: 1.5, color: 0x3a2a1a },
-        { t: "poly", pts: [p.x, top - 14, p.x + 10, top - 11, p.x, top - 8], fill: color },
+        { t: "line", pts: [p.x, roofTop, p.x, roofTop - 14], width: 1.5, color: 0x3a2a1a },
+        { t: "poly", pts: [p.x, roofTop - 14, p.x + 10, roofTop - 11, p.x, roofTop - 8], fill: color },
       );
     }
     if (b.type === "outpost" && (b.meals ?? 0) === 0) {
       // Noch keine Nahrung bekommen: kleines leeres Schälchen als Hinweis
-      const py = p.y - style.wall - style.roof - 22;
+      const py = roofTop - 22;
       cmds.push(
         { t: "circle", x: p.x - 8, y: py, r: 6, fill: 0x1d1610, alpha: 0.8 },
         { t: "ellipse", x: p.x - 8, y: py + 1, rx: 4, ry: 2, fill: 0xd8c8a0 },
@@ -197,7 +250,7 @@ export function buildingShape(world: World, b: Building): Drawable {
     }
     if (b.paused) {
       // Kleines Pausenzeichen über dem Dach
-      const py = p.y - style.wall - style.roof - 10;
+      const py = roofTop - 10;
       cmds.push(
         { t: "circle", x: p.x, y: py, r: 6, fill: 0x1d1610, alpha: 0.8 },
         { t: "poly", pts: [p.x - 3, py - 3, p.x - 1, py - 3, p.x - 1, py + 3, p.x - 3, py + 3], fill: 0xf0c060 },
@@ -207,17 +260,29 @@ export function buildingShape(world: World, b: Building): Drawable {
   } else {
     const progress = world.buildProgress(b);
     const w = style.w;
-    // Baustelle: Bretterboden, wachsende Wände, Fortschrittsbalken
-    cmds = [{ t: "poly", pts: [p.x - w, p.y, p.x, p.y + w / 2, p.x + w, p.y, p.x, p.y - w / 2], fill: 0xa98f62 }];
-    if (progress > 0) cmds.push(...boxCmds(p, style, Math.max(2, style.wall * progress), false));
+    const sheet = CONSTRUCTION_SPRITE[BUILDINGS[b.type].size];
+    const stages = sheet ? spriteInfo.animation(sheet, "stage") : null;
+    let barY: number;
+    if (sheet && (stages || spriteInfo.has(sheet))) {
+      // Baustelle als Sprite: Stufe nach Baufortschritt
+      const key = stages ? stages[Math.min(stages.length - 1, Math.floor(progress * stages.length))] : sheet;
+      cmds = [];
+      sprites.push({ key, x: p.x, y: p.y });
+      barY = p.y - spriteInfo.top(key) - 8;
+    } else {
+      // Baustelle: Bretterboden, wachsende Wände, Fortschrittsbalken
+      cmds = [{ t: "poly", pts: [p.x - w, p.y, p.x, p.y + w / 2, p.x + w, p.y, p.x, p.y - w / 2], fill: 0xa98f62 }];
+      if (progress > 0) cmds.push(...boxCmds(p, style, Math.max(2, style.wall * progress), false));
+      barY = p.y - style.wall - 14;
+    }
     const bw = 28;
-    const by = p.y - style.wall - 14;
+    const by = barY;
     cmds.push(
       { t: "poly", pts: [p.x - bw / 2 - 1, by - 1, p.x + bw / 2 + 1, by - 1, p.x + bw / 2 + 1, by + 5, p.x - bw / 2 - 1, by + 5], fill: 0x1d1610, alpha: 0.85 },
       { t: "poly", pts: [p.x - bw / 2, by, p.x - bw / 2 + bw * progress, by, p.x - bw / 2 + bw * progress, by + 4, p.x - bw / 2, by + 4], fill: 0xf0c060 },
     );
   }
-  return { depth: b.x + b.y + 1, cmds };
+  return { depth: b.x + b.y + 1, cmds, sprites };
 }
 
 const WARE_SLOTS: [number, number][] = [
@@ -243,25 +308,97 @@ function wareBlock(x: number, y: number, type: WareType): DrawCmd[] {
 
 export function flagShape(world: World, f: Flag): Drawable {
   const p = groundPoint(world.map, f.x + 0.5, f.y + 0.5);
-  const cmds: DrawCmd[] = [
-    { t: "ellipse", x: p.x, y: p.y + 1, rx: 5, ry: 2.5, fill: 0x000000, alpha: 0.25 },
-    { t: "line", pts: [p.x, p.y, p.x, p.y - 26], width: 2, color: 0x3a2a1a },
-    { t: "poly", pts: [p.x, p.y - 26, p.x + 12, p.y - 22, p.x, p.y - 17], fill: playerColor(world, f.owner) },
-  ];
+  const sprites: SpritePart[] = [];
+  let cmds: DrawCmd[];
+  // Jede Flagge weht etwas versetzt, damit nicht alle im Gleichtakt flattern
+  const t = world.time + f.id * 137;
+  const frame = animFrame("flag", "wave", t, 120);
+  const cloth = animFrame("flag", "wave_player", t, 120);
+  if (frame) {
+    sprites.push({ key: frame, x: p.x, y: p.y });
+    if (cloth) sprites.push({ key: cloth, x: p.x, y: p.y, tint: playerColor(world, f.owner) });
+    cmds = [];
+  } else {
+    cmds = [
+      { t: "ellipse", x: p.x, y: p.y + 1, rx: 5, ry: 2.5, fill: 0x000000, alpha: 0.25 },
+      { t: "line", pts: [p.x, p.y, p.x, p.y - 26], width: 2, color: 0x3a2a1a },
+      { t: "poly", pts: [p.x, p.y - 26, p.x + 12, p.y - 22, p.x, p.y - 17], fill: playerColor(world, f.owner) },
+    ];
+  }
   f.wares.forEach((wid, i) => {
     const w = world.wares.get(wid);
     const slot = WARE_SLOTS[i % WARE_SLOTS.length];
-    if (w) cmds.push(...wareBlock(p.x + slot[0], p.y + slot[1], w.type));
+    if (w) warePart(p.x + slot[0], p.y + slot[1], w.type, sprites, cmds);
   });
-  return { depth: f.x + f.y + 1.05, cmds };
+  return { depth: f.x + f.y + 1.05, cmds, sprites };
+}
+
+/** Laufrichtungen der Siedler-Sprites (Bildrichtung → Richtung in Feldkoordinaten wie in sprites/werkstatt/iso.py, Blender-Achsen). */
+const SETTLER_DIRS: [string, number, number][] = [
+  ["E", 1, 1],
+  ["SE", 1, 0],
+  ["SW", 0, -1],
+  ["W", -1, -1],
+  ["NW", -1, 0],
+  ["NE", 0, 1],
+];
+/** Zuletzt gelaufene Richtung je Siedler, damit Stehende nicht in eine Standardrichtung springen. */
+const lastDir = new Map<number, string>();
+
+function settlerDir(dx: number, dy: number): string {
+  // Spielzeile +y entspricht Blender −Y
+  const bx = dx;
+  const by = -dy;
+  let best = "SW";
+  let bestDot = -Infinity;
+  for (const [name, vx, vy] of SETTLER_DIRS) {
+    const d = (bx * vx + by * vy) / Math.hypot(vx, vy);
+    if (d > bestDot) {
+      bestDot = d;
+      best = name;
+    }
+  }
+  return best;
+}
+
+/** Ware als Sprite (Fußpunkt unten Mitte), sonst Platzhalter-Klotz. */
+function warePart(x: number, y: number, type: WareType, sprites: SpritePart[], cmds: DrawCmd[]): void {
+  const key = `ware_${type}`;
+  if (spriteInfo.has(key)) sprites.push({ key, x, y: y + 3 });
+  else cmds.push(...wareBlock(x, y, type));
 }
 
 export function settlerShape(world: World, s: Settler, alpha: number): Drawable {
   const x = s.px + (s.x - s.px) * alpha;
   const y = s.py + (s.y - s.py) * alpha;
   const p = groundPoint(world.map, x, y);
-  // Ein bisschen Wippen beim Laufen
   const moving = s.x !== s.px || s.y !== s.py;
+  const working = s.state === "gathering" || s.state === "working" || s.state === "building" || s.state === "leveling";
+  // Eigenes Sprite des Berufs, sonst die Trägerfigur mit Kittel in Berufsfarbe
+  const sheet = spriteInfo.animation(`settler_${s.job}`, "walk_SW") ? `settler_${s.job}` : spriteInfo.animation("settler_carrier", "walk_SW") ? "settler_carrier" : null;
+  if (sheet) {
+    let dir = lastDir.get(s.id) ?? "SW";
+    if (moving) {
+      dir = settlerDir(s.x - s.px, s.y - s.py);
+      lastDir.set(s.id, dir);
+    }
+    const anim = s.carrying ? "carry" : "walk";
+    const frames = spriteInfo.animation(sheet, `${anim}_${dir}`) ?? spriteInfo.animation(sheet, `walk_${dir}`)!;
+    const idx = moving ? Math.floor((world.time + s.id * 53) / 90) % frames.length : 0;
+    const key = frames[idx];
+    const sprites: SpritePart[] = [{ key, x: p.x, y: p.y }];
+    const cloth = spriteInfo.animation(sheet, `${anim}_${dir}_player`);
+    if (cloth) sprites.push({ key: cloth[idx], x: p.x, y: p.y, tint: JOB_COLORS[s.job] });
+    const cmds: DrawCmd[] = [];
+    // Last über dem Kopf, auf den erhobenen Händen
+    if (s.carrying) warePart(p.x, p.y - spriteInfo.top(key) + 3, s.carrying, sprites, cmds);
+    if (working) {
+      const a = Math.sin(world.time / 90) * 0.8;
+      cmds.push({ t: "line", pts: [p.x + 3, p.y - 9, p.x + 3 + Math.cos(a) * 7, p.y - 9 - Math.sin(a) * 7], width: 1.5, color: 0x2a2018 });
+    }
+    return { depth: x + y + 0.02, cmds, sprites };
+  }
+  // Platzhalter
   const bob = moving ? Math.abs(Math.sin((x + y) * 9)) * 1.5 : 0;
   const cmds: DrawCmd[] = [
     { t: "ellipse", x: p.x, y: p.y, rx: 5, ry: 2.5, fill: 0x000000, alpha: 0.25 },
@@ -269,7 +406,7 @@ export function settlerShape(world: World, s: Settler, alpha: number): Drawable 
     { t: "circle", x: p.x, y: p.y - 15 - bob, r: 3, fill: 0xf0c8a0 },
   ];
   if (s.carrying) cmds.push(...wareBlock(p.x, p.y - 21 - bob, s.carrying));
-  if (s.state === "gathering" || s.state === "working" || s.state === "building" || s.state === "leveling") {
+  if (working) {
     // Arbeitsbewegung: kleines Werkzeug schwingt
     const a = Math.sin(world.time / 90) * 0.8;
     cmds.push({ t: "line", pts: [p.x + 3, p.y - 10, p.x + 3 + Math.cos(a) * 7, p.y - 10 - Math.sin(a) * 7], width: 1.5, color: 0x2a2018 });
@@ -304,33 +441,104 @@ export function buildingName(type: BuildingType): string {
   return BUILDINGS[type].name;
 }
 
+/** Ein Linienzug der Reichsgrenze in Weltpixeln; closed = geschlossener Ring. */
+export interface BorderLine {
+  pts: number[];
+  closed: boolean;
+}
+
+/** Abstand der Grenzlinie nach innen (Pixel), damit sich die Grenzen zweier Nachbarreiche nicht überdecken. */
+const BORDER_INSET = 3;
+
 /**
- * Grenzlinien: entlang jeder Feldkante, an der das Gebiet den Besitzer wechselt, in der Farbe des Reichs.
- * Gibt je Reich eine Liste von Linienstücken [x1, y1, x2, y2] zurück.
+ * Reichsgrenzen als zusammenhängende Linienzüge je Reich.
+ * Die Grenzkanten der Felder werden so ausgerichtet, dass das eigene Gebiet immer rechts liegt, zu Ringen verkettet
+ * und dann an jedem Eckpunkt gemeinsam nach innen versetzt (mit Gehrung). So stoßen die Stücke an den Ecken sauber aneinander.
  */
-export function borderSegments(world: World): Map<number, number[]> {
+export function borderSegments(world: World): Map<number, BorderLine[]> {
   const m = world.map;
-  const out = new Map<number, number[]>();
-  const v = (i: number, j: number) => vertexToWorld(i, j, m.vertexHeight(i, j));
+  const W = m.width + 1;
+  const key = (i: number, j: number) => j * W + i;
+  // Gerichtete Grenzkanten je Reich: Startpunkt → Liste der Endpunkte
+  const edges = new Map<number, Map<number, number[]>>();
   for (let r = 0; r < m.height; r++) {
     for (let c = 0; c < m.width; c++) {
       const o = world.ownerAt(c, r);
       if (o < 0) continue;
-      let list = out.get(o);
-      if (!list) out.set(o, (list = []));
-      const edge = (a: Point, b: Point) => {
-        // Etwas nach innen versetzt, damit sich Grenzen zweier Reiche nicht überdecken
-        const cx = (a.x + b.x) / 2;
-        const cy = (a.y + b.y) / 2;
-        const mid = vertexToWorld(c + 0.5, r + 0.5, m.tileHeight(c, r));
-        const k = 0.12;
-        list!.push(a.x + (mid.x - cx) * k, a.y + (mid.y - cy) * k, b.x + (mid.x - cx) * k, b.y + (mid.y - cy) * k);
+      let byStart = edges.get(o);
+      if (!byStart) edges.set(o, (byStart = new Map()));
+      const add = (i0: number, j0: number, i1: number, j1: number) => {
+        const k0 = key(i0, j0);
+        const list = byStart!.get(k0);
+        if (list) list.push(key(i1, j1));
+        else byStart!.set(k0, [key(i1, j1)]);
       };
-      if (world.ownerAt(c, r - 1) !== o) edge(v(c, r), v(c + 1, r));
-      if (world.ownerAt(c - 1, r) !== o) edge(v(c, r), v(c, r + 1));
-      if (world.ownerAt(c + 1, r) !== o) edge(v(c + 1, r), v(c + 1, r + 1));
-      if (world.ownerAt(c, r + 1) !== o) edge(v(c, r + 1), v(c + 1, r + 1));
+      // Umlauf um das Feld: oben → rechts → unten → links (im Bild im Uhrzeigersinn, Gebiet rechts der Laufrichtung)
+      if (world.ownerAt(c, r - 1) !== o) add(c, r, c + 1, r);
+      if (world.ownerAt(c + 1, r) !== o) add(c + 1, r, c + 1, r + 1);
+      if (world.ownerAt(c, r + 1) !== o) add(c + 1, r + 1, c, r + 1);
+      if (world.ownerAt(c - 1, r) !== o) add(c, r + 1, c, r);
     }
   }
+  const pos = (k: number): Point => {
+    const i = k % W;
+    const j = (k - i) / W;
+    return vertexToWorld(i, j, m.vertexHeight(i, j));
+  };
+  const out = new Map<number, BorderLine[]>();
+  for (const [owner, byStart] of edges) {
+    const lines: BorderLine[] = [];
+    for (const start of [...byStart.keys()]) {
+      while ((byStart.get(start)?.length ?? 0) > 0) {
+        // Kette verfolgen, bis sie sich schließt oder abbricht
+        const chain = [start];
+        let cur = start;
+        for (;;) {
+          const nexts = byStart.get(cur);
+          if (!nexts || nexts.length === 0) break;
+          const nx = nexts.pop()!;
+          if (nexts.length === 0) byStart.delete(cur);
+          chain.push(nx);
+          cur = nx;
+          if (cur === start) break;
+        }
+        const closed = chain.length > 2 && chain[chain.length - 1] === start;
+        if (closed) chain.pop();
+        lines.push(insetLine(chain.map(pos), closed));
+      }
+    }
+    out.set(owner, lines);
+  }
   return out;
+}
+
+/** Linienzug nach rechts (ins Gebiet) versetzen, mit Gehrung an den Ecken. */
+function insetLine(p: Point[], closed: boolean): BorderLine {
+  const n = p.length;
+  const normal = (a: Point, b: Point) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    return { x: -dy / len, y: dx / len };
+  };
+  const pts: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const prev = closed ? p[(i - 1 + n) % n] : p[Math.max(0, i - 1)];
+    const next = closed ? p[(i + 1) % n] : p[Math.min(n - 1, i + 1)];
+    const n1 = i > 0 || closed ? normal(prev, p[i]) : normal(p[i], next);
+    const n2 = i < n - 1 || closed ? normal(p[i], next) : n1;
+    let mx = n1.x + n2.x;
+    let my = n1.y + n2.y;
+    const ml = Math.hypot(mx, my);
+    if (ml < 1e-6) {
+      mx = n1.x;
+      my = n1.y;
+    } else {
+      mx /= ml;
+      my /= ml;
+    }
+    const scale = BORDER_INSET / Math.max(0.35, mx * n1.x + my * n1.y);
+    pts.push(p[i].x + mx * scale, p[i].y + my * scale);
+  }
+  return { pts, closed };
 }

@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_farm": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 164,
+    "y": 425,
+    "w": 384,
+    "h": 247
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_farm.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 768,
+   "h": 768
+  },
+  "scale": "4"
+ }
+}

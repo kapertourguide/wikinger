@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_ironmine": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 512
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7812
+   },
+   "opaque": {
+    "x": 183,
+    "y": 324,
+    "w": 170,
+    "h": 142
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_ironmine.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 512
+  },
+  "scale": "4"
+ }
+}

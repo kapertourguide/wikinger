@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_sawmill": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 576
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 576
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 171,
+    "y": 320,
+    "w": 218,
+    "h": 198
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_sawmill.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 576
+  },
+  "scale": "4"
+ }
+}

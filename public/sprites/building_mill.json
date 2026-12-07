@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_mill": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 576
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 512,
+    "h": 576
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 217,
+    "y": 348,
+    "w": 141,
+    "h": 162
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_mill.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 576
+  },
+  "scale": "4"
+ }
+}

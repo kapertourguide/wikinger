@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_saw": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 64,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 6,
+    "y": 38,
+    "w": 49,
+    "h": 19
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_saw.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 64,
+   "h": 64
+  },
+  "scale": "4"
+ }
+}

@@ -129,6 +129,70 @@ describe("Meilenstein Phase 2", () => {
     // Bretter landen im Langhaus
     expect(world.hq.stock.board).toBeGreaterThan(14 - 4);
   });
+
+  it("Arbeiter gehen über die Flagge hinaus und laufen um Bäume, Felsen und Gebäude herum", () => {
+    const world = new World(testMap());
+    const hq = world.placeHQ(8, 10);
+    world.debugClaimAll();
+    world.buildRoad(hq.flag, 14, 10);
+    world.buildRoad(world.flagIdAt(14, 10), 19, 10);
+    const woodcutter = world.placeBuilding("woodcutter", 24, 10, true)!;
+    expect(world.buildRoad(world.flagIdAt(19, 10), 25, 10)).not.toBeNull();
+    // Hindernisse zwischen Holzfäller und Wald: eine Felsreihe und ein Gebäude
+    for (let x = 23; x <= 27; x++) world.map.objects[world.map.index(x, 8)] = MapObject.Rock;
+    world.placeBuilding("well", 22, 6, true);
+
+    const flag = world.flags.get(woodcutter.flag)!;
+    const outs: { x: number; y: number }[][] = [];
+    const backs: { x: number; y: number }[][] = [];
+    const seen = new Map<number, string>();
+    for (let i = 0; i < (8 * 60 * 1000) / 50 && (outs.length < 3 || backs.length < 3); i++) {
+      world.tick();
+      for (const s of world.settlers.values()) {
+        if (s.job !== "woodcutter" || seen.get(s.id) === s.state) continue;
+        seen.set(s.id, s.state);
+        if (s.state === "to-target") outs.push(s.path.map((p) => ({ ...p })));
+        if (s.state === "to-home") backs.push(s.path.map((p) => ({ ...p })));
+      }
+    }
+    expect(outs.length).toBeGreaterThan(0);
+    expect(backs.length).toBeGreaterThan(0);
+    // Belegt ist nur die Feldmitte eines Baums, Felsens oder Gebäudes; Feldecken dazwischen sind erlaubt
+    const blocked = (p: { x: number; y: number }) => {
+      if (p.x % 1 !== 0.5 || p.y % 1 !== 0.5) return false;
+      const x = Math.floor(p.x);
+      const y = Math.floor(p.y);
+      const o = world.map.getObject(x, y);
+      return o === MapObject.Tree || o === MapObject.Rock || world.buildingIdAt(x, y) >= 0;
+    };
+    for (const path of outs) {
+      // zuerst zur Flagge, dann nur über freie Felder; nur das Ziel (der Baum) ist belegt
+      expect(path[0]).toEqual({ x: flag.x + 0.5, y: flag.y + 0.5 });
+      expect(path.slice(0, -1).some(blocked)).toBe(false);
+    }
+    for (const path of backs) {
+      // über die Flagge ins Haus
+      expect(path[path.length - 2]).toEqual({ x: flag.x + 0.5, y: flag.y + 0.5 });
+      expect(path[path.length - 1]).toEqual({ x: woodcutter.x + 0.5, y: woodcutter.y + 0.5 });
+      expect(path.slice(0, -1).some(blocked)).toBe(false);
+    }
+  });
+
+  it("zu Fuß geht es auf den Kanten zwischen Bäumen auch mitten in den Wald", () => {
+    const world = new World(testMap()); // Wäldchen x 26–31, y 4–9, alle Felder mit Baum
+    const walk = (world as unknown as { walkPath(a: { x: number; y: number }, b: { x: number; y: number }): { x: number; y: number }[] }).walkPath.bind(world);
+    const goal = { x: 29.5, y: 7.95 }; // Arbeitsplatz am Baum (29,7), tief im Wald
+    const path = walk({ x: 20.5, y: 6.5 }, goal);
+    expect(path.length).toBeGreaterThan(3);
+    expect(path[path.length - 1]).toEqual(goal);
+    // Unterwegs keine Baummitte betreten: im Wald nur Feldecken (ganze Zahlen)
+    for (const p of path.slice(0, -1)) {
+      const isCenter = p.x % 1 === 0.5 && p.y % 1 === 0.5;
+      if (isCenter) expect(world.map.getObject(Math.floor(p.x), Math.floor(p.y))).toBe(MapObject.None);
+    }
+    // Ohne Kanten-Wege wäre der Baum nicht erreichbar gewesen: die Feldecken werden wirklich genutzt
+    expect(path.some((p) => p.x % 1 === 0 && p.y % 1 === 0 && p.x >= 26 && p.x <= 32)).toBe(true);
+  });
 });
 
 /**

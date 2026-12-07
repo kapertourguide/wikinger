@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 .DS_Store
+sprites/preview/
+sprites/varianten_out/

@@ -1,0 +1,18 @@
+"""Bauernhof B – Bauernhaus, Kornspeicher auf Pfählen und Zaun"""
+from _palette import *
+from _parts import *
+
+PRESET = "large"
+
+
+def build(s, anim, t):
+    hut(s, -0.5, 0.45, 0.9, 0.56, 0.28, THATCH, 0.3)
+    for px in (-0.06, 0.18):
+        for py in (-0.18, 0.04):
+            s.cylinder((px, py, 0), (px, py, 0.14), 0.025, BEAM, seg=6)
+            s.blob(px, py, 0.14, 0.045, 0.045, 0.02, STONE, seg=6, rings=3)
+    with s.at(0.06, -0.07, 0.16):
+        hut(s, 0, 0, 0.3, 0.26, 0.16, THATCH, 0.16, socket=None, walls=PLANKS, door=False)
+    fence(s, [(-1.1, -0.35), (-0.3, -0.35), (-0.3, -0.1)], h=0.08)
+    sack(s, 0.3, 0.2)
+    sack(s, 0.36, 0.12)

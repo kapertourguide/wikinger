@@ -1,0 +1,142 @@
+{
+ "frames": {
+  "construction_large_stage_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 242,
+    "y": 485,
+    "w": 297,
+    "h": 196
+   }
+  },
+  "construction_large_stage_01": {
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 242,
+    "y": 488,
+    "w": 297,
+    "h": 191
+   }
+  },
+  "construction_large_stage_02": {
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 242,
+    "y": 439,
+    "w": 322,
+    "h": 238
+   }
+  },
+  "construction_large_stage_03": {
+   "frame": {
+    "x": 2304,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 768
+   },
+   "sourceSize": {
+    "w": 768,
+    "h": 768
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 242,
+    "y": 408,
+    "w": 322,
+    "h": 242
+   }
+  }
+ },
+ "animations": {
+  "stage": [
+   "construction_large_stage_00",
+   "construction_large_stage_01",
+   "construction_large_stage_02",
+   "construction_large_stage_03"
+  ]
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "construction_large.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 3072,
+   "h": 768
+  },
+  "scale": "4"
+ }
+}

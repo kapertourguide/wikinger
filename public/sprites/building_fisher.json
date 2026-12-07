@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_fisher": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7857
+   },
+   "opaque": {
+    "x": 134,
+    "y": 251,
+    "w": 152,
+    "h": 155
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_fisher.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 448
+  },
+  "scale": "4"
+ }
+}
