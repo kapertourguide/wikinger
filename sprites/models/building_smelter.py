@@ -3,6 +3,8 @@ from _palette import *
 from _parts import *
 
 PRESET = "medium"
+ICON = True
+SMOKE = [(0.0, 0.04, 0.64)]  # Schornstein oben (Feldeinheiten): hier steigt im Spiel Rauch auf
 
 
 def build(s, anim, t):

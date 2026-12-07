@@ -755,3 +755,108 @@ body.debug #info {
     max-height: calc(34vh - 34px);
   }
 }
+
+/* ------------------------------------------------------------------ Icons (Waren, Gebäude) */
+
+#stock .stock-grid {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  justify-content: start;
+  gap: 2px 12px;
+  margin: 2px 0 4px;
+}
+
+#stock .stock-tile {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 48px;
+}
+
+#stock .stock-tile img {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+#stock .stock-heading {
+  font-size: 11px;
+  color: #c9bba0;
+  margin-top: 2px;
+}
+
+#info-actions:has(button.build) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#info-actions button.build {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px 5px;
+  min-height: 0;
+  text-align: center;
+}
+
+#info-actions button.build > img.icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
+}
+
+.build-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  width: 100%;
+}
+
+.build-name {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.build-cost {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #d9c9a8;
+}
+
+.build-cost span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.build-cost img.icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Knöpfe ohne Bild (Flagge, Straße …) über die ganze Breite des Rasters */
+#info-actions:has(button.build) > button:not(.build) {
+  grid-column: 1 / -1;
+}
+
+.eco-ware img.icon {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* Infofeld endet über der Lageranzeige (beide links), damit nichts durchscheint */
+@media (min-width: 701px) {
+  #info {
+    max-height: calc(100vh - 210px);
+  }
+}

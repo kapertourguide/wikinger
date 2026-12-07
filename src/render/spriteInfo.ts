@@ -9,9 +9,11 @@ export interface SpriteInfo {
   top(key: string): number;
   /** Bildnamen einer Animation, z. B. animation("building_mill_sails", "spin"). */
   animation(sheet: string, name: string): string[] | null;
+  /** Rauchpunkte eines Spritesheets (Versatz vom Fußpunkt in Weltpixeln), z. B. Schornsteine. */
+  smoke(sheet: string): [number, number][] | null;
 }
 
-const NONE: SpriteInfo = { has: () => false, top: () => 0, animation: () => null };
+const NONE: SpriteInfo = { has: () => false, top: () => 0, animation: () => null, smoke: () => null };
 
 export let spriteInfo: SpriteInfo = NONE;
 

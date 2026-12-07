@@ -1,3 +1,4 @@
+import { iconImg, wareIcon } from "./icons";
 import { BUILDINGS, DEFAULT_DISTRIBUTION, MATERIAL_TYPES, STOCK_NAMES, WARE_PRIORITY, WARE_TYPES, stockTarget, type WareType } from "../core/world/defs";
 import type { World } from "../core/world/World";
 
@@ -78,7 +79,11 @@ export class EconomyWindow {
     const total = w.totalStock();
     for (const t of WARE_TYPES) {
       const tr = el("tr");
-      tr.append(el("td", "", STOCK_NAMES[t]), el("td", "num", String(total[t])));
+      const name = el("td", "eco-ware");
+      const img = iconImg(wareIcon(t), 22, STOCK_NAMES[t]);
+      if (img) name.append(img);
+      name.append(STOCK_NAMES[t]);
+      tr.append(name, el("td", "num", String(total[t])));
       if (stores.length > 1) for (const s of stores) tr.append(el("td", "num", String(s.stock[t])));
       const reached = !w.isWanted(t);
       tr.append(el("td", `num ${reached ? "eco-reached" : ""}`, `${stockTarget(t)}${reached ? " ✓" : ""}`));

@@ -15,7 +15,8 @@ import {
 } from "../core/world/defs";
 import { World, type Building, type Flag, type Segment, type SettlerState } from "../core/world/World";
 import type { TileHighlight } from "../render/TileHighlight";
-import type { Hud, PanelAction, PanelContent } from "../ui/Hud";
+import type { Hud, PanelAction, PanelContent, StockItem } from "../ui/Hud";
+import { buildingIcon, wareIcon } from "../ui/icons";
 import { buildingDebug, flagDebug, globalDebug, roadDebug, tileDebug } from "./debugPanels";
 
 /** Straßenbau: `pending` ist das angetippte Ziel, das noch bestätigt werden muss (Touch). */
@@ -225,16 +226,24 @@ export class GameController {
   private showStock(): void {
     const stores = this.world.warehouses().length;
     const land = `Gebiet ${Math.round(this.world.landShare(0) * 100)} %`;
-    this.hud.showStock(`${stores > 1 ? `Lager (${stores})` : "Langhaus"} · ${land}`, this.stockRows(this.world.totalStock()));
+    this.hud.showStock(`${stores > 1 ? `Lager (${stores})` : "Langhaus"} · ${land}`, this.stockGroups(this.world.totalStock()));
   }
 
+  /** Bestand als Textzeilen (Infofeld von Langhaus und Lagerhaus). */
   private stockRows(stock: Record<StockType, number>): [string, string][] {
-    // Bretter und Steine immer zeigen, sonst nur, was da ist
     const wares = MATERIAL_TYPES.filter((t) => t === "board" || t === "stone" || stock[t] > 0);
     const tools = TOOL_TYPES.filter((t) => stock[t] > 0);
     const rows: [string, string][] = wares.map((t) => [STOCK_NAMES[t], String(stock[t])]);
     if (tools.length) rows.push(["Werkzeug", tools.map((t) => `${stock[t]} ${STOCK_NAMES[t]}`).join(", ")]);
     return rows;
+  }
+
+  private stockGroups(stock: Record<StockType, number>): { heading?: string; items: StockItem[] }[] {
+    // Bretter und Steine immer zeigen, sonst nur, was da ist
+    const item = (t: StockType): StockItem => ({ icon: wareIcon(t), name: STOCK_NAMES[t], count: stock[t] });
+    const wares = MATERIAL_TYPES.filter((t) => t === "board" || t === "stone" || stock[t] > 0).map(item);
+    const tools = TOOL_TYPES.filter((t) => stock[t] > 0).map(item);
+    return [{ items: wares }, { heading: "Werkzeug", items: tools }];
   }
 
   private flagForTile(t: Point): Flag | null {
@@ -562,6 +571,9 @@ export class GameController {
         .join(", ");
       actions.push({
         label: `${def.name} (${cost})`,
+        icon: buildingIcon(type),
+        name: def.name,
+        cost: Object.entries(def.cost).map(([k, n]) => [k, n ?? 0, STOCK_NAMES[k as StockType]] as [string, number, string]),
         onClick: this.act(() => {
           const b = w.placeBuilding(type, t.x, t.y);
           if (b && !w.isConnected(b)) {

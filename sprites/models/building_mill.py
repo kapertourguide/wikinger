@@ -3,6 +3,7 @@ from _palette import *
 from _parts import *
 
 PRESET = "medium"
+ICON = True
 
 
 def build(s, anim, t):
@@ -12,3 +13,10 @@ def build(s, anim, t):
     window_x(s, 0.2, 0.04, 0.3)
     sack(s, 0.33, -0.12)
     sack(s, 0.3, -0.21)
+
+
+def build_icon(s, anim, t):
+    """Icon: Turm mit Flügeln (im Spiel sind die Flügel ein eigenes, drehendes Sprite)."""
+    import importlib
+    build(s, anim, t)
+    importlib.import_module("building_mill_sails").build(s, "spin", 0.0)

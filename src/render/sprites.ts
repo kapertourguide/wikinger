@@ -14,13 +14,14 @@ interface FrameData {
 interface SheetData {
   frames: Record<string, FrameData>;
   animations?: Record<string, string[]>;
-  meta?: { scale?: string };
+  meta?: { scale?: string; smoke?: [number, number][] };
 }
 
 class SpriteLibrary implements SpriteInfo {
   private readonly textures = new Map<string, Texture>();
   private readonly tops = new Map<string, number>();
   private readonly anims = new Map<string, string[]>();
+  private readonly smokes = new Map<string, [number, number][]>();
 
   has(key: string): boolean {
     return this.textures.has(key);
@@ -32,6 +33,10 @@ class SpriteLibrary implements SpriteInfo {
 
   animation(sheet: string, name: string): string[] | null {
     return this.anims.get(`${sheet}:${name}`) ?? null;
+  }
+
+  smoke(sheet: string): [number, number][] | null {
+    return this.smokes.get(sheet) ?? null;
   }
 
   texture(key: string): Texture | null {
@@ -94,6 +99,7 @@ class SpriteLibrary implements SpriteInfo {
       }
     }
     for (const [anim, keys] of Object.entries(data.animations ?? {})) this.anims.set(`${name}:${anim}`, keys);
+    if (data.meta?.smoke?.length) this.smokes.set(name, data.meta.smoke);
   }
 }
 

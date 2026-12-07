@@ -77,7 +77,7 @@ PRESETS = {
     "large": {"w": 384, "h": 384, "anchor_y": 72},
     "mine": {"w": 256, "h": 256, "anchor_y": 56},
     "flag": {"w": 96, "h": 112, "anchor_y": 30},
-    "settler": {"w": 64, "h": 80, "anchor_y": 12, "dirs": "6"},
+    "settler": {"w": 96, "h": 88, "anchor_y": 12, "dirs": "6"},
     "ware": {"w": 32, "h": 32, "anchor_y": 6},
     "icon": {"w": 128, "h": 128, "fit": True},
 }

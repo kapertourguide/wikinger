@@ -1,5 +1,6 @@
 import { TERRITORY } from "../core/world/defs";
 import type { World } from "../core/world/World";
+import { iconImg } from "./icons";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export interface PanelAction {
@@ -7,6 +8,17 @@ export interface PanelAction {
   onClick: () => void;
   enabled?: boolean;
   danger?: boolean;
+  /** Bau-Knopf mit Bild: Icon-Schlüssel, Name und Kosten (Ware → Anzahl). Ohne Icon bleibt es bei label. */
+  icon?: string;
+  name?: string;
+  cost?: [ware: string, count: number, name: string][];
+}
+
+/** Eine Ware in der Lageranzeige. */
+export interface StockItem {
+  icon: string;
+  name: string;
+  count: number;
 }
 
 export interface PanelContent {
@@ -95,16 +107,50 @@ export class Hud {
 
   private handlers: (() => void)[] = [];
 
-  /** Lageranzeige; auf dem Handy eingeklappt, Antippen des Titels klappt sie auf und zu. */
-  showStock(title: string, rows: [string, string][]): void {
+  private lastStockKey = "";
+
+  /** Lageranzeige als Kacheln (Icon + Anzahl, Name beim Darüberfahren); auf dem Handy eingeklappt, Antippen des Titels klappt sie auf und zu. */
+  showStock(title: string, groups: { heading?: string; items: StockItem[] }[]): void {
+    const key = JSON.stringify([title, groups, this.stockCollapsed]);
+    if (key === this.lastStockKey) return;
+    this.lastStockKey = key;
     const titleEl = document.createElement("div");
     titleEl.className = "title";
     titleEl.textContent = `${title} ${this.stockCollapsed ? "▸" : "▾"}`;
     titleEl.addEventListener("click", () => {
       this.stockCollapsed = !this.stockCollapsed;
-      this.showStock(title, rows);
+      this.showStock(title, groups);
     });
-    this.stock.replaceChildren(titleEl, ...(this.stockCollapsed ? [] : rows.map(([k, v]) => row(k, v))));
+    const parts: HTMLElement[] = [titleEl];
+    if (!this.stockCollapsed) {
+      for (const g of groups) {
+        if (!g.items.length) continue;
+        if (g.heading) {
+          const h = document.createElement("div");
+          h.className = "stock-heading";
+          h.textContent = g.heading;
+          parts.push(h);
+        }
+        const grid = document.createElement("div");
+        grid.className = "stock-grid";
+        for (const it of g.items) {
+          const img = iconImg(it.icon, 26, it.name);
+          if (!img) {
+            parts.push(row(it.name, String(it.count)));
+            continue;
+          }
+          const tile = document.createElement("div");
+          tile.className = "stock-tile";
+          tile.title = it.name;
+          const n = document.createElement("span");
+          n.textContent = String(it.count);
+          tile.append(img, n);
+          grid.append(tile);
+        }
+        if (grid.childElementCount) parts.push(grid);
+      }
+    }
+    this.stock.replaceChildren(...parts);
   }
 
   showStats(text: string): void {
@@ -162,7 +208,31 @@ export class Hud {
 
 function button(a: PanelAction): HTMLButtonElement {
   const btn = document.createElement("button");
-  btn.textContent = a.label;
+  const img = a.icon ? iconImg(a.icon, 48, a.name ?? a.label) : null;
+  if (img) {
+    // Bau-Knopf: Bild, Name, Kosten als kleine Waren-Icons
+    btn.className = "build";
+    const text = document.createElement("span");
+    text.className = "build-text";
+    const name = document.createElement("span");
+    name.className = "build-name";
+    name.textContent = a.name ?? a.label;
+    const cost = document.createElement("span");
+    cost.className = "build-cost";
+    for (const [ware, n, wareName] of a.cost ?? []) {
+      const c = document.createElement("span");
+      c.title = wareName;
+      const ci = iconImg(`ware_${ware}_icon`, 18, wareName);
+      if (ci) c.append(String(n), ci);
+      else c.textContent = `${n} ${wareName}`;
+      cost.append(c);
+    }
+    text.append(name, cost);
+    btn.append(img, text);
+    btn.title = a.label;
+  } else {
+    btn.textContent = a.label;
+  }
   btn.disabled = a.enabled === false;
   if (a.danger) btn.className = "danger";
   return btn;

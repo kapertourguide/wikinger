@@ -41,7 +41,7 @@ PRESETS = {
     "large": {"w": 384, "h": 384, "anchor_y": 72},
     "mine": {"w": 256, "h": 256, "anchor_y": 56},
     "flag": {"w": 96, "h": 112, "anchor_y": 30},
-    "settler": {"w": 64, "h": 80, "anchor_y": 12},
+    "settler": {"w": 96, "h": 88, "anchor_y": 12},
     "ware": {"w": 32, "h": 32, "anchor_y": 6},
     "icon": {"w": 128, "h": 128, "fit": True},
 }
@@ -58,6 +58,13 @@ def canvas(preset):
     k = RES / 2
     w, h = int(round(preset["w"] * k)), int(round(preset["h"] * k))
     return w, h, preset.get("anchor_y", preset["h"] / 2) * k
+
+
+def screen_offset(p):
+    """Punkt (Feldeinheiten, Feldmitte = Ursprung) → Versatz im Spiel in logischen Pixeln vom Fußpunkt (x nach rechts, y nach unten)."""
+    p = np.asarray(p, dtype=float)
+    k = TILE_W / math.sqrt(2)
+    return [round(float(p @ RIGHT) * k, 1), round(-float(p @ UP) * k, 1)]
 
 
 def facing_angle(vec):

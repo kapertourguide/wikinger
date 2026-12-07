@@ -25,6 +25,10 @@ export interface SpritePart {
   tint?: number;
   /** Größe (Bäume und Felsen variieren je Feld). */
   scale?: number;
+  /** Drehung um den Fußpunkt in Bogenmaß (fallender Baum). */
+  rotation?: number;
+  /** Deckkraft (verblassender Baumstumpf). */
+  alpha?: number;
 }
 
 export interface Drawable {
@@ -191,6 +195,28 @@ function boxCmds(p: Point, s: HouseStyle, wallH: number, withRoof: boolean): Dra
   return cmds;
 }
 
+/**
+ * Rauchwölkchen über einem Schornstein (x, y): steigen auf, werden größer, treiben nach rechts und verblassen.
+ * Ohne Zustand, nur aus der Zeit berechnet; seed versetzt die Wölkchen je Gebäude.
+ */
+function smokeCmds(x: number, y: number, time: number, seed: number): DrawCmd[] {
+  const out: DrawCmd[] = [];
+  const n = 6;
+  for (let k = 0; k < n; k++) {
+    const ph = (time / 2600 + k / n + seed * 0.37) % 1;
+    const rise = ph * 30;
+    out.push({
+      t: "circle",
+      x: x + ph * 9 + Math.sin(ph * 6 + k) * 1.5,
+      y: y - 1 - rise,
+      r: 1.6 + ph * 4.5,
+      fill: ph < 0.15 ? 0x6e6a66 : 0xd8d6d2,
+      alpha: 0.42 * (1 - ph) * Math.min(1, ph * 6),
+    });
+  }
+  return out;
+}
+
 /** Name des Baustellen-Sprites je Gebäudegröße. */
 const CONSTRUCTION_SPRITE: Partial<Record<BuildSize, string>> = {
   [BuildSize.Small]: "construction_small",
@@ -218,6 +244,9 @@ export function buildingShape(world: World, b: Building): Drawable {
       cmds = boxCmds(p, style, style.wall, true);
       roofTop = p.y - style.wall - style.roof;
     }
+    // Rauch aus dem Schornstein, solange gearbeitet wird
+    const smoke = useSprite && !b.paused && b.worker !== null ? spriteInfo.smoke(key) : null;
+    if (smoke) for (const [dx, dy] of smoke) cmds.push(...smokeCmds(p.x + dx, p.y + dy, world.time, b.id));
     if (b.type === "mill") {
       const frame = animFrame("building_mill_sails", "spin", b.paused ? 0 : world.time, 70);
       if (frame) {
@@ -345,7 +374,7 @@ const SETTLER_DIRS: [string, number, number][] = [
 /** Zuletzt gelaufene Richtung je Siedler, damit Stehende nicht in eine Standardrichtung springen. */
 const lastDir = new Map<number, string>();
 
-function settlerDir(dx: number, dy: number): string {
+export function settlerDir(dx: number, dy: number): string {
   // Spielzeile +y entspricht Blender −Y
   const bx = dx;
   const by = -dy;
@@ -382,9 +411,17 @@ export function settlerShape(world: World, s: Settler, alpha: number): Drawable 
       dir = settlerDir(s.x - s.px, s.y - s.py);
       lastDir.set(s.id, dir);
     }
-    const anim = s.carrying ? "carry" : "walk";
+    // Beim Arbeiten zum Ziel schauen: Baum, Felsen, Feld … oder die Baustelle
+    const workFrames = working ? spriteInfo.animation(sheet, `work_${dir}`) : null;
+    if (working && workFrames) {
+      const b = s.building !== null ? world.buildings.get(s.building) : undefined;
+      const tx = s.target ? s.target.x + 0.5 : b ? b.x + 0.5 : x;
+      const ty = s.target ? s.target.y + 0.5 : b ? b.y + 0.5 : y;
+      if (Math.hypot(tx - x, ty - y) > 0.05) dir = settlerDir(tx - x, ty - y);
+    }
+    const anim = working && workFrames ? "work" : s.carrying ? "carry" : "walk";
     const frames = spriteInfo.animation(sheet, `${anim}_${dir}`) ?? spriteInfo.animation(sheet, `walk_${dir}`)!;
-    const idx = moving ? Math.floor((world.time + s.id * 53) / 90) % frames.length : 0;
+    const idx = moving || anim === "work" ? Math.floor((world.time + s.id * 53) / 90) % frames.length : 0;
     const key = frames[idx];
     const sprites: SpritePart[] = [{ key, x: p.x, y: p.y }];
     const cloth = spriteInfo.animation(sheet, `${anim}_${dir}_player`);
@@ -392,7 +429,8 @@ export function settlerShape(world: World, s: Settler, alpha: number): Drawable 
     const cmds: DrawCmd[] = [];
     // Last über dem Kopf, auf den erhobenen Händen
     if (s.carrying) warePart(p.x, p.y - spriteInfo.top(key) + 3, s.carrying, sprites, cmds);
-    if (working) {
+    if (working && anim !== "work") {
+      // Figur ohne eigene Arbeitsbewegung: kleines Werkzeug schwingt
       const a = Math.sin(world.time / 90) * 0.8;
       cmds.push({ t: "line", pts: [p.x + 3, p.y - 9, p.x + 3 + Math.cos(a) * 7, p.y - 9 - Math.sin(a) * 7], width: 1.5, color: 0x2a2018 });
     }

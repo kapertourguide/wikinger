@@ -3,6 +3,7 @@ from _palette import *
 from _parts import *
 
 PRESET = "mine"
+ICON = True
 
 def mound(s):
     """Felshügel, in dem der Stollen liegt."""

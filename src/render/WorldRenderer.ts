@@ -5,6 +5,7 @@ import { BuildSize, MapObject } from "../core/types";
 import type { World } from "../core/world/World";
 import { drawCommands } from "./drawCommands";
 import { isStandingObject, objectSprite } from "./objectShapes";
+import { animFrame } from "./spriteInfo";
 import { sprites } from "./sprites";
 import type { ViewRect } from "./TerrainRenderer";
 import {
@@ -15,6 +16,7 @@ import {
   groundPoint,
   playerColor,
   roadShapes,
+  settlerDir,
   settlerShape,
   type Drawable,
 } from "./worldShapes";
@@ -25,6 +27,11 @@ import {
  * - Bauplatz-Markierungen (auf Wunsch)
  * - Gebäude, Flaggen, Waren und Siedler (jedes Bild neu, nach Tiefe sortiert)
  */
+/** Wie lange ein Baumstumpf nach dem Fällen sichtbar bleibt. */
+const STUMP_MS = 60_000;
+/** Dauer des Umfallens am Ende des Fällens. */
+const FALL_MS = 900;
+
 export class WorldRenderer {
   /** Gehört unter die Bäume: Straßen und Bauplätze. */
   readonly groundView = new Container();
@@ -36,6 +43,10 @@ export class WorldRenderer {
   private readonly spots = new Graphics();
   /** Wiederverwendete Zeichenflächen und Sprites für Gebäude, Flaggen und Siedler. */
   private readonly gfxPool: Graphics[] = [];
+  /** Letzter Zustand je Holzfäller, um gefällte Bäume zu bemerken. */
+  private readonly prevWork = new Map<number, { state: string; target: number | null }>();
+  /** Baumstümpfe (nur Darstellung): Feld → Zeitpunkt des Fällens. */
+  private readonly stumps = new Map<number, number>();
   private readonly spritePool: Sprite[] = [];
   private spotsTimer = 0;
   private lastSpotsView = "";
@@ -87,9 +98,73 @@ export class WorldRenderer {
       }
       if (inView(s.x, s.y)) items.push(settlerShape(world, s, alpha));
     }
+    this.trackFelling(world);
     this.collectObjects(world, view, items);
+    this.collectLife(world, view, items);
     items.sort((a, b) => a.depth - b.depth);
     this.drawItems(items);
+  }
+
+  /** Holzfäller beobachten: Wer gerade fertig gefällt hat, hinterlässt einen Baumstumpf. */
+  private trackFelling(world: World): void {
+    const m = world.map;
+    for (const s of world.settlers.values()) {
+      if (s.job !== "woodcutter") continue;
+      const prev = this.prevWork.get(s.id);
+      if (prev && prev.state === "gathering" && s.state !== "gathering" && prev.target !== null) {
+        const x = prev.target % m.width;
+        const y = (prev.target - x) / m.width;
+        if (m.getObject(x, y) === MapObject.None) this.stumps.set(prev.target, world.time);
+      }
+      this.prevWork.set(s.id, { state: s.state, target: s.target ? s.target.y * m.width + s.target.x : null });
+    }
+    if (this.prevWork.size > world.settlers.size * 2 + 50) {
+      for (const id of [...this.prevWork.keys()]) if (!world.settlers.has(id)) this.prevWork.delete(id);
+    }
+    for (const [i, t] of this.stumps) {
+      const x = i % m.width;
+      const y = (i - x) / m.width;
+      if (world.time - t > STUMP_MS || world.time < t || m.getObject(x, y) !== MapObject.None) this.stumps.delete(i);
+    }
+  }
+
+  /**
+   * Leben auf der Karte (nur Darstellung): Baumstümpfe nach dem Fällen und Wild, auf das ein Jäger gerade zielt.
+   */
+  private collectLife(world: World, view: ViewRect, items: Drawable[]): void {
+    const m = world.map;
+    const visible = (x: number, y: number) => x > view.minX - 80 && x < view.maxX + 80 && y > view.minY - 20 && y - 120 < view.maxY;
+    if (sprites.texture("stump")) {
+      for (const [i, t] of this.stumps) {
+        const c = i % m.width;
+        const r = (i - c) / m.width;
+        const p = tileCenter(m, c, r);
+        if (!visible(p.x, p.y)) continue;
+        const age = world.time - t;
+        const alpha = Math.min(1, (STUMP_MS - age) / 10_000);
+        items.push({ depth: c + r + 1, cmds: [], sprites: [{ key: "stump", x: p.x, y: p.y, alpha }] });
+      }
+    }
+    for (const s of world.settlers.values()) {
+      if (s.job !== "hunter" || s.state !== "gathering" || !s.target) continue;
+      const b = s.building !== null ? world.buildings.get(s.building) : undefined;
+      const f = b ? world.flags.get(b.flag) : undefined;
+      if (!f) continue;
+      // Hirsch etwas hinter dem Ziel, vom Jäger abgewandt
+      let dx = s.target.x - f.x;
+      let dy = s.target.y - f.y;
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len;
+      dy /= len;
+      const gx = Math.min(m.width - 1, Math.max(0, s.target.x + 0.5 + dx * 1.6));
+      const gy = Math.min(m.height - 1, Math.max(0, s.target.y + 0.5 + dy * 1.6));
+      const p = tileCenter(m, Math.floor(gx), Math.floor(gy));
+      const px = p.x + (gx % 1 - 0.5 - (gy % 1 - 0.5)) * 32;
+      const py = p.y + (gx % 1 - 0.5 + (gy % 1 - 0.5)) * 16;
+      if (!visible(px, py)) continue;
+      const frame = animFrame("deer", `graze_${settlerDir(dx, dy)}`, world.time + s.id * 97, 160);
+      if (frame) items.push({ depth: gx + gy + 0.02, cmds: [], sprites: [{ key: frame, x: px, y: py }] });
+    }
   }
 
   /**
@@ -109,6 +184,13 @@ export class WorldRenderer {
     const c1 = Math.min(m.width - 1, Math.ceil(Math.max(...pts.map((p) => p.x))) + 1);
     const r0 = Math.max(0, Math.floor(Math.min(...pts.map((p) => p.y))) - 1);
     const r1 = Math.min(m.height - 1, Math.ceil(Math.max(...pts.map((p) => p.y))) + 1);
+    // Bäume, an denen gerade das Fällen endet (letzte 0,9 s)
+    const felling = new Map<number, { k: number; side: number }>();
+    for (const s of world.settlers.values()) {
+      if (s.job !== "woodcutter" || s.state !== "gathering" || !s.target || s.timer > FALL_MS) continue;
+      const side = s.x - s.y < s.target.x - s.target.y ? 1 : -1; // vom Holzfäller weg (im Bild links/rechts)
+      felling.set(s.target.y * m.width + s.target.x, { k: 1 - Math.max(0, s.timer) / FALL_MS, side });
+    }
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
         const obj = m.getObject(c, r);
@@ -117,7 +199,10 @@ export class WorldRenderer {
         if (p.x < view.minX - 70 || p.x > view.maxX + 70 || p.y < view.minY - 20 || p.y - 140 > view.maxY) continue;
         const os = objectSprite(obj, p.x, p.y, c, r, m.seed, obj === MapObject.Rock ? world.stonesLeft(c, r) : undefined);
         if (!os) continue;
-        items.push({ depth: c + r + 1, cmds: [], sprites: [{ key: os.key, x: os.x, y: os.y, scale: os.scale }] });
+        // Baum, der gerade gefällt wird: kippt am Ende vom Holzfäller weg (beschleunigt)
+        const fall = obj === MapObject.Tree ? felling.get(r * m.width + c) : undefined;
+        const rotation = fall ? fall.side * 1.45 * fall.k * fall.k : 0;
+        items.push({ depth: c + r + 1, cmds: [], sprites: [{ key: os.key, x: os.x, y: os.y, scale: os.scale, rotation }] });
       }
     }
   }
@@ -146,6 +231,8 @@ export class WorldRenderer {
           spr.position.set(part.x, part.y);
           spr.tint = part.tint ?? 0xffffff;
           spr.scale.set(part.scale ?? 1);
+          spr.rotation = part.rotation ?? 0;
+          spr.alpha = part.alpha ?? 1;
           this.entityView.addChild(spr);
           g = null;
         }

@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "stump": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 448
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8214
+   },
+   "opaque": {
+    "x": 175,
+    "y": 351,
+    "w": 38,
+    "h": 33
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "stump.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 448
+  },
+  "scale": "4"
+ }
+}

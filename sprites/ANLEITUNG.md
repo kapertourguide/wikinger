@@ -59,7 +59,7 @@ skaliert sie. Das Blender-Skript rendert weiter in 2× – beides funktioniert, 
 | `large` | 384 × 384 | große Gebäude | Feld + 3 Felder dahinter |
 | `mine` | 256 × 256 | Minen am Berg | |
 | `flag` | 64 × 96 | Flagge | Mast ca. 0,6 hoch |
-| `settler` | 64 × 80 | Siedler | ca. 0,5 hoch, Kopf ca. 0,07 Radius |
+| `settler` | 96 × 88 | Siedler (breit genug für Werkzeug beim Arbeiten) | ca. 0,5 hoch, Kopf ca. 0,07 Radius |
 | `ware` | 32 × 32 | Waren an der Flagge / über dem Kopf | ca. 0,15 groß |
 | `icon` | 128 × 128 | füllt das Bild automatisch (`ICON = True`) | |
 | `texture` | 256 × 256 | Geländetextur von oben, 1 Feld | |
@@ -228,3 +228,14 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
   `settlerShape`: Richtung aus der Bewegung (Spielzeile +y = Blender −Y), letzte Richtung je Siedler gemerkt, Bild alle 90 ms (versetzt je id),
   stehend Bild 0; Ware auf den erhobenen Händen (`top` des Bilds). Eigenes Berufs-Sprite: `settler_<job>` mit `walk_<Richtung>` (sonst Träger).
   Die Sprite-Testseite lässt die Welt jetzt laufen (`?still` hält sie an): Träger und Arbeiter laufen, Baustellen werden beliefert.
+- 2026-12-07: **Berufsfiguren** `settler_woodcutter|stonemason|builder|leveler|forester|farmer|fisher|hunter` mit `walk`, `carry`, `work`
+  (je 8 Bilder × 6 Richtungen, 288 Bilder mit Kittel-Maske, ~25 s je Beruf). `_figure.figure(s, t, pose, tool, hat)`: Werkzeuge axe, pickaxe,
+  hammer, shovel, scythe, rod, bow; Hüte hood_red/green/blue, cap_grey/leather, straw, hat_green; Oberkörper neigbar beim Graben und Hacken.
+  Im Spiel: beim Arbeiten (`gathering`, `building`, `leveling`) `work`-Bilder, Blick zum Ziel (s.target, sonst zum Gebäude).
+  Settler-Leinwand auf 96 × 88 verbreitert (Werkzeug ragte sonst über den Rand). Rendern aller Berufe dauert länger als ein einzelner
+  Befehl darf (180 s): in Gruppen zu zwei bis drei Berufen rendern.
+- 2026-12-07: **Icons in der Oberfläche** (`src/ui/icons.ts`: `iconUrl`, `iconImg`, `wareIcon`, `buildingIcon`; URL = `sprites/<name>_icon.png`).
+  Lageranzeige als Kacheln (6 Spalten, Icon + Anzahl, Name als Tooltip), Wirtschaftsfenster mit Icon je Ware, Baumenü als Raster mit
+  Gebäudebild, Name und Kosten-Icons (`PanelAction.icon/name/cost`). Alle `building_*` haben `ICON = True`; ein Modell kann mit
+  `build_icon(s, anim, t)` eine eigene Icon-Fassung bauen (Mühle mit Flügeln). `ICON_ROTATE = 35` stellt lange, flache Icons schräg
+  (Werkzeuge, Baumstamm), damit sie die Kachel füllen.

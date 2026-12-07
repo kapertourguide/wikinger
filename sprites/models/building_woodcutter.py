@@ -2,6 +2,7 @@
 from _palette import BARK, BEAM, IRON, LOG_END, LOGS, PLANKS, STONE, THATCH
 
 PRESET = "small"
+ICON = True
 
 
 def build(s, anim, t):

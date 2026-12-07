@@ -3,6 +3,7 @@ from _palette import *
 from _parts import *
 
 PRESET = "medium"
+ICON = True
 
 
 def build(s, anim, t):

@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_outpost_icon": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "opaque": {
+    "x": 64,
+    "y": 14,
+    "w": 128,
+    "h": 228
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_outpost_icon.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 256,
+   "h": 256
+  },
+  "scale": "4"
+ }
+}

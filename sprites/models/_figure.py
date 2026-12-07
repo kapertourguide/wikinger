@@ -1,50 +1,183 @@
-"""Siedler-Figur (Wikinger), schaut nach −Y. Kittel in Material PLAYER: das Spiel färbt ihn in der Berufsfarbe."""
+"""
+Siedler-Figur (Wikinger), schaut nach −Y. Kittel in Material PLAYER: das Spiel färbt ihn in der Berufsfarbe.
+
+figure(s, t, pose, tool, hat)
+  pose: "walk" | "carry" | "work"
+  tool: None | "axe" | "pickaxe" | "hammer" | "shovel" | "scythe" | "rod" | "bow"
+  hat:  None | "hood_red" | "hood_green" | "hood_blue" | "cap_grey" | "cap_leather" | "straw" | "hat_green"
+Arbeitsbewegung je Werkzeug: Axt/Spitzhacke beidhändig von oben, Hammer einhändig, Schaufel graben (vorgebeugt),
+Sense mähen (Schwung zur Seite), Angel (Rute wippt), Bogen (spannen).
+"""
 import math
 
-from _palette import BELT, BOOTS, HAIR, PLAYER, SKIN, TROUSERS
+from _palette import (BEAM, BELT, BOOTS, CAP_GREY, CAP_LEATHER, FEATHER, HAIR, HOOD_BLUE, HOOD_GREEN, HOOD_RED, NET,
+                      PLANKS, PLAYER, SKIN, STEEL, STRAW_HAT, TROUSERS)
 
 HIP = 0.2
 LEG = 0.2
-SHOULDER = 0.355
+SHOULDER = 0.155  # Schulterhöhe über der Hüfte
 ARM = 0.155
+WALK_TOOLS = {"axe", "pickaxe", "hammer", "shovel", "scythe", "rod", "bow"}
 
 
-def limb(s, top, length, angle, r, mat, side=0.0, r1=None):
-    """Glied vom Gelenk top aus nach unten, nach vorn/hinten geschwenkt (angle, Grad) und seitlich (side, Grad)."""
-    with s.at(*top, tilt_x=angle, tilt_y=side):
-        s.cylinder((0, 0, 0), (0, 0, -length), r, mat, r1=r1, seg=6)
-        end = (0, 0, -length)
-    return end
+def _pulse(t, down=0.35):
+    """0 → 1 schnell (Schlag), dann langsam zurück: für Hiebe."""
+    if t < down:
+        x = t / down
+        return x * x * (3 - 2 * x)
+    x = (t - down) / (1 - down)
+    return 1 - x * x * (3 - 2 * x)
 
 
-def figure(s, t, pose="walk", moving=True):
+def _tool_geom(s, tool, length_base):
+    """Werkzeug in Hand-Koordinaten: Griff bei z = −length_base (Hand), Stiel weiter nach −z."""
+    z = -length_base
+    if tool in ("axe", "pickaxe", "hammer"):
+        L = 0.2 if tool != "hammer" else 0.13
+        s.cylinder((0, 0, z + 0.03), (0, 0, z - L), 0.011, PLANKS, seg=6)
+        if tool == "axe":
+            s.box(0, -0.028, z - L + 0.005, 0.012, 0.06, 0.045, STEEL)
+        elif tool == "pickaxe":
+            s.beam((0, -0.07, z - L + 0.02), (0, 0.07, z - L - 0.01), 0.013, STEEL)
+        else:
+            s.box(0, 0, z - L - 0.005, 0.022, 0.05, 0.026, STEEL)
+    elif tool == "shovel":
+        s.cylinder((0, 0, z + 0.04), (0, 0, z - 0.2), 0.01, PLANKS, seg=6)
+        s.poly([(-0.035, 0, z - 0.2), (0.035, 0, z - 0.2), (0.03, 0, z - 0.27), (0, 0, z - 0.29), (-0.03, 0, z - 0.27)], STEEL)
+
+
+def _hat(s, hat, hz):
+    if hat is None:
+        return
+    if hat.startswith("hood"):
+        mat = {"hood_red": HOOD_RED, "hood_green": HOOD_GREEN, "hood_blue": HOOD_BLUE}[hat]
+        s.blob(0, 0.01, hz + 0.012, 0.058, 0.058, 0.058, mat, seg=9, rings=6)
+        s.cylinder((0, 0.02, hz + 0.04), (0, 0.06, hz - 0.01), 0.03, mat, r1=0.01, seg=6)
+    elif hat.startswith("cap"):
+        mat = CAP_GREY if hat == "cap_grey" else CAP_LEATHER
+        s.blob(0, 0.005, hz + 0.03, 0.054, 0.054, 0.035, mat, seg=9, rings=5)
+    elif hat == "straw":
+        s.cylinder((0, 0, hz + 0.03), (0, 0, hz + 0.036), 0.1, STRAW_HAT, seg=12)
+        s.cylinder((0, 0, hz + 0.034), (0, 0, hz + 0.08), 0.05, STRAW_HAT, r1=0.03, seg=10)
+    elif hat == "hat_green":
+        s.cylinder((0, 0, hz + 0.03), (0, 0, hz + 0.036), 0.075, HOOD_GREEN, seg=10)
+        s.cylinder((0, 0, hz + 0.034), (0, 0, hz + 0.085), 0.045, HOOD_GREEN, r1=0.035, seg=8)
+        s.beam((0.03, 0.02, hz + 0.06), (0.06, 0.05, hz + 0.12), 0.008, FEATHER)
+
+
+def _arm(s, side, angle, spread, tool=None):
+    """Arm an der Schulter (side −1 links, +1 rechts), nach vorn/hinten (angle) und seitlich (spread) gedreht."""
+    with s.at(side * 0.078, 0, SHOULDER - 0.01, tilt_x=angle, tilt_y=side * spread):
+        s.cylinder((0, 0, 0), (0, 0, -ARM), 0.018, PLAYER, r1=0.016, seg=6)
+        s.blob(0, 0, -ARM - 0.008, 0.016, 0.016, 0.016, SKIN, seg=6, rings=4)
+        if tool:
+            _tool_geom(s, tool, ARM)
+
+
+def figure(s, t, pose="walk", tool=None, hat=None):
     ph = 2 * math.pi * t
+    moving = pose in ("walk", "carry")
     swing = math.sin(ph) * 30 if moving else 0.0
     bob = (abs(math.cos(ph)) * 0.012) if moving else 0.0
     hip = HIP + bob
-    # Beine mit Stiefeln
+    # Beine mit Stiefeln (beim Arbeiten breitbeinig)
     for side, sg in ((-1, 1), (1, -1)):
-        x = side * 0.036
+        x = side * (0.036 if moving else 0.048)
         a = math.radians(sg * swing)
-        limb(s, (x, 0, hip), LEG - 0.02, sg * swing, 0.024, TROUSERS, r1=0.02)
+        with s.at(x, 0, hip, tilt_x=sg * swing, tilt_y=0 if moving else side * 6):
+            s.cylinder((0, 0, 0), (0, 0, -(LEG - 0.02)), 0.024, TROUSERS, r1=0.02, seg=6)
         fy = (LEG - 0.02) * math.sin(a)
         fz = hip - (LEG - 0.02) * math.cos(a)
-        s.box(x, fy - 0.012, max(0.0, fz - 0.025), 0.04, 0.065, 0.03, BOOTS)
-    # Rumpf: Kittel (einfärbbar), Gürtel
-    s.cylinder((0, 0, hip - 0.04), (0, 0, SHOULDER + bob), 0.068, PLAYER, r1=0.058, seg=10)
-    s.cylinder((0, 0, hip + 0.01), (0, 0, hip + 0.03), 0.07, BELT, seg=10, caps=False)
-    s.blob(0, 0, SHOULDER + bob + 0.01, 0.07, 0.05, 0.025, PLAYER, seg=8, rings=4)
-    # Kopf mit Haar und Bart
-    hz = SHOULDER + bob + 0.085
-    s.cylinder((0, 0, SHOULDER + bob), (0, 0, hz - 0.03), 0.02, SKIN, seg=6, caps=False)
-    s.blob(0, 0, hz, 0.05, 0.05, 0.056, SKIN, seg=9, rings=6)
-    s.blob(0, 0.012, hz + 0.018, 0.053, 0.05, 0.045, HAIR, seg=9, rings=5)
-    s.blob(0, -0.036, hz - 0.032, 0.034, 0.022, 0.036, HAIR, seg=7, rings=4)
-    # Arme
-    for side, sg in ((-1, -1), (1, 1)):
-        top = (side * 0.078, 0, SHOULDER + bob - 0.01)
-        if pose == "carry":
-            # Arme hoch, halten die Last über dem Kopf
-            limb(s, top, ARM, -165 + sg * 4, 0.018, PLAYER, side=side * 12, r1=0.016)
+        s.box(x + (0 if moving else side * 0.012), fy - 0.012, max(0.0, fz - 0.025), 0.04, 0.065, 0.03, BOOTS)
+
+    # Oberkörper (beim Graben vorgebeugt)
+    lean = 0.0
+    if pose == "work" and tool == "shovel":
+        lean = -18 - 8 * math.sin(ph)
+    elif pose == "work" and tool in ("axe", "pickaxe"):
+        lean = -14 * _pulse(t)
+    with s.at(0, 0, hip, tilt_x=lean):
+        s.cylinder((0, 0, -0.04), (0, 0, SHOULDER), 0.068, PLAYER, r1=0.058, seg=10)
+        s.cylinder((0, 0, 0.01), (0, 0, 0.03), 0.07, BELT, seg=10, caps=False)
+        s.blob(0, 0, SHOULDER + 0.01, 0.07, 0.05, 0.025, PLAYER, seg=8, rings=4)
+        hz = SHOULDER + 0.085
+        s.cylinder((0, 0, SHOULDER), (0, 0, hz - 0.03), 0.02, SKIN, seg=6, caps=False)
+        s.blob(0, 0, hz, 0.05, 0.05, 0.056, SKIN, seg=9, rings=6)
+        if hat is None or not hat.startswith("hood"):
+            s.blob(0, 0.012, hz + 0.018, 0.053, 0.05, 0.045, HAIR, seg=9, rings=5)
+        s.blob(0, -0.036, hz - 0.032, 0.034, 0.022, 0.036, HAIR, seg=7, rings=4)
+        _hat(s, hat, hz)
+        _arms(s, t, ph, pose, tool, swing)
+
+
+def _arms(s, t, ph, pose, tool, swing):
+    if pose == "carry":
+        for side, sg in ((-1, -1), (1, 1)):
+            _arm(s, side, -165 + sg * 4, 12)
+        return
+    if pose == "walk":
+        # Werkzeug über der rechten Schulter (Stiel schräg nach hinten), linker Arm schwingt
+        _arm(s, -1, -swing * 0.9, 8)
+        if tool in WALK_TOOLS:
+            _arm(s, 1, -35, 8)
+            with s.at(0.075, 0.02, SHOULDER + 0.02, tilt_x=135):
+                _tool_geom(s, tool if tool not in ("rod", "bow", "scythe") else "shovel_stick", 0.0) if tool in ("axe", "pickaxe", "hammer", "shovel") else None
+                if tool in ("rod", "scythe"):
+                    s.cylinder((0, 0, 0.05), (0, 0, -0.26), 0.009, PLANKS, seg=6)
+                    if tool == "scythe":
+                        s.poly([(0, 0, -0.26), (0, -0.14, -0.24), (0, -0.16, -0.2), (0, -0.02, -0.235)], STEEL)
+            if tool == "bow":
+                for k in range(6):
+                    a0, a1 = math.pi * k / 6, math.pi * (k + 1) / 6
+                    s.beam((-0.07, 0.05 + 0.03 * math.sin(a0), SHOULDER - 0.1 + 0.22 * k / 6),
+                           (-0.07, 0.05 + 0.03 * math.sin(a1), SHOULDER - 0.1 + 0.22 * (k + 1) / 6), 0.01, PLANKS)
         else:
-            limb(s, top, ARM, sg * swing * 0.9, 0.018, PLAYER, side=side * 8, r1=0.016)
+            _arm(s, 1, swing * 0.9, 8)
+        return
+    # Arbeiten
+    if tool in ("axe", "pickaxe"):
+        a = -165 + 125 * _pulse(t)
+        _arm(s, -1, a, -14)
+        _arm(s, 1, a, -14, tool)
+    elif tool == "hammer":
+        _arm(s, 1, -135 + 100 * _pulse(t, 0.3), 6, "hammer")
+        _arm(s, -1, -45, 4)
+    elif tool == "shovel":
+        # Arme nach vorn unten, Schaufel steil in den Boden (Stiel steiler als die Arme)
+        a = -42 + 16 * math.sin(ph)
+        _arm(s, -1, a, -12)
+        _arm(s, 1, a + 4, -12)
+        hy = -ARM * math.sin(math.radians(-a))
+        hz = SHOULDER - 0.01 - ARM * math.cos(math.radians(a))
+        with s.at(0, hy, hz, tilt_x=a + 28):
+            _tool_geom(s, "shovel", 0.0)
+    elif tool == "scythe":
+        sweep = 55 * math.sin(ph)
+        with s.at(0, 0, 0, rot=sweep):
+            _arm(s, -1, -55, -12)
+            _arm(s, 1, -55, -12)
+            with s.at(0, -0.12, SHOULDER - 0.1):
+                s.beam((0.0, 0.04, 0.08), (0.0, -0.12, -0.18), 0.011, PLANKS)
+                s.poly([(0.0, -0.12, -0.18), (0.16, -0.08, -0.2), (0.18, -0.04, -0.19), (0.02, -0.1, -0.17)], STEEL)
+    elif tool == "rod":
+        bobk = math.sin(ph) * 4
+        _arm(s, -1, -70 + bobk, -10)
+        _arm(s, 1, -70 + bobk, -10)
+        with s.at(0, -0.11, SHOULDER - 0.06, tilt_x=-62 + bobk):
+            s.cylinder((0, 0, 0.03), (0, 0, -0.26), 0.008, PLANKS, seg=5)
+        tip = (0, -0.11 - 0.26 * math.sin(math.radians(62 - bobk)), SHOULDER - 0.06 + 0.26 * math.cos(math.radians(62 - bobk)))
+        s.beam(tip, (0, tip[1] - 0.015, -0.12), 0.004, NET)
+    elif tool == "bow":
+        pull = 0.5 - 0.5 * math.cos(ph)
+        _arm(s, -1, -88, 2)
+        _arm(s, 1, -75 + 15 * pull, -22)
+        bx, by, bz = -0.07, -0.16, SHOULDER - 0.02
+        pts = [(bx, by - 0.05 * math.sin(math.pi * k / 8), bz - 0.17 + 0.34 * k / 8) for k in range(9)]
+        for a0, a1 in zip(pts, pts[1:]):
+            s.beam(a0, a1, 0.016, BEAM)
+        sx = (bx, by + 0.02 + 0.07 * pull, bz)
+        s.beam(pts[0], sx, 0.003, NET)
+        s.beam(sx, pts[-1], 0.003, NET)
+    else:
+        _arm(s, -1, -30, 8)
+        _arm(s, 1, -30, 8)

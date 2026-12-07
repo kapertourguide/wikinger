@@ -17,7 +17,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "models"))
 
 from werkstatt import iso  # noqa: E402
-from werkstatt.iso import DIRECTIONS, PRESETS, Scene, facing_angle, render  # noqa: E402
+from werkstatt.iso import DIRECTIONS, PRESETS, Scene, facing_angle, render, screen_offset  # noqa: E402
+import json  # noqa: E402
 from werkstatt.preview import make_preview, make_zoom  # noqa: E402
 from werkstatt.sheet import build_sheet, write_index  # noqa: E402
 
@@ -31,6 +32,20 @@ def load_model(name):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def rotate_icon(arr, degrees):
+    """Icon schräg stellen (lange, flache Dinge wie Werkzeuge füllen das Quadrat dann besser) und wieder einpassen."""
+    import numpy as np
+    from PIL import Image
+    h, w = arr.shape[:2]
+    im = Image.fromarray(arr, "RGBA").rotate(degrees, resample=Image.BICUBIC, expand=True)
+    bb = im.getbbox()
+    im = im.crop(bb)
+    side = int(max(im.size) * 1.08)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+    return np.asarray(sq.resize((w, h), Image.LANCZOS))
 
 
 def render_model(name, out_dir, preview=True):
@@ -64,11 +79,21 @@ def render_model(name, out_dir, preview=True):
                 if pkeys:
                     animations["_".join(x for x in (label, "player") if x)] = pkeys
     W, H = build_sheet(name, frames, preset, animations, out_dir)
+    smoke = getattr(mod, "SMOKE", None)
+    if smoke:
+        # Rauchpunkte ins JSON: Versatz vom Fußpunkt in logischen Pixeln (das Spiel lässt dort Rauch aufsteigen)
+        path = os.path.join(out_dir, name + ".json")
+        data = json.load(open(path, encoding="utf-8"))
+        data["meta"]["smoke"] = [screen_offset(p) for p in smoke]
+        json.dump(data, open(path, "w", encoding="utf-8"), indent=1)
     if getattr(mod, "ICON", False):
         s = Scene()
         first = next(iter(anims))
-        mod.build(s, first, 0.0)
+        # Ein Modell kann für das Icon eine eigene Fassung bauen (z. B. Mühle mit Flügeln)
+        getattr(mod, "build_icon", mod.build)(s, first, 0.0)
         icon, _, _ = render(s, PRESETS["icon"], facing_angle(dirs[0][1]), shadow=False)
+        if getattr(mod, "ICON_ROTATE", 0):
+            icon = rotate_icon(icon, mod.ICON_ROTATE)
         build_sheet(name + "_icon", [(name + "_icon", icon)], PRESETS["icon"], {}, out_dir)
     if preview:
         os.makedirs(PREVIEW, exist_ok=True)
