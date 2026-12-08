@@ -14,6 +14,10 @@ export interface PanelAction {
   cost?: [ware: string, count: number, name: string][];
   /** Bau-Knöpfe: Reiter im Baumenü (z. B. "Nahrung"). */
   category?: string;
+  /** Kleiner Symbolknopf (SVG-Symbol aus index.html, z. B. "i-flag"); sitzt im Baumenü neben den Reitern. */
+  symbol?: string;
+  /** Tooltip und Vorlesetext für Symbolknöpfe. */
+  title?: string;
 }
 
 /** Reihenfolge der Reiter im Baumenü. */
@@ -126,10 +130,11 @@ export class Hud {
     if (actionsKey !== this.lastActionsKey) {
       this.lastActionsKey = actionsKey;
       const actions = content.actions ?? [];
-      const buttons = actions.map(button);
+      const buttons = actions.map((a, i) => button(a, i));
       // Baumenü: Reiter, sobald die Bau-Knöpfe aus mehr als einer Kategorie kommen
       const cats = CATEGORY_ORDER.filter((c) => actions.some((a) => a.category === c));
       const parts: HTMLElement[] = [];
+      const symbols = buttons.filter((b) => b.classList.contains("symbol"));
       if (cats.length > 1) {
         const tabs = document.createElement("div");
         tabs.className = "tabs";
@@ -140,17 +145,17 @@ export class Hud {
           t.textContent = c;
           tabs.append(t);
         }
+        // Symbolknöpfe (Flagge) ans Ende der Reiterzeile
+        tabs.append(...symbols);
         parts.push(tabs);
       }
-      this.infoActions.replaceChildren(...parts, ...buttons);
-      this.debugActions.replaceChildren(...(content.debug?.actions ?? []).map(button));
+      this.infoActions.replaceChildren(...parts, ...buttons.filter((b) => cats.length <= 1 || !symbols.includes(b)));
+      const offset = actions.length;
+      this.debugActions.replaceChildren(...(content.debug?.actions ?? []).map((a, i) => button(a, offset + i)));
       this.applyCategory();
     }
     // Die Klick-Funktionen immer aktualisieren, auch wenn die Buttons bleiben
     this.handlers = [...(content.actions ?? []), ...(content.debug?.actions ?? [])].map((a) => a.onClick);
-    [...this.infoActions.querySelectorAll(":scope > button"), ...this.debugActions.children].forEach((btn, i) => {
-      (btn as HTMLButtonElement).dataset.index = String(i);
-    });
   }
 
   /** Nur die Bau-Knöpfe des gewählten Reiters zeigen (fehlt er hier, den ersten vorhandenen). */
@@ -169,16 +174,19 @@ export class Hud {
   private lastStockKey = "";
 
   /** Lageranzeige als Kacheln (Icon + Anzahl, Name beim Darüberfahren); auf dem Handy eingeklappt, Antippen des Titels klappt sie auf und zu. */
-  showStock(title: string, groups: { heading?: string; items: StockItem[] }[]): void {
-    const key = JSON.stringify([title, groups, this.stockCollapsed]);
+  showStock(title: string, groups: { heading?: string; items: StockItem[] }[], subtitle = ""): void {
+    const key = JSON.stringify([title, subtitle, groups, this.stockCollapsed]);
     if (key === this.lastStockKey) return;
     this.lastStockKey = key;
     const titleEl = document.createElement("div");
     titleEl.className = "title";
-    titleEl.textContent = `${title} ${this.stockCollapsed ? "▸" : "▾"}`;
+    const sub = document.createElement("span");
+    sub.className = "sub";
+    sub.textContent = subtitle ? ` · ${subtitle}` : "";
+    titleEl.append(title, sub, ` ${this.stockCollapsed ? "▸" : "▾"}`);
     titleEl.addEventListener("click", () => {
       this.stockCollapsed = !this.stockCollapsed;
-      this.showStock(title, groups);
+      this.showStock(title, groups, subtitle);
     });
     const parts: HTMLElement[] = [titleEl];
     if (!this.stockCollapsed) {
@@ -265,8 +273,18 @@ export class Hud {
   }
 }
 
-function button(a: PanelAction): HTMLButtonElement {
+function button(a: PanelAction, index: number): HTMLButtonElement {
   const btn = document.createElement("button");
+  btn.dataset.index = String(index);
+  if (a.symbol) {
+    // kleiner Symbolknopf (z. B. Flagge)
+    btn.className = "symbol";
+    btn.title = a.title ?? a.label;
+    btn.setAttribute("aria-label", a.title ?? a.label);
+    btn.innerHTML = `<svg><use href="#${a.symbol}" /></svg><span>${a.label}</span>`;
+    btn.disabled = a.enabled === false;
+    return btn;
+  }
   const img = a.icon ? iconImg(a.icon, 48, a.name ?? a.label) : null;
   if (img) {
     // Bau-Knopf: Bild, Name, Kosten als kleine Waren-Icons

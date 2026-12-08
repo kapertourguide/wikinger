@@ -199,6 +199,33 @@ async function start() {
     updateSpeedButton();
   };
 
+  /**
+   * Handy: Liegt das angetippte Feld unter dem Infofeld (Blatt von unten) oder der Hinweisleiste,
+   * rückt die Karte sanft nach oben, bis es in der Mitte der freien Fläche darüber steht.
+   */
+  let panAnim = 0;
+  const keepTapVisible = (sx: number, sy: number) => {
+    requestAnimationFrame(() => {
+      const sheet = [document.getElementById("mode-banner"), document.getElementById("info")]
+        .map((el) => el?.getBoundingClientRect())
+        .find((r) => r && r.height > 0 && r.top > camera.screenH * 0.3 && r.left < sx && r.right > sx);
+      if (!sheet || sy < sheet.top - 28) return;
+      const free = sheet.top;
+      let left = sy - free * 0.5; // so weit nach oben schieben (Bildschirmpixel)
+      cancelAnimationFrame(panAnim);
+      let last = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - last) / 60);
+        last = now;
+        const d = left * Math.min(1, 0.25 * k * 4);
+        camera.panBy(0, -d);
+        left -= d;
+        if (Math.abs(left) > 0.5) panAnim = requestAnimationFrame(step);
+      };
+      panAnim = requestAnimationFrame(step);
+    });
+  };
+
   const tileAtScreen = (sx: number, sy: number) => {
     const p = camera.screenToWorld(sx, sy);
     return pickTile(world.map, p.x, p.y);
@@ -206,7 +233,10 @@ async function start() {
 
   const input = new InputController(app.canvas, camera, {
     // Mit Finger oder Stift gibt es keine Vorschau beim Darüberfahren: Straßen dann erst nach Bestätigung bauen
-    onTap: (sx, sy, pointerType) => controller.tap(tileAtScreen(sx, sy), pointerType !== "mouse"),
+    onTap: (sx, sy, pointerType) => {
+      controller.tap(tileAtScreen(sx, sy), pointerType !== "mouse");
+      keepTapVisible(sx, sy);
+    },
     onHover: (sx, sy) => controller.hoverTile(sx === null || sy === null ? null : tileAtScreen(sx, sy)),
     onKey: (key) => {
       if (newGame.isOpen || victory.isOpen) {

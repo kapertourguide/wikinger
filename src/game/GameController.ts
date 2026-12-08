@@ -1,5 +1,5 @@
 import type { Point } from "../core/iso";
-import { OBJECT_NAMES, RESOURCE_NAMES, Resource, TERRAIN_NAMES, Terrain } from "../core/types";
+import { MapObject, OBJECT_NAMES, RESOURCE_NAMES, Resource, TERRAIN_NAMES, Terrain } from "../core/types";
 import {
   AI_LEVEL_NAMES,
   BUILDINGS,
@@ -249,7 +249,7 @@ export class GameController {
   private showStock(): void {
     const stores = this.world.warehouses().length;
     const land = `Gebiet ${Math.round(this.world.landShare(0) * 100)} %`;
-    this.hud.showStock(`${stores > 1 ? `Lager (${stores})` : "Langhaus"} · ${land}`, this.stockGroups(this.world.totalStock()));
+    this.hud.showStock(stores > 1 ? `Lager (${stores})` : "Langhaus", this.stockGroups(this.world.totalStock()), land);
   }
 
   /** Bestand als Textzeilen (Infofeld von Langhaus und Lagerhaus). */
@@ -564,17 +564,21 @@ export class GameController {
     const w = this.world;
     const m = w.map;
     const terrain = m.getTerrain(t.x, t.y);
-    const rows: [string, string][] = [
-      ["Position", `${t.x} / ${t.y}`],
-      ["Gelände", TERRAIN_NAMES[terrain]],
-      ["Höhe", m.tileHeight(t.x, t.y).toFixed(1)],
-      ["Neigung", String(m.tileSlope(t.x, t.y))],
-      ["Objekt", OBJECT_NAMES[m.getObject(t.x, t.y)]],
-      ["Gebiet", (() => {
+    // Für Spieler nur das Nötige; Position, Höhe und Neigung zeigt der Debugmodus
+    const rows: [string, string][] = [];
+    if (this.debug) {
+      rows.push(["Position", `${t.x} / ${t.y}`], ["Höhe", m.tileHeight(t.x, t.y).toFixed(1)], ["Neigung", String(m.tileSlope(t.x, t.y))]);
+    }
+    rows.push(["Gelände", TERRAIN_NAMES[terrain]]);
+    const obj = m.getObject(t.x, t.y);
+    if (this.debug || obj !== MapObject.None) rows.push(["Objekt", OBJECT_NAMES[obj]]);
+    rows.push([
+      "Gebiet",
+      (() => {
         const o = w.ownerAt(t.x, t.y);
         return o < 0 ? "niemandes Land" : o === 0 ? "deins" : w.players[o].name;
-      })()],
-    ];
+      })(),
+    ]);
     if (terrain === Terrain.Mountain) {
       const res = m.getResource(t.x, t.y);
       rows.push(["Rohstoff", res === Resource.None ? RESOURCE_NAMES[res] : `${RESOURCE_NAMES[res]} (noch ${w.resourceLeft(t.x, t.y)})`]);
@@ -615,7 +619,7 @@ export class GameController {
         }),
       });
     }
-    if (w.canPlaceFlag(t.x, t.y)) actions.push({ label: "Flagge", onClick: this.act(() => w.placeFlag(t.x, t.y)) });
+    if (w.canPlaceFlag(t.x, t.y)) actions.push({ label: "Flagge", symbol: "i-flag", title: "Flagge setzen", onClick: this.act(() => w.placeFlag(t.x, t.y)) });
     if (!actions.length && !this.debug) rows.push(["Bauen", "hier nicht möglich"]);
     return { id: `t${t.x},${t.y}`, title: "Feld", rows, actions };
   }
