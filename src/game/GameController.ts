@@ -10,6 +10,7 @@ import {
   STOCK_NAMES,
   MATERIAL_TYPES,
   TOOL_TYPES,
+  type BuildingType,
   type OutdoorKind,
   type StockType,
 } from "../core/world/defs";
@@ -17,6 +18,28 @@ import { World, type Building, type Flag, type Segment, type SettlerState } from
 import type { TileHighlight } from "../render/TileHighlight";
 import type { Hud, PanelAction, PanelContent, StockItem } from "../ui/Hud";
 import { buildingIcon, wareIcon } from "../ui/icons";
+
+/** Reiter im Baumenü je Gebäude. */
+const BUILD_CATEGORY: Partial<Record<BuildingType, string>> = {
+  woodcutter: "Baustoffe",
+  forester: "Baustoffe",
+  quarry: "Baustoffe",
+  sawmill: "Baustoffe",
+  fisher: "Nahrung",
+  hunter: "Nahrung",
+  well: "Nahrung",
+  farm: "Nahrung",
+  mill: "Nahrung",
+  bakery: "Nahrung",
+  pigfarm: "Nahrung",
+  slaughterhouse: "Nahrung",
+  coalmine: "Metall",
+  ironmine: "Metall",
+  smelter: "Metall",
+  toolsmith: "Metall",
+  outpost: "Land",
+  storehouse: "Land",
+};
 import { buildingDebug, flagDebug, globalDebug, roadDebug, tileDebug } from "./debugPanels";
 
 /** Straßenbau: `pending` ist das angetippte Ziel, das noch bestätigt werden muss (Touch). */
@@ -328,14 +351,14 @@ export class GameController {
       rows.push(["Bauarbeiter", String(counts.get("builder") ?? 0)]);
       rows.push(["Bretter hergestellt", String(w.player(b.owner).produced.board)]);
       rows.push(...this.stockRows(b.stock));
-      return { id: `b${b.id}`, title: def.name, rows, actions };
+      return { id: `b${b.id}`, title: def.name, icon: buildingIcon(b.type), rows, actions };
     }
 
     if (w.isWarehouse(b)) {
       rows.push(["Aufgabe", def.info]);
       rows.push(...this.stockRows(b.stock));
       actions.push({ label: "Abreißen (Bestand geht verloren)", danger: true, onClick: this.act(() => this.demolishBuilding(b.id)) });
-      return { id: `b${b.id}`, title: def.name, rows, actions };
+      return { id: `b${b.id}`, title: def.name, icon: buildingIcon(b.type), rows, actions };
     }
 
     const connected = w.isConnected(b);
@@ -418,7 +441,14 @@ export class GameController {
       });
     }
     actions.push({ label: "Abreißen", danger: true, onClick: this.act(() => this.demolishBuilding(b.id)) });
-    return { id: `b${b.id}`, title: b.done ? def.name : `${def.name} (Baustelle)`, rows, actions };
+    return {
+      id: `b${b.id}`,
+      title: b.done ? def.name : `${def.name} (Baustelle)`,
+      icon: buildingIcon(b.type),
+      progress: !b.done && b.leveled && connected ? w.buildProgress(b) : undefined,
+      rows,
+      actions,
+    };
   }
 
   private demolishBuilding(id: number): void {
@@ -571,6 +601,7 @@ export class GameController {
         .join(", ");
       actions.push({
         label: `${def.name} (${cost})`,
+        category: BUILD_CATEGORY[type],
         icon: buildingIcon(type),
         name: def.name,
         cost: Object.entries(def.cost).map(([k, n]) => [k, n ?? 0, STOCK_NAMES[k as StockType]] as [string, number, string]),

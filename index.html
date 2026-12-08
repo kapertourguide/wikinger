@@ -7,6 +7,18 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <!-- Symbole der Werkzeugleiste (eingeprägt ins Leder: Farbe kommt aus dem Stil) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M6 3.5h11.5a1.5 1.5 0 0 1 1.5 1.5v15.5H7.5A2.5 2.5 0 0 1 5 18V5a1.5 1.5 0 0 1 1-1.5zM5 18a2.5 2.5 0 0 1 2.5-2.5H19M9 7.5h6.5M9 10.5h6.5" /></symbol>
+        <symbol id="i-eco" viewBox="0 0 24 24"><path d="M12 3.5v16M7.5 20h9M4.5 7h15M12 3.5v0M4.5 7 2.2 13a2.6 2.6 0 0 0 4.6 0zM19.5 7l-2.3 6a2.6 2.6 0 0 0 4.6 0z" /></symbol>
+        <symbol id="i-zoomin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2" /><path d="m15 15 5.5 5.5M7.8 10.5h5.4M10.5 7.8v5.4" /></symbol>
+        <symbol id="i-zoomout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2" /><path d="m15 15 5.5 5.5M7.8 10.5h5.4" /></symbol>
+        <symbol id="i-spots" viewBox="0 0 24 24"><path d="M12 15.5 4 19.5l8 3.5 8-3.5zM12 3v14M12 3.5h6.5l-1.8 2.5 1.8 2.5H12" /></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><path d="M12 4.5 21.5 12 12 19.5 2.5 12zM7.2 8.2l9.5 7.6M16.8 8.2l-9.5 7.6" /></symbol>
+        <symbol id="i-new" viewBox="0 0 24 24"><path d="M2.5 15.5h19c-1.2 2.8-3.6 4.2-7 4.2h-5c-3.4 0-5.8-1.4-7-4.2zM12 3.5v12M12 4.5c3.5 1.8 5.5 4.6 6 8.5h-6M3.5 15.5c-.4-1.6-1.4-2.6-2-3M20.5 15.5c.4-1.6 1.4-2.6 2-3" /></symbol>
+      </defs>
+    </svg>
     <div id="game"></div>
     <div id="hud">
       <div class="panel" id="info">
@@ -27,14 +39,14 @@
       <div class="panel hidden" id="toast"></div>
       <div class="panel small" id="stock"></div>
       <div class="panel" id="controls">
-        <button id="btn-menu" title="Spielstände (M)">Menü</button>
-        <button id="btn-economy" title="Bestände und Prioritäten (P)">Wirtschaft</button>
-        <button id="btn-zoom-in" title="Hineinzoomen (+)">+</button>
-        <button id="btn-zoom-out" title="Herauszoomen (−)">−</button>
-        <button id="btn-spots" title="Bauplätze anzeigen (B)">Bauplätze</button>
-        <button id="btn-grid" title="Raster ein/aus (G)">Raster</button>
-        <button id="btn-speed" title="Spielgeschwindigkeit (Leertaste = Pause)">1×</button>
-        <button id="btn-new" title="Neue Partie (N)">Neue Partie</button>
+        <button id="btn-menu" class="tool" title="Spielstände (M)" aria-label="Spielstände"><svg><use href="#i-menu" /></svg></button>
+        <button id="btn-economy" class="tool" title="Wirtschaft: Bestände und Prioritäten (P)" aria-label="Wirtschaft"><svg><use href="#i-eco" /></svg></button>
+        <button id="btn-zoom-in" class="tool" title="Hineinzoomen (+)" aria-label="Hineinzoomen"><svg><use href="#i-zoomin" /></svg></button>
+        <button id="btn-zoom-out" class="tool" title="Herauszoomen (−)" aria-label="Herauszoomen"><svg><use href="#i-zoomout" /></svg></button>
+        <button id="btn-spots" class="tool" title="Bauplätze anzeigen (B)" aria-label="Bauplätze"><svg><use href="#i-spots" /></svg></button>
+        <button id="btn-grid" class="tool" title="Raster ein/aus (G)" aria-label="Raster"><svg><use href="#i-grid" /></svg></button>
+        <button id="btn-speed" class="tool speed" title="Spielgeschwindigkeit (Leertaste = Pause)">1×</button>
+        <button id="btn-new" class="tool" title="Neue Partie (N)" aria-label="Neue Partie"><svg><use href="#i-new" /></svg></button>
       </div>
       <div class="panel small" id="stats"><div id="stats-text"></div><div id="realms"></div></div>
     </div>

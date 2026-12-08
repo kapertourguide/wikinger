@@ -270,3 +270,15 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
   - **Schafe** (`models/sheep.py`, `graze`/`walk` × 6 Richtungen): Herden zu dritt auf freien Wiesenfeldern (0,6 % der Felder). Sie grasen und trotten ein Stück hin und zurück. Wird dort gebaut, verschwinden sie.
   - **Vögel:** Schwärme aus 4 Vögeln kreisen über Waldfeldern (1,2 % der Baumfelder). Sie werden als Striche mit Flügelschlag und Schatten über allem gezeichnet.
   - **Fische:** springen gelegentlich aus Wasserfeldern (2,5 %) und hinterlassen Ringe.
+
+### 2026-12-08 – Oberfläche „Pergament & Leder“
+- **Texturen:** `sprites/ui/texturen.py` erzeugt nahtlose Materialien nach `sprites/ui_out/`. Pergament und Leder liegen als WebP in `src/ui/assets/`; Vite bündelt sie aus `style.css`.
+- **Auswahlseite:** `sprites/ui/szene.py` (Dorfszene aus Spiel-Sprites) und `sprites/ui/auswahl_ui.py` (Vorlage `vorlage.html`) bauen die Seite mit den drei Stilrichtungen. Gewählt ist B, Pergament & Leder.
+- **Stil:**
+  - Panels sind Pergament mit echtem Lederrand. Hintergrund `padding-box` und `border-box`, die Naht ist eine nach innen versetzte `outline`, der Innenschatten ein `inset`-Schatten. Es gibt keine ::before/::after mehr, sonst laufen scrollbare Panels über.
+  - Knöpfe sind aus Leder. Der aktive Zustand hat eine goldene Naht, Gefahr ist rot und Bestätigen grün getönt.
+  - Baukarten sind helles Pergament, die Symbole der Werkzeugleiste SVG-Symbole in `index.html`.
+- **Mobil:**
+  - **Hochkant (≤ 700 px):** Reiche-Leiste oben, darunter das eingeklappte Lager. Die Werkzeugleiste geht unten über die ganze Breite, das Infofeld liegt als Blatt darüber (max. 46 dvh). Beim Straßenbau tritt die Hinweisleiste an die Stelle des Infofelds. Dialoge sind fast bildschirmfüllend, mit fester Fußleiste und dem Hauptknopf vorn.
+  - **Quer (Höhe ≤ 500 px):** Infofeld links (320 px), Werkzeugleiste unten rechts, Lager oben rechts eingeklappt.
+- **Test:** `ui-test.html?v=portrait,landscape,desktop,small&s=0.6` zeigt das Spiel in festen Größen. Im Entwicklungsmodus steht `window.__game` bereit (controller, camera, getWorld).

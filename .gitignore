@@ -6,3 +6,4 @@ sprites/preview/
 sprites/varianten_out/
 __pycache__/
 *.pyc
+sprites/ui_out/

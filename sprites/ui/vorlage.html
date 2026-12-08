@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oberfläche – Stilrichtung wählen</title>
+<style>
+  :root { --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "DejaVu Serif", serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1d1a16; color: #e8dcc4; font-family: var(--serif); }
+  header.page { max-width: 1320px; margin: 0 auto; padding: 28px 20px 8px; }
+  header.page h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .04em; color: #f0dcb0; }
+  header.page p { margin: 4px 0; color: #c9bba0; line-height: 1.5; max-width: 900px; }
+  nav.tabs { position: sticky; top: 0; z-index: 50; background: #1d1a16ee; border-bottom: 1px solid #3a3228; }
+  nav.tabs div { max-width: 1320px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  nav.tabs a { color: #e8dcc4; text-decoration: none; padding: 7px 14px; border: 1px solid #4a3f30; border-radius: 4px; background: #2a241d; font-size: 15px; }
+  nav.tabs a:hover { background: #3a3125; }
+  section.variant { scroll-margin-top: 56px; max-width: 1320px; margin: 0 auto; padding: 26px 20px 34px; }
+  section.variant h2 { margin: 0 0 4px; font-size: 24px; color: #f0dcb0; }
+  section.variant .desc { margin: 0 0 14px; color: #c9bba0; line-height: 1.5; max-width: 980px; }
+  .stage-wrap { width: 100%; aspect-ratio: 1280 / 760; position: relative; overflow: hidden; border-radius: 6px; box-shadow: 0 6px 30px #000a; }
+  .stage { position: absolute; left: 0; top: 0; width: 1280px; height: 760px; transform-origin: 0 0;
+           background: url({{IMG:szene.jpg}}) center / cover; font-family: var(--serif); }
+  .stage .ico { width: 26px; height: 26px; image-rendering: auto; vertical-align: middle; }
+  /* ---------- Gemeinsames Layout ---------- */
+  .resbar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 7px 18px; white-space: nowrap; }
+  .resbar .res { display: flex; align-items: center; gap: 4px; font-size: 16px; }
+  .resbar .sep { width: 1px; align-self: stretch; }
+  .resbar .realm { display: flex; gap: 6px; align-items: center; font-size: 15px; }
+  .resbar .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px #0008; }
+  .info { position: absolute; left: 16px; top: 72px; width: 340px; padding: 14px 16px 16px; }
+  .info .head { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .info .head img { width: 72px; height: 72px; }
+  .info .head h3 { margin: 0; font-size: 21px; }
+  .info .head small { display: block; font-size: 13px; opacity: .8; margin-top: 2px; }
+  .info .row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 5px 0; }
+  .bar { height: 12px; border-radius: 6px; overflow: hidden; margin: 2px 0 8px; }
+  .bar > i { display: block; height: 100%; width: 62%; }
+  .slots { display: flex; gap: 5px; margin: 4px 0 10px; }
+  .slot { width: 36px; height: 36px; display: grid; place-items: center; }
+  .slot img { width: 30px; height: 30px; }
+  .actions { display: flex; gap: 6px; margin-top: 6px; }
+  .actions .btn { flex: 1; padding: 7px 4px; font-size: 14px; gap: 4px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--serif); font-size: 15px; padding: 7px 12px; cursor: pointer; user-select: none; }
+  .btn svg { width: 18px; height: 18px; }
+  .build { position: absolute; right: 16px; top: 72px; width: 404px; padding: 14px 14px 16px; }
+  .build h3 { margin: 0 0 10px; font-size: 20px; }
+  .tabrow { display: flex; gap: 4px; margin-bottom: 10px; }
+  .tabrow span { flex: 1; text-align: center; padding: 6px 4px; font-size: 14px; cursor: pointer; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card { padding: 6px 6px 7px; text-align: center; cursor: pointer; }
+  .card img.b { width: 78px; height: 78px; display: block; margin: -2px auto 0; }
+  .card .n { font-size: 13.5px; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; justify-content: center; }
+  .card .cost { display: flex; justify-content: center; gap: 6px; font-size: 13px; margin-top: 3px; }
+  .card .cost img { width: 18px; height: 18px; vertical-align: -4px; }
+  .card.off { opacity: .45; filter: grayscale(.7); }
+  .toolbar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 9px 14px; }
+  .tool { width: 50px; height: 50px; display: grid; place-items: center; position: relative; cursor: pointer; }
+  .tool svg { width: 28px; height: 28px; }
+  .tool .key { position: absolute; right: 3px; bottom: 1px; font-size: 10.5px; opacity: .75; font-family: var(--serif); }
+  .speed { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: bold; }
+  .tip { position: absolute; bottom: 98px; left: 50%; transform: translateX(-152px); padding: 5px 10px; font-size: 13px; white-space: nowrap; }
+
+  /* ---------- A: Holz & Eisen ---------- */
+  .A .pnl { background: url({{IMG:holz_dunkel.png}}) 0 0 / 256px; color: #f0e0bc; border: 3px solid #1f150c;
+            box-shadow: inset 0 0 0 2px #6b6b70, inset 0 0 0 4px #2b2b2e, inset 0 0 18px #000c, 0 6px 16px #000a; border-radius: 5px; position: absolute; }
+  .A .pnl::before, .A .pnl::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #d8d8dc, #6c6c72 55%, #2a2a2e); top: 7px; left: 7px; box-shadow: calc(100% + 0px) 0 0 #000; }
+  .A .pnl::after { left: auto; right: 7px; }
+  .A .resbar.pnl::before, .A .resbar.pnl::after { top: 50%; margin-top: -5px; }
+  .A h3, .A .res b { color: #ffe7b0; text-shadow: 0 1px 0 #000, 0 0 6px #0008; letter-spacing: .03em; }
+  .A .sep { background: #00000080; box-shadow: 1px 0 0 #ffffff18; }
+  .A .bar { background: #1c130b; box-shadow: inset 0 1px 3px #000; border: 1px solid #5a5a5e; }
+  .A .bar > i { background: linear-gradient(#e7b04e, #a86a1c); }
+  .A .slot { background: #00000055; border: 1px solid #5a5a5e; border-radius: 3px; box-shadow: inset 0 1px 4px #000; }
+  .A .btn, .A .tool, .A .tabrow span, .A .card { background: url({{IMG:holz_hell.png}}) 0 0 / 256px; color: #2a1a0c; border: 2px solid #3d3d42;
+            box-shadow: inset 0 1px 0 #ffffff40, inset 0 -2px 0 #00000050, 0 2px 3px #000a; border-radius: 4px; font-weight: bold; text-shadow: 0 1px 0 #ffffff40; }
+  .A .tool svg, .A .btn svg { stroke: #2a1a0c; }
+  .A .tabrow span.on { background: url({{IMG:holz_dunkel.png}}) 0 0 / 256px; color: #ffe7b0; text-shadow: 0 1px 0 #000; box-shadow: inset 0 2px 4px #000a; }
+  .A .card { font-weight: normal; }
+  .A .card .n { font-weight: bold; }
+  .A .tool.on { box-shadow: inset 0 2px 6px #000c; filter: brightness(.85); }
+  .A .speed { background: radial-gradient(circle at 40% 35%, #8e8e94, #3a3a3e 70%); color: #ffe7b0; border: 3px solid #1f1f22; box-shadow: inset 0 0 0 2px #a0a0a6, 0 2px 4px #000a; text-shadow: 0 1px 0 #000; }
+  .A .tip { background: #1f150c; color: #f0e0bc; border: 1px solid #6b6b70; border-radius: 3px; }
+
+  /* ---------- B: Pergament & Leder ---------- */
+  /* Rand = echte Lederkante (Hintergrund bis border-box), Pergament nur im Innenraum (padding-box) */
+  .B .pnl { position: absolute; color: #3a2614; border: 10px solid transparent; border-radius: 12px;
+            background: url({{IMG:pergament.png}}) 0 0 / 384px padding-box, url({{IMG:leder.png}}) 0 0 / 200px border-box;
+            box-shadow: 0 0 0 1px #2c180a, 0 8px 18px #000a; }
+  .B .pnl::before { content: ""; position: absolute; inset: -6px; border: 1.5px dashed #d2a468; border-radius: 9px; pointer-events: none; }
+  .B .pnl::after { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none;
+            box-shadow: inset 0 0 0 1px #2c180a, inset 0 2px 4px #3a1f0c88, inset 0 0 24px #8a5a2a44; }
+  .B .resbar.pnl, .B .toolbar.pnl { border-width: 8px; border-radius: 10px; }
+  .B .resbar.pnl::before, .B .toolbar.pnl::before { inset: -5px; border-radius: 7px; }
+  .B h3 { color: #4a2a10; font-variant: small-caps; letter-spacing: .05em; }
+  .B .head h3 { border-bottom: 1px solid #a07c4c; padding-bottom: 2px; }
+  .B .res b { color: #3a2614; }
+  .B .sep { background: #a07c4c; }
+  .B .bar { background: #c9b07c; box-shadow: inset 0 1px 3px #7a5a2a; border: 1px solid #7a5530; }
+  .B .bar > i { background: linear-gradient(#7c9a3c, #4f6a22); }
+  .B .slot { background: #d9c391; border: 1px solid #a07c4c; border-radius: 4px; box-shadow: inset 0 1px 3px #8a6a3a88; }
+  .B .btn, .B .tool, .B .tabrow span { background: url({{IMG:leder.png}}) 0 0 / 200px; color: #f3e2bd; border: 1px solid #2c180a;
+            box-shadow: inset 0 0 0 3px #6a3f24, inset 0 0 0 4px #c99a5e88, 0 2px 3px #0008; border-radius: 6px; text-shadow: 0 1px 0 #0008; }
+  .B .tool svg, .B .btn svg { stroke: #f3e2bd; }
+  .B .tabrow span.on { background: #e6d3a8; color: #4a2a10; text-shadow: none; box-shadow: inset 0 0 0 1px #a07c4c; font-weight: bold; }
+  .B .card { background: #efe0bb; border: 1px solid #a07c4c; border-radius: 6px; box-shadow: 0 1px 2px #7a5a2a66; color: #3a2614; }
+  .B .card .n { font-weight: bold; }
+  .B .speed { background: url({{IMG:leder.png}}) 0 0 / 200px; color: #f3e2bd; border: 2px solid #2c180a; box-shadow: inset 0 0 0 3px #6a3f24, inset 0 0 0 4px #c99a5e99; }
+  .B .tip { background: #efe0bb; color: #3a2614; border: 1px solid #7a5530; border-radius: 4px; box-shadow: 0 2px 6px #0007; }
+
+  /* ---------- C: Runen & Stein ---------- */
+  .C .pnl { position: absolute; background: url({{IMG:stein_dunkel.png}}) 0 0 / 320px; color: #e8e0cc; border: 2px solid #1e1c1a;
+            box-shadow: inset 0 1px 0 #ffffff22, inset 0 -2px 0 #00000066, inset 0 0 0 5px #3a3733, 0 6px 16px #000b; border-radius: 3px; }
+  .C .info, .C .build { padding-top: 26px; }
+  .C .info::before, .C .build::before { content: ""; position: absolute; left: 10px; right: 10px; top: 8px; height: 12px;
+            background: url({{IMG:knoten.svg}}) 0 0 / 48px 12px repeat-x; opacity: .9; }
+  .C h3 { color: #d9c48e; letter-spacing: .06em; text-transform: uppercase; font-size: 17px !important; text-shadow: 0 1px 0 #000; }
+  .C .head small { color: #b8b0a0; }
+  .C .res b { color: #f1e6c8; }
+  .C .sep { background: #00000088; box-shadow: 1px 0 0 #ffffff18; }
+  .C .bar { background: #1c1b19; box-shadow: inset 0 1px 3px #000; border: 1px solid #6a5d40; }
+  .C .bar > i { background: linear-gradient(#5d93e6, #2f6fd6); }
+  .C .slot { background: #2a2826; border: 1px solid #55504a; border-radius: 2px; box-shadow: inset 0 1px 4px #000; }
+  .C .btn, .C .tool, .C .tabrow span, .C .card { background: url({{IMG:stein.png}}) 0 0 / 320px; color: #2a2724; border: 1px solid #1e1c1a;
+            box-shadow: inset 0 1px 0 #ffffff55, inset 0 -3px 0 #00000055, 0 2px 3px #000a; border-radius: 3px; font-weight: bold; text-shadow: 0 1px 0 #ffffff55; }
+  .C .tool svg, .C .btn svg { stroke: #2a2724; filter: drop-shadow(0 1px 0 #ffffff70); }
+  .C .tabrow span.on { background: #2f6fd6; color: #fff; text-shadow: 0 1px 0 #0008; box-shadow: inset 0 1px 0 #ffffff55, inset 0 -2px 0 #0005; }
+  .C .card { font-weight: normal; }
+  .C .card .n { font-weight: bold; }
+  .C .speed { background: url({{IMG:stein.png}}) 0 0 / 320px; color: #2a2724; border: 3px solid #6a5d40; box-shadow: inset 0 0 0 2px #2f6fd6, 0 2px 4px #000a; text-shadow: 0 1px 0 #fff6; }
+  .C .tip { background: #2a2826; color: #e8e0cc; border: 1px solid #6a5d40; border-radius: 2px; }
+  footer.page { max-width: 1320px; margin: 0 auto; padding: 10px 20px 50px; color: #a99c84; font-size: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Oberfläche für Wikinger-Siedler – Stilrichtung wählen</h1>
+  <p>Dreimal dieselbe Spielsituation: die Holzfällerhütte ist angewählt, das Baumenü ist offen, unten die Werkzeugleiste, oben die Ressourcenleiste. Holz, Pergament, Leder und Stein sind eigene Texturen aus dem Grafik-Werkzeug; der Hintergrund besteht aus den echten Spiel-Sprites.</p>
+  <p>Die Symbole der Werkzeugleiste sind hier nur einfache Platzhalter-Zeichnungen – die endgültigen rendere ich passend zur gewählten Richtung.</p>
+</header>
+<nav class="tabs"><div><a href="#A">A · Holz &amp; Eisen</a><a href="#B">B · Pergament &amp; Leder</a><a href="#C">C · Runen &amp; Stein</a></div></nav>
+{{VARIANTS}}
+<footer class="page">Sag mir einfach, welche Richtung (oder welche Mischung, z. B. „Panels von B, Knöpfe von A“) es werden soll – und was dir an einer Variante fehlt oder stört.</footer>
+<script>
+  // Bühne auf die verfügbare Breite skalieren
+  function fit() { document.querySelectorAll('.stage-wrap').forEach(w => { const s = w.clientWidth / 1280; w.querySelector('.stage').style.transform = 'scale(' + s + ')'; }); }
+  addEventListener('resize', fit); fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+  document.querySelectorAll('.tabrow').forEach(row => row.addEventListener('click', e => {
+    if (e.target.tagName !== 'SPAN') return; row.querySelectorAll('span').forEach(s => s.classList.toggle('on', s === e.target)); }));
+</script>
+</body>
+</html>

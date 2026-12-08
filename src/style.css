@@ -1,3 +1,31 @@
+/*
+ * Oberfläche im Stil „Pergament & Leder“:
+ * Fenster aus Pergament mit Lederrand und Ziernaht, Knöpfe aus Leder mit eingeprägten Symbolen.
+ * Aufbau: Variablen → Grundgerüst → Bausteine (Panel, Knopf, Reiter, Eingabe) → Bereiche → Dialoge → Handy.
+ */
+
+:root {
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", "DejaVu Serif", serif;
+  --parch: #e6d3a8;
+  --parch-light: #f1e4c4;
+  --parch-dark: #d6bf8c;
+  --ink: #3a2614;
+  --ink-soft: #6b4a2a;
+  --ink-faint: #8a6a44;
+  --rule: #a07c4c;
+  --leather: #5d361d;
+  --leather-dark: #2c180a;
+  --leather-text: #f3e2bd;
+  --stitch: #d2a468;
+  --good: #4f6a22;
+  --bad: #8a2a1a;
+  --tex-parch: url("./ui/assets/pergament.webp");
+  --tex-leather: url("./ui/assets/leder.webp");
+  --rim: 8px;
+  --gap: 12px;
+  --toolbar-h: 70px;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -8,12 +36,13 @@ body {
   height: 100%;
   overflow: hidden;
   background: #1b2633;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #f2ead8;
+  font-family: var(--serif);
+  color: var(--ink);
   /* Verhindert Browser-Gesten (Scrollen, Pinch-Zoom der Seite) auf Tablets */
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #game,
@@ -30,176 +59,551 @@ body {
   pointer-events: none;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ Panel: Pergament mit Lederrand */
+
 .panel {
   position: absolute;
   pointer-events: auto;
-  background: rgba(30, 22, 14, 0.82);
-  border: 1px solid #8a6a3f;
-  border-radius: 8px;
+  color: var(--ink);
   padding: 10px 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border: var(--rim) solid transparent;
+  border-radius: 11px;
+  background:
+    var(--tex-parch) 0 0 / 384px padding-box,
+    var(--tex-leather) 0 0 / 200px border-box;
+  background-color: var(--parch);
+  /* Ziernaht auf dem Leder: Umriss nach innen versetzt, liegt mitten auf dem Lederrand */
+  outline: 1.5px dashed var(--stitch);
+  outline-offset: calc(var(--rim) * -0.62);
+  /* Pergament leicht eingelegt (innen), Schatten nach außen */
+  box-shadow:
+    inset 0 0 0 1px var(--leather-dark),
+    inset 0 2px 4px rgba(58, 31, 12, 0.5),
+    inset 0 0 22px rgba(138, 90, 42, 0.28),
+    0 0 0 1px var(--leather-dark),
+    0 6px 16px rgba(0, 0, 0, 0.55);
 }
 
-#info {
-  top: 12px;
-  left: 12px;
-  min-width: 220px;
-  max-width: 300px;
-  font-size: 14px;
-  line-height: 1.5;
+.title {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a2a10;
+  line-height: 1.2;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
 }
 
-#info .title {
-  font-weight: 600;
-  color: #e8c07a;
-  margin-bottom: 4px;
-}
-
-#controls {
-  bottom: 12px;
-  right: 12px;
+.row {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 2px 0;
 }
 
-#controls button,
-#info-actions button,
-#mode-banner button {
-  min-width: 48px;
-  min-height: 48px; /* groß genug für Finger */
-  padding: 0 14px;
-  font-size: 16px;
-  color: #f2ead8;
-  background: #4a3622;
-  border: 1px solid #8a6a3f;
-  border-radius: 6px;
-  cursor: pointer;
+.label,
+.row .label {
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
 
-#controls button:active,
-#controls button.active,
-#info-actions button:active,
-#mode-banner button:active {
-  background: #6b4d2e;
-}
-
-#stats {
-  top: 12px;
-  right: 12px;
-  font-size: 12px;
-  color: #c9bba0;
+.row span:last-child {
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.label {
-  color: #c9bba0;
+/* Fortschrittsbalken */
+.progress {
+  height: 12px;
+  margin: 6px 0 4px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #c9b07c;
+  border: 1px solid #7a5530;
+  box-shadow: inset 0 1px 3px rgba(122, 90, 42, 0.8);
 }
 
+.progress > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#7c9a3c, var(--good));
+  transition: width 0.4s;
+}
+
+/* ------------------------------------------------------------------ Knöpfe aus Leder */
+
+#hud button,
+.modal button,
+#menu button {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--leather-text);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--leather-dark);
+  border-radius: 7px;
+  background: var(--tex-leather) 0 0 / 200px;
+  background-color: var(--leather);
+  box-shadow:
+    inset 0 0 0 3px #6a3f24,
+    inset 0 0 0 4px rgba(201, 154, 94, 0.55),
+    0 2px 3px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: filter 0.12s;
+}
+
+#hud button:hover,
+.modal button:hover,
+#menu button:hover {
+  filter: brightness(1.12);
+}
+
+#hud button:active,
+.modal button:active,
+#menu button:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 3px #4e2c17,
+    inset 0 2px 5px rgba(0, 0, 0, 0.6),
+    0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+#hud button:disabled,
+.modal button:disabled,
+#menu button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  filter: grayscale(0.4);
+  transform: none;
+}
+
+/* eingeschaltet (Bauplätze, Raster, Pause, gewählte Option): Naht golden, Leder dunkler */
+#hud button.active,
+.modal button.active {
+  filter: brightness(0.82);
+  box-shadow:
+    inset 0 0 0 3px #3e2210,
+    inset 0 0 0 4.5px #f0c46c,
+    inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  color: #ffe9b0;
+}
+
+#hud button.danger,
+.modal button.danger,
+#menu button.danger {
+  background:
+    linear-gradient(rgba(122, 30, 14, 0.55), rgba(122, 30, 14, 0.55)),
+    var(--tex-leather) 0 0 / 200px;
+  background-color: #6a2414;
+}
+
+#hud button.confirm {
+  background:
+    linear-gradient(rgba(60, 90, 20, 0.55), rgba(60, 90, 20, 0.55)),
+    var(--tex-leather) 0 0 / 200px;
+}
+
+/* Eingabefelder: helles, eingelegtes Pergament */
+input[type="text"] {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink);
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--parch-light);
+  box-shadow: inset 0 1px 3px rgba(122, 90, 42, 0.5);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+input[type="text"]::placeholder {
+  color: var(--ink-faint);
+}
+
+input[type="text"]:focus {
+  outline: 2px solid #c99a5e;
+  outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------------ Werkzeugleiste */
+
 #controls {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  max-width: calc(100vw - 24px);
+  bottom: var(--gap);
+  right: var(--gap);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+#controls button.tool {
+  width: 50px;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+#controls button.tool svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* eingeprägt: dunkle Kante oben, helle unten */
+  filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 0 rgba(255, 220, 160, 0.25));
+}
+
+#controls button.speed {
+  width: 58px;
+  height: 58px;
+  margin: -6px 2px;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ Infofeld */
+
+#info {
+  top: var(--gap);
+  left: var(--gap);
+  width: 340px;
+  max-width: calc(100vw - 2 * var(--gap));
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 15px;
+  line-height: 1.45;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
+#info .title.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+}
+
+#info .title.with-icon img.icon {
+  width: 56px;
+  height: 56px;
+  margin: -4px 0 -2px -2px;
+  flex: none;
+  filter: drop-shadow(0 2px 2px rgba(58, 31, 12, 0.45));
+}
+
+#info-rows {
+  color: var(--ink);
+}
+
+/* Freies Feld: erst das Baumenü, dann die Geländeangaben (klein) */
+#info:has(button.build) {
+  display: flex;
+  flex-direction: column;
+}
+
+#info:has(button.build) .title {
+  order: 0;
+}
+
+#info:has(button.build) #info-actions {
+  order: 1;
+  margin-top: 0;
+}
+
+#info:has(button.build) #info-rows {
+  order: 2;
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(160, 124, 76, 0.5);
+  font-size: 0.88em;
+}
+
+#info:has(button.build) #info-debug {
+  order: 3;
 }
 
 #info-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 #info-actions:empty {
   display: none;
 }
 
-#info-actions button {
+#info-actions > button:not(.build) {
+  flex: 1 1 auto;
   font-size: 14px;
-  min-height: 44px;
 }
 
-#info-actions button:disabled {
-  opacity: 0.4;
-  cursor: default;
+/* Baumenü: Karten aus hellem Pergament */
+#info-actions:has(button.build) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-#info-actions button.danger {
-  background: #5a2a20;
-  border-color: #9a4a3a;
+#info-actions:has(button.build) > button:not(.build),
+#info-actions > .tabs {
+  grid-column: 1 / -1;
 }
 
-#mode-banner {
-  top: 52px; /* unter der FPS-Zeile */
-  left: 50%;
-  transform: translateX(-50%);
+#hud #info-actions button.build {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-height: 0;
+  padding: 4px 3px 6px;
+  color: var(--ink);
+  text-shadow: none;
+  font-weight: 400;
+  background: #efe0bb;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(122, 90, 42, 0.45);
+}
+
+#hud #info-actions button.build:hover {
+  background: #f6ead0;
+  filter: none;
+}
+
+#hud #info-actions button.build:active {
+  background: #e6d3a8;
+  box-shadow: inset 0 1px 3px rgba(122, 90, 42, 0.6);
+}
+
+#info-actions button.build > img.icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  margin-top: -2px;
+  filter: drop-shadow(0 2px 2px rgba(58, 31, 12, 0.35));
+}
+
+.build-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 0;
+  width: 100%;
+}
+
+.build-name {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.15;
+  min-height: 2.3em;
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 15px;
+  justify-content: center;
+  overflow-wrap: anywhere;
 }
 
-#toast {
-  bottom: 84px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 14px;
-  color: #f6d9a0;
+.build-cost {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
+
+.build-cost span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.build-cost img.icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Reiter im Baumenü */
+#info-actions > .tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+#hud #info-actions .tabs button.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 4px;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#hud #info-actions .tabs button.tab.on {
+  background: var(--parch-light);
+  color: #4a2a10;
+  text-shadow: none;
+  border-color: var(--rule);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  filter: none;
+}
+
+/* ------------------------------------------------------------------ Lager, Reiche, Hinweise */
 
 #stock {
-  bottom: 12px;
-  left: 12px;
-  font-size: 13px;
-  line-height: 1.5;
-  min-width: 150px;
+  bottom: var(--gap);
+  left: var(--gap);
+  min-width: 170px;
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
 
 #stock .title {
-  font-weight: 600;
-  color: #e8c07a;
-  margin-bottom: 2px;
-}
-
-.row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-#mode-banner button.confirm {
-  background: #3f6a2e;
-  border-color: #6f9a4e;
-  font-weight: 600;
-}
-
-#stock .title {
   cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+#stock .stock-grid {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: start;
+  gap: 2px 10px;
+  margin: 2px 0 4px;
+}
+
+#stock .stock-tile {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  font-weight: 700;
+}
+
+#stock .stock-tile img {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 1px 1px rgba(58, 31, 12, 0.4));
+}
+
+#stock .stock-heading {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+#stats {
+  top: var(--gap);
+  right: var(--gap);
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  padding: 6px 10px;
+}
+
+#stats:has(#stats-text:empty):has(#realms:empty) {
+  display: none;
+}
+
+#realms {
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: flex-end;
+}
+
+#realms .realm.me {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+#realms .stalemate {
+  flex-basis: 100%;
+  text-align: right;
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.realm-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: -1px;
+  box-shadow: 0 0 0 1px rgba(44, 24, 10, 0.6);
+}
+
+#mode-banner {
+  top: var(--gap);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  max-width: calc(100vw - 2 * var(--gap));
+}
+
+#toast {
+  bottom: calc(var(--toolbar-h) + var(--gap) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 600;
+  color: #4a2a10;
+  padding: 6px 14px;
+  white-space: nowrap;
+  max-width: calc(100vw - 2 * var(--gap));
+  white-space: normal;
+  text-align: center;
 }
 
 /* ------------------------------------------------------------------ Debug */
 
-#info {
-  max-height: calc(100vh - 110px);
-  overflow-y: auto;
-}
-
 #info-debug {
   margin-top: 10px;
   padding-top: 8px;
-  border-top: 1px dashed #7a9ad0;
+  border-top: 1px dashed #3a5a8a;
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 12px;
   line-height: 1.45;
+  color: #1f3556;
 }
 
 #info-debug .debug-title {
-  color: #8fb0e8;
+  color: #2a4a7a;
   font-weight: 600;
   margin-bottom: 4px;
+}
+
+#info-debug .label {
+  color: #3a5a8a;
 }
 
 #info-debug .row span:last-child {
@@ -218,193 +622,19 @@ body {
   display: none;
 }
 
-#info-debug-actions button {
+#hud #info-debug-actions button {
   min-height: 34px;
-  min-width: 34px;
   padding: 0 8px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 12px;
-  color: #e8eefa;
-  background: #2a3a58;
-  border: 1px solid #5a7ab0;
-  border-radius: 5px;
-  cursor: pointer;
+  font-weight: 400;
 }
 
-#info-debug-actions button:active {
-  background: #3a5080;
-}
-
-#info-debug-actions button:disabled {
-  opacity: 0.4;
-}
-
-body.debug #stats {
-  border-color: #5a7ab0;
-}
-
-/* ------------------------------------------------------------------ Handy */
-/*
- * Schmale Bildschirme: alles an die Ränder, nichts übereinander.
- * Oben: Infofeld (mit eigener Scrollleiste)
- * Unten: Lager (einklappbar) links über der Button-Leiste, Hinweisleiste darüber
- */
-@media (max-width: 700px) {
-  .panel {
-    padding: 8px 10px;
-  }
-
-  #stats {
-    display: none;
-  }
-
-  #info {
-    top: calc(8px + env(safe-area-inset-top));
-    left: calc(8px + env(safe-area-inset-left));
-    right: calc(8px + env(safe-area-inset-right));
-    min-width: 0;
-    max-width: none;
-    max-height: 34vh;
-    overflow-y: auto;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  #info-actions button {
-    min-height: 40px;
-    font-size: 13px;
-    padding: 0 10px;
-  }
-
-  #controls {
-    left: calc(8px + env(safe-area-inset-left));
-    right: calc(8px + env(safe-area-inset-right));
-    bottom: calc(8px + env(safe-area-inset-bottom));
-    max-width: none;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    gap: 6px;
-    padding: 6px;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #controls button {
-    flex: 0 0 auto;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 10px;
-    font-size: 14px;
-  }
-
-  #stock {
-    left: calc(8px + env(safe-area-inset-left));
-    bottom: calc(76px + env(safe-area-inset-bottom));
-    min-width: 0;
-    font-size: 12px;
-  }
-
-  #mode-banner {
-    top: auto;
-    left: calc(8px + env(safe-area-inset-left));
-    right: calc(8px + env(safe-area-inset-right));
-    bottom: calc(76px + env(safe-area-inset-bottom));
-    transform: none;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 13px;
-  }
-
-  #mode-banner span {
-    flex: 1 1 100%;
-  }
-
-  /* Während der Straßenbau-Leiste das Lager ausblenden, damit nichts übereinanderliegt */
-  #mode-banner:not(.hidden) ~ #stock {
-    display: none;
-  }
-
-  #mode-banner button {
-    flex: 1 1 0;
-    min-height: 44px;
-  }
-
-  #toast {
-    bottom: auto;
-    top: calc(36vh + 16px);
-    left: calc(8px + env(safe-area-inset-left));
-    right: calc(8px + env(safe-area-inset-right));
-    transform: none;
-    text-align: center;
-  }
-}
-
-/* Handy quer: wenig Höhe, Infofeld schmal an die linke Seite */
-@media (max-height: 500px) and (orientation: landscape) {
-  #stats {
-    display: none;
-  }
-
-  #info {
-    top: 8px;
-    left: calc(8px + env(safe-area-inset-left));
-    right: auto;
-    width: 260px;
-    max-height: calc(100vh - 92px);
-    overflow-y: auto;
-    font-size: 13px;
-  }
-
-  #controls {
-    left: auto;
-    right: calc(8px + env(safe-area-inset-right));
-    bottom: 8px;
-    max-width: calc(100vw - 300px);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  #controls button {
-    flex: 0 0 auto;
-    min-height: 40px;
-  }
-
-  #stock {
-    left: auto;
-    right: calc(8px + env(safe-area-inset-right));
-    top: 8px;
-    bottom: auto;
-  }
-
-  #mode-banner {
-    top: 8px;
-    left: calc(276px + env(safe-area-inset-left));
-    right: calc(160px + env(safe-area-inset-right));
-    transform: none;
-    flex-wrap: wrap;
-  }
-}
-
-/* Debug: Infofeld breiter, Lageranzeige nicht unendlich breit */
 body.debug #info {
-  max-width: 400px;
+  width: 400px;
 }
 
-#stock {
-  max-width: 280px;
-}
-
-@media (max-width: 700px) {
-  body.debug #info {
-    max-width: none;
-    max-height: 45vh;
-  }
-}
-
-.row .label {
-  white-space: nowrap;
-}
-
-/* ------------------------------------------------------------------ Menü / Spielstände */
+/* ------------------------------------------------------------------ Dialoge */
 
 #menu,
 #economy,
@@ -415,53 +645,40 @@ body.debug #info {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 8, 5, 0.55);
+  padding: 16px;
+  background: rgba(20, 12, 4, 0.55);
   z-index: 10;
 }
 
-#menu .menu-box,
-#economy .menu-box,
-#newgame .menu-box,
-#victory .menu-box {
+.menu-box {
   position: relative;
-  width: min(560px, calc(100vw - 24px));
-  max-height: calc(100vh - 48px);
+  width: min(580px, 100%);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
-  font-size: 14px;
+  overscroll-behavior: contain;
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 14px 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
 }
 
-#menu .title,
-#economy .title,
-#newgame .title,
-#victory .title {
-  font-weight: 600;
-  color: #e8c07a;
-  font-size: 16px;
-  margin-bottom: 10px;
+.menu-box .title {
+  font-size: 22px;
+  margin-bottom: 12px;
 }
 
-#menu button,
-#economy button,
-#newgame button,
-#victory button {
-  min-height: 40px;
-  padding: 0 12px;
-  font-size: 14px;
-  color: #f2ead8;
-  background: #4a3622;
-  border: 1px solid #8a6a3f;
-  border-radius: 6px;
-  cursor: pointer;
+.menu-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(160, 124, 76, 0.5);
 }
 
-#menu button.danger,
-#economy button.danger,
-#newgame button.danger,
-#victory button.danger {
-  background: #5a2a20;
-  border-color: #9a4a3a;
-}
-
+/* Spielstände */
 .menu-save {
   display: flex;
   gap: 8px;
@@ -471,21 +688,13 @@ body.debug #info {
 .menu-save input {
   flex: 1;
   min-width: 0;
-  min-height: 40px;
-  padding: 0 10px;
-  font-size: 15px;
-  color: #f2ead8;
-  background: #1f170f;
-  border: 1px solid #8a6a3f;
-  border-radius: 6px;
 }
 
 #save-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 12px;
-  color: #c9bba0;
+  color: var(--ink-soft);
 }
 
 .save-row {
@@ -493,7 +702,8 @@ body.debug #info {
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 248, 225, 0.45);
+  border: 1px solid rgba(160, 124, 76, 0.45);
   border-radius: 6px;
 }
 
@@ -503,70 +713,63 @@ body.debug #info {
 }
 
 .save-name {
-  color: #f2ead8;
+  color: var(--ink);
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .save-meta {
-  font-size: 12px;
-  color: #c9bba0;
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
-.menu-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+.save-row button {
+  min-height: 40px !important;
+  font-size: 14px !important;
+  padding: 0 10px !important;
 }
 
-@media (max-width: 520px) {
-  .save-row {
-    flex-wrap: wrap;
-  }
-
-  .save-info {
-    flex-basis: 100%;
-  }
-}
-
-/* ------------------------------------------------------------------ Fenster Wirtschaft */
-
+/* Wirtschaft */
 #economy h3 {
-  margin: 14px 0 4px;
-  font-size: 15px;
-  color: #e8c07a;
+  margin: 16px 0 4px;
+  font-size: 17px;
+  color: #4a2a10;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
 }
 
 #economy h4 {
   margin: 10px 0 4px;
-  font-size: 14px;
-  color: #f2ead8;
+  font-size: 15px;
+  color: var(--ink);
 }
 
 .eco-hint {
   margin: 0 0 6px;
-  font-size: 12px;
-  color: #c9bba0;
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
 .eco-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .eco-table th,
 .eco-table td {
-  padding: 3px 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 4px 6px;
+  border-bottom: 1px solid rgba(160, 124, 76, 0.4);
   text-align: left;
 }
 
 .eco-table th {
-  color: #c9bba0;
-  font-weight: 500;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 13px;
 }
 
 .eco-table .num {
@@ -574,12 +777,20 @@ body.debug #info {
 }
 
 .eco-reached {
-  color: #9fd08a;
+  color: var(--good);
+  font-weight: 700;
+}
+
+.eco-ware img.icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  margin-right: 6px;
 }
 
 .eco-order {
   margin: 0;
-  padding-left: 22px;
+  padding-left: 24px;
 }
 
 .eco-order li {
@@ -594,30 +805,30 @@ body.debug #info {
 }
 
 #economy .eco-order button {
-  min-height: 32px;
-  min-width: 36px;
+  min-height: 36px;
+  min-width: 40px;
   padding: 0 8px;
-  font-size: 12px;
-}
-
-#economy .eco-order button:disabled {
-  opacity: 0.3;
-}
-
-#economy .eco-reset {
-  margin-top: 6px;
-  min-height: 34px;
   font-size: 13px;
 }
 
-/* ------------------------------------------------------------------ Neue Partie und Sieg */
+#economy .eco-reset {
+  margin-top: 8px;
+  min-height: 38px;
+  font-size: 14px;
+}
 
+/* Neue Partie */
 .ng-row {
   display: grid;
-  grid-template-columns: 7.5em minmax(0, 1fr);
+  grid-template-columns: 7em minmax(0, 1fr);
   gap: 8px;
   align-items: center;
   margin-bottom: 12px;
+}
+
+.ng-row > span {
+  color: var(--ink-soft);
+  font-weight: 600;
 }
 
 .ng-choices {
@@ -626,81 +837,35 @@ body.debug #info {
   gap: 6px;
 }
 
-#newgame .ng-choices button.active {
-  background: #8a6a3f;
-  border-color: #e8c07a;
-  color: #fff;
+.ng-row input {
+  width: 100%;
 }
 
-.ng-row input {
-  min-height: 40px;
-  padding: 0 10px;
-  font-size: 16px;
-  color: #f2ead8;
-  background: #1f170f;
-  border: 1px solid #8a6a3f;
-  border-radius: 6px;
-  width: 100%;
+/* gewählte Option: helles Pergament statt Leder, damit sie sofort auffällt */
+.modal .ng-choices button.active {
+  background: var(--parch-light);
+  color: #4a2a10;
+  text-shadow: none;
+  border-color: var(--leather);
+  filter: none;
+  box-shadow:
+    inset 0 0 0 2px var(--leather),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Hauptknopf eines Dialogs (Starten, Weiterspielen): grün getöntes Leder */
+#ng-start,
+#vic-continue {
+  background:
+    linear-gradient(rgba(60, 90, 20, 0.5), rgba(60, 90, 20, 0.5)),
+    var(--tex-leather) 0 0 / 200px !important;
 }
 
 .ng-note {
-  color: #c9bba0;
-  font-size: 13px;
-  margin: -4px 0 12px;
-}
-
-#victory .vic-sub {
-  color: #c9bba0;
-  margin-bottom: 12px;
-}
-
-#victory table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 12px;
-}
-
-#victory th,
-#victory td {
-  padding: 5px 6px;
-  border-bottom: 1px solid rgba(232, 192, 122, 0.2);
-  text-align: right;
-  white-space: nowrap;
-}
-
-#victory th:first-child,
-#victory td:first-child {
-  text-align: left;
-}
-
-.realm-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 6px;
-  vertical-align: -1px;
-  border: 1px solid rgba(0, 0, 0, 0.4);
-}
-
-#realms {
-  margin-top: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  justify-content: flex-end;
-}
-
-#realms .realm.me {
-  color: #f2ead8;
-  font-weight: 600;
-}
-
-#realms .stalemate {
-  flex-basis: 100%;
-  text-align: right;
-  color: #e8c07a;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-style: italic;
+  margin: -2px 0 4px;
 }
 
 #newgame .menu-footer {
@@ -711,152 +876,407 @@ body.debug #info {
   flex: 1;
 }
 
-#newgame button.hidden,
-#victory .hidden {
-  display: none;
+#newgame #ng-start {
+  min-width: 120px;
+}
+
+/* Sieg */
+#victory .title {
+  font-size: 26px;
+  text-align: center;
+}
+
+#victory .vic-sub {
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 12px;
 }
 
 #victory table {
   display: block;
   overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
 }
 
-/* Handy: Rangliste der Reiche als schmale Leiste oben, das Infofeld rückt darunter */
+#victory th,
+#victory td {
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(160, 124, 76, 0.4);
+  text-align: right;
+  white-space: nowrap;
+}
+
+#victory th {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+#victory th:first-child,
+#victory td:first-child {
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------ Handy hochkant und schmale Fenster */
+/*
+ * Oben:   Reiche (schmale Leiste), darunter Lager (eingeklappt) und Hinweise
+ * Unten:  Werkzeugleiste über die ganze Breite, darüber das Infofeld als Blatt von unten
+ * Straßenbau: Hinweisleiste unten statt Infofeld
+ */
 @media (max-width: 700px) {
-  #stats {
-    display: block;
-    top: calc(8px + env(safe-area-inset-top));
-    left: calc(8px + env(safe-area-inset-left));
-    right: calc(8px + env(safe-area-inset-right));
-    padding: 4px 10px;
+  :root {
+    --rim: 6px;
+    --gap: 6px;
+    --toolbar-h: 58px;
+  }
+
+  .panel {
+    padding: 7px 9px;
+    border-radius: 9px;
+  }
+
+  .title {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  #controls {
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    bottom: calc(var(--gap) + env(safe-area-inset-bottom));
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  #controls button.tool {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 56px;
+    height: 44px;
+  }
+
+  #controls button.tool svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  #controls button.speed {
+    flex: 0 0 50px;
+    width: 50px;
+    max-width: none;
+    height: 50px;
+    margin: -5px 0;
+    font-size: 15px;
+  }
+
+  /* Infofeld als Blatt über der Werkzeugleiste */
+  #info {
+    top: auto;
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    bottom: calc(var(--toolbar-h) + 2 * var(--gap) + 4px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    max-height: 46vh;
+    max-height: 46dvh;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  #info .title.with-icon img.icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  #info-actions > button:not(.build) {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 0 10px;
+  }
+
+  #info-actions:has(button.build) {
+    grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  }
+
+  #info-actions button.build > img.icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .build-name {
     font-size: 12px;
   }
 
-  #stats:has(#realms:empty) {
-    display: none;
+  #hud #info-actions .tabs button.tab {
+    font-size: 12.5px;
+    min-height: 38px;
+  }
+
+  /* Lager oben links, eingeklappt; aufgeklappt mit eigener Scrollleiste */
+  #stock {
+    top: calc(var(--gap) + env(safe-area-inset-top));
+    bottom: auto;
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    min-width: 0;
+    max-width: calc(100vw - 2 * var(--gap));
+    max-height: 40vh;
+    overflow-y: auto;
+    font-size: 13px;
+  }
+
+  #stock .title {
+    font-size: 14px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  #stock .stock-grid {
+    grid-template-columns: repeat(5, auto);
+  }
+
+  #stock .stock-tile {
+    min-width: 40px;
+  }
+
+  /* Reiche oben als schmale Leiste über die ganze Breite, das Lager rückt darunter */
+  #stats {
+    top: calc(var(--gap) + env(safe-area-inset-top));
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+
+  body:has(#realms:not(:empty)) #stock {
+    top: calc(44px + env(safe-area-inset-top));
+  }
+
+  body:has(#realms:not(:empty)) #toast {
+    top: calc(92px + env(safe-area-inset-top));
   }
 
   #stats-text {
     display: none;
   }
 
+  #stats:has(#realms:empty) {
+    display: none;
+  }
+
   #realms {
     margin-top: 0;
-    justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     white-space: nowrap;
-    gap: 10px;
+    gap: 8px;
     scrollbar-width: none;
   }
 
-  body:has(#realms:not(:empty)) #info {
-    top: calc(42px + env(safe-area-inset-top));
-    max-height: calc(34vh - 34px);
+  #realms .stalemate {
+    flex-basis: auto;
+  }
+
+  /* Straßenbau: Hinweisleiste unten, Infofeld solange weg */
+  #mode-banner {
+    top: auto;
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    bottom: calc(var(--toolbar-h) + 2 * var(--gap) + 4px + env(safe-area-inset-bottom));
+    transform: none;
+    max-width: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  #mode-banner span {
+    flex: 1 1 100%;
+  }
+
+  #mode-banner button {
+    flex: 1 1 0;
+  }
+
+  body:has(#mode-banner:not(.hidden)) #info {
+    display: none;
+  }
+
+  #toast {
+    top: calc(52px + env(safe-area-inset-top));
+    bottom: auto;
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    transform: none;
+    font-size: 14px;
+  }
+
+  body.debug #info {
+    width: auto;
+  }
+
+  /* Dialoge fast bildschirmfüllend, Knöpfe unten immer sichtbar */
+  #menu,
+  #economy,
+  #newgame,
+  #victory {
+    padding: calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));
+    align-items: stretch;
+  }
+
+  .menu-box {
+    width: 100%;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px 0;
+    font-size: 14px;
+  }
+
+  #newgame .menu-box,
+  #victory .menu-box,
+  #menu .menu-box {
+    margin: auto 0;
+    max-height: 100%;
+  }
+
+  .menu-box .title {
+    font-size: 19px;
+  }
+
+  .menu-footer {
+    position: sticky;
+    bottom: 0;
+    margin: 12px -12px 0;
+    padding: 8px 12px calc(10px);
+    background: var(--tex-parch) 0 0 / 384px;
+    background-color: var(--parch);
+    border-top: 1px solid var(--rule);
+  }
+
+  .ng-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .ng-choices button {
+    flex: 1 1 auto;
+  }
+
+  /* Fußleiste: Knöpfe teilen sich die Breite, der Hauptknopf steht vorn und groß */
+  .menu-footer {
+    flex-wrap: wrap;
+  }
+
+  .menu-footer > span {
+    display: none;
+  }
+
+  .menu-footer > button {
+    flex: 1 1 40%;
+  }
+
+  #ng-start,
+  #vic-continue {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .save-row {
+    flex-wrap: wrap;
+  }
+
+  .save-info {
+    flex-basis: 100%;
   }
 }
 
-/* ------------------------------------------------------------------ Icons (Waren, Gebäude) */
+/* Handy quer: wenig Höhe – Infofeld schmal links, Leiste unten rechts */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --rim: 6px;
+    --gap: 6px;
+    --toolbar-h: 54px;
+  }
 
-#stock .stock-grid {
-  display: grid;
-  grid-template-columns: repeat(6, auto);
-  justify-content: start;
-  gap: 2px 12px;
-  margin: 2px 0 4px;
-}
+  #stats {
+    display: none;
+  }
 
-#stock .stock-tile {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  min-width: 48px;
-}
-
-#stock .stock-tile img {
-  width: 26px;
-  height: 26px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
-}
-
-#stock .stock-heading {
-  font-size: 11px;
-  color: #c9bba0;
-  margin-top: 2px;
-}
-
-#info-actions:has(button.build) {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-#info-actions button.build {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 2px 5px;
-  min-height: 0;
-  text-align: center;
-}
-
-#info-actions button.build > img.icon {
-  width: 52px;
-  height: 52px;
-  flex: none;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
-}
-
-.build-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  min-width: 0;
-  width: 100%;
-}
-
-.build-name {
-  font-weight: 600;
-  font-size: 12px;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.build-cost {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #d9c9a8;
-}
-
-.build-cost span {
-  display: inline-flex;
-  align-items: center;
-  gap: 1px;
-}
-
-.build-cost img.icon {
-  width: 16px;
-  height: 16px;
-}
-
-/* Knöpfe ohne Bild (Flagge, Straße …) über die ganze Breite des Rasters */
-#info-actions:has(button.build) > button:not(.build) {
-  grid-column: 1 / -1;
-}
-
-.eco-ware img.icon {
-  width: 22px;
-  height: 22px;
-  vertical-align: middle;
-  margin-right: 6px;
-}
-
-/* Infofeld endet über der Lageranzeige (beide links), damit nichts durchscheint */
-@media (min-width: 701px) {
   #info {
-    max-height: calc(100vh - 210px);
+    top: calc(var(--gap) + env(safe-area-inset-top));
+    bottom: auto;
+    left: calc(var(--gap) + env(safe-area-inset-left));
+    right: auto;
+    width: 320px;
+    max-height: calc(100vh - 2 * var(--gap));
+    max-height: calc(100dvh - 2 * var(--gap));
+    font-size: 13px;
+  }
+
+  #info-actions:has(button.build) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #hud #info-actions .tabs button.tab {
+    font-size: 12px;
+    padding: 0 2px;
+    min-height: 34px;
+  }
+
+  #controls {
+    left: auto;
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    bottom: var(--gap);
+    max-width: calc(100vw - 350px);
+    justify-content: flex-end;
+  }
+
+  #controls button.tool {
+    flex: 0 1 46px;
+    width: 46px;
+    height: 42px;
+  }
+
+  #controls button.speed {
+    flex: 0 0 48px;
+    height: 48px;
+  }
+
+  #stock {
+    top: calc(var(--gap) + env(safe-area-inset-top));
+    bottom: auto;
+    left: auto;
+    right: calc(var(--gap) + env(safe-area-inset-right));
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+
+  #mode-banner {
+    top: var(--gap);
+    bottom: auto;
+    left: calc(332px + env(safe-area-inset-left));
+    right: calc(var(--gap) + env(safe-area-inset-right) + 200px);
+    transform: none;
+  }
+
+  body:has(#mode-banner:not(.hidden)) #info {
+    display: block;
+  }
+
+  #toast {
+    top: auto;
+    bottom: calc(var(--toolbar-h) + 2 * var(--gap));
+    left: auto;
+    right: var(--gap);
+    transform: none;
+  }
+
+  .menu-box {
+    max-height: calc(100dvh - 12px);
   }
 }

@@ -12,7 +12,12 @@ export interface PanelAction {
   icon?: string;
   name?: string;
   cost?: [ware: string, count: number, name: string][];
+  /** Bau-Knöpfe: Reiter im Baumenü (z. B. "Nahrung"). */
+  category?: string;
 }
+
+/** Reihenfolge der Reiter im Baumenü. */
+const CATEGORY_ORDER = ["Baustoffe", "Nahrung", "Metall", "Land"];
 
 /** Eine Ware in der Lageranzeige. */
 export interface StockItem {
@@ -25,6 +30,10 @@ export interface PanelContent {
   /** Eindeutig für das Ausgewählte (z. B. "building:12"), damit Buttons immer zum richtigen Objekt gehören. */
   id: string;
   title: string;
+  /** Bild neben dem Titel (Icon-Schlüssel, z. B. building_sawmill_icon). */
+  icon?: string;
+  /** Fortschrittsbalken 0..1 unter den Zeilen (Baustelle). */
+  progress?: number;
   rows: [string, string][];
   actions?: PanelAction[];
   /** Text, wenn es keine Zeilen gibt. */
@@ -50,6 +59,8 @@ export class Hud {
   private readonly debugActions = $<HTMLDivElement>("info-debug-actions");
   private lastRowsKey = "";
   private lastActionsKey = "";
+  /** Gewählter Reiter im Baumenü (bleibt beim Wechsel des Feldes erhalten). */
+  private category = CATEGORY_ORDER[0];
 
   readonly btnZoomIn = $<HTMLButtonElement>("btn-zoom-in");
   readonly btnZoomOut = $<HTMLButtonElement>("btn-zoom-out");
@@ -61,7 +72,7 @@ export class Hud {
   readonly btnEconomy = $<HTMLButtonElement>("btn-economy");
   readonly btnModeCancel = $<HTMLButtonElement>("btn-mode-cancel");
   readonly btnModeConfirm = $<HTMLButtonElement>("btn-mode-confirm");
-  private stockCollapsed = window.matchMedia("(max-width: 700px)").matches;
+  private stockCollapsed = window.matchMedia("(max-width: 700px), (max-height: 500px)").matches;
 
   constructor() {
     // Nach einem Klick den Fokus abgeben, sonst löst die Leertaste (Pause) den Button erneut aus
@@ -74,6 +85,11 @@ export class Hud {
         const btn = (e.target as HTMLElement).closest("button");
         if (!btn || btn.disabled) return;
         e.stopPropagation();
+        if (btn.dataset.tab) {
+          this.category = btn.dataset.tab;
+          this.applyCategory();
+          return;
+        }
         this.handlers[Number(btn.dataset.index)]?.();
       });
     }
@@ -82,27 +98,70 @@ export class Hud {
   showPanel(content: PanelContent): void {
     // Zeilen und Buttons getrennt nur bei Änderung neu aufbauen:
     // Zahlen dürfen sich laufend ändern, Buttons sollen beim Antippen nicht verschwinden
-    const rowsKey = JSON.stringify([content.id, content.title, content.rows, content.hint, content.debug?.rows]);
+    const progress = content.progress === undefined ? undefined : Math.round(content.progress * 100);
+    const rowsKey = JSON.stringify([content.id, content.title, content.icon, progress, content.rows, content.hint, content.debug?.rows]);
     if (rowsKey !== this.lastRowsKey) {
       this.lastRowsKey = rowsKey;
-      this.infoTitle.textContent = content.title;
+      const img = content.icon ? iconImg(content.icon, 56, content.title) : null;
+      const text = document.createElement("span");
+      text.textContent = content.title;
+      this.infoTitle.replaceChildren(...(img ? [img, text] : [text]));
+      this.infoTitle.classList.toggle("with-icon", !!img);
       if (content.rows.length === 0) this.infoRows.textContent = content.hint ?? "";
       else this.infoRows.replaceChildren(...content.rows.map(([k, v]) => row(k, v)));
+      if (progress !== undefined) {
+        const bar = document.createElement("div");
+        bar.className = "progress";
+        bar.title = `${progress} %`;
+        const fill = document.createElement("i");
+        fill.style.width = `${progress}%`;
+        bar.append(fill);
+        this.infoRows.append(bar);
+      }
       this.debugBox.classList.toggle("hidden", !content.debug);
       if (content.debug) this.debugRows.replaceChildren(...content.debug.rows.map(([k, v]) => row(k, v)));
     }
-    const label = (a: PanelAction) => [a.label, a.enabled, a.danger];
+    const label = (a: PanelAction) => [a.label, a.enabled, a.danger, a.category];
     const actionsKey = JSON.stringify([content.id, content.actions?.map(label), content.debug?.actions.map(label)]);
     if (actionsKey !== this.lastActionsKey) {
       this.lastActionsKey = actionsKey;
-      this.infoActions.replaceChildren(...(content.actions ?? []).map(button));
+      const actions = content.actions ?? [];
+      const buttons = actions.map(button);
+      // Baumenü: Reiter, sobald die Bau-Knöpfe aus mehr als einer Kategorie kommen
+      const cats = CATEGORY_ORDER.filter((c) => actions.some((a) => a.category === c));
+      const parts: HTMLElement[] = [];
+      if (cats.length > 1) {
+        const tabs = document.createElement("div");
+        tabs.className = "tabs";
+        for (const c of cats) {
+          const t = document.createElement("button");
+          t.className = "tab";
+          t.dataset.tab = c;
+          t.textContent = c;
+          tabs.append(t);
+        }
+        parts.push(tabs);
+      }
+      this.infoActions.replaceChildren(...parts, ...buttons);
       this.debugActions.replaceChildren(...(content.debug?.actions ?? []).map(button));
+      this.applyCategory();
     }
     // Die Klick-Funktionen immer aktualisieren, auch wenn die Buttons bleiben
     this.handlers = [...(content.actions ?? []), ...(content.debug?.actions ?? [])].map((a) => a.onClick);
-    [...this.infoActions.children, ...this.debugActions.children].forEach((btn, i) => {
+    [...this.infoActions.querySelectorAll(":scope > button"), ...this.debugActions.children].forEach((btn, i) => {
       (btn as HTMLButtonElement).dataset.index = String(i);
     });
+  }
+
+  /** Nur die Bau-Knöpfe des gewählten Reiters zeigen (fehlt er hier, den ersten vorhandenen). */
+  private applyCategory(): void {
+    const tabs = [...this.infoActions.querySelectorAll<HTMLButtonElement>("button.tab")];
+    if (!tabs.length) return;
+    if (!tabs.some((t) => t.dataset.tab === this.category)) this.category = tabs[0].dataset.tab!;
+    for (const t of tabs) t.classList.toggle("on", t.dataset.tab === this.category);
+    for (const b of this.infoActions.querySelectorAll<HTMLButtonElement>(":scope > button[data-cat]")) {
+      b.classList.toggle("hidden", b.dataset.cat !== this.category);
+    }
   }
 
   private handlers: (() => void)[] = [];
@@ -235,6 +294,7 @@ function button(a: PanelAction): HTMLButtonElement {
   }
   btn.disabled = a.enabled === false;
   if (a.danger) btn.className = "danger";
+  if (a.category) btn.dataset.cat = a.category;
   return btn;
 }
 

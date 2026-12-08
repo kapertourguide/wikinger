@@ -90,6 +90,8 @@ async function start() {
   // Debugmodus: Adresse mit ?debug=1 öffnen oder Taste I (wird weiter unten eingeschaltet)
   const debugFromUrl = new URLSearchParams(location.search).has("debug");
   controller.refresh();
+  // Nur im Entwicklungsmodus: Zugriff für Tests im Browser (z. B. Feld auswählen in der Handy-Vorschau)
+  if (import.meta.env.DEV) (window as unknown as { __game: unknown }).__game = { controller, camera, getWorld: () => world };
 
   let speedIndex = 0;
   const speeds = () => (controller.debug ? DEBUG_SPEEDS : SPEEDS);

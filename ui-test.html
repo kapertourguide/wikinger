@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<title>UI-Test – Wikinger-Siedler</title>
+<!-- Nur für die Entwicklung: das Spiel in festen Bildschirmgrößen (Handy hochkant/quer, Desktop) -->
+<style>
+  body { margin: 0; background: #111; color: #ccc; font: 13px sans-serif; }
+  .wrap { display: flex; gap: 16px; padding: 10px; align-items: flex-start; flex-wrap: wrap; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 4px; }
+  .frame { overflow: hidden; border: 1px solid #444; }
+  iframe { border: 0; transform-origin: 0 0; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+  // ?v=portrait|landscape|desktop|all  &s=Skalierung
+  const q = new URLSearchParams(location.search);
+  const sizes = { portrait: [390, 844], landscape: [844, 390], desktop: [1280, 800], small: [360, 640] };
+  const views = (q.get('v') || 'portrait').split(',');
+  const scale = Number(q.get('s') || 0.9);
+  for (const v of views) {
+    const [w, h] = sizes[v];
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<figcaption>${v} ${w}×${h}</figcaption><div class="frame" style="width:${w * scale}px;height:${h * scale}px"><iframe id="f-${v}" src="/?seed=7" width="${w}" height="${h}" style="transform:scale(${scale})"></iframe></div>`;
+    document.getElementById('wrap').append(fig);
+  }
+</script>
+</body>
+</html>
