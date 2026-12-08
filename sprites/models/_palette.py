@@ -67,3 +67,6 @@ FEATHER = Mat("#e8e2d2", "plain", var=0.05)
 DEER = Mat("#9a6a40", "plain", var=0.1)
 DEER_LIGHT = Mat("#d8c4a0", "plain", var=0.06)
 DEER_DARK = Mat("#4a3420", "plain", var=0.06)
+HELMET = Mat("#8e959a", "metal", var=0.06)  # Wächterhelm
+APRON_LEATHER = Mat("#6a4428", "plain", var=0.1)  # Schmiede-Schürze
+HOOD_DARK = Mat("#3e3833", "plain", var=0.1)  # Bergmann

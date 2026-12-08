@@ -78,7 +78,7 @@ def render_model(name, out_dir, preview=True):
                 animations[label or "default"] = keys
                 if pkeys:
                     animations["_".join(x for x in (label, "player") if x)] = pkeys
-    W, H = build_sheet(name, frames, preset, animations, out_dir)
+    W, H = build_sheet(name, frames, preset, animations, out_dir, trim=getattr(mod, "TRIM", False))
     smoke = getattr(mod, "SMOKE", None)
     if smoke:
         # Rauchpunkte ins JSON: Versatz vom Fußpunkt in logischen Pixeln (das Spiel lässt dort Rauch aufsteigen)

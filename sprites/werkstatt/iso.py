@@ -126,9 +126,13 @@ class Mat:
     pattern: plain | planks | logs | thatch | shingles | stone | bark | leaves | grass | dirt | metal
     scale: Mustergröße (1 = Standard), var: Stärke der Unruhe, color2: zweite Farbe für Mischungen,
     player: True = Teil in Spielerfarbe (wird weiß gerendert und zusätzlich als Maske ausgegeben).
+    occlude: True = unsichtbarer Verdecker (verdeckt, wirft keinen Bodenschatten, erscheint nicht im Bild) –
+    für Überlagerungen, die genau über einem anderen Sprite liegen (Schweine im Gehege).
     """
 
-    def __init__(self, color, pattern="plain", scale=1.0, var=None, color2=None, player=False, seed=0.0, emit=0.0):
+    def __init__(self, color, pattern="plain", scale=1.0, var=None, color2=None, player=False, seed=0.0, emit=0.0,
+                 occlude=False):
+        self.occlude = occlude
         self.color = rgb(color)
         self.color2 = rgb(color2) if color2 is not None else None
         self.pattern = pattern
@@ -600,6 +604,12 @@ def render(scene, preset, phi=0.0, shadow=True):
 
     shadow_P = Pr if not scene.shadow_only else np.concatenate([Pr, np.array(scene.shadow_only) @ R.T])
     sm = ShadowMap(shadow_P) if shadow else None
+    occ_ids = [i for i, m in enumerate(scene.mats) if m.occlude]
+    sm_ground = sm
+    if sm is not None and occ_ids:
+        keep = ~np.isin(M, occ_ids)
+        gp = Pr[keep] if not scene.shadow_only else np.concatenate([Pr[keep], np.array(scene.shadow_only) @ R.T])
+        sm_ground = ShadowMap(gp)
     rgba = np.zeros((h, w, 4), np.float32)
     mask = ids >= 0
     player_px = np.zeros((h, w), bool)
@@ -634,7 +644,7 @@ def render(scene, preset, phi=0.0, shadow=True):
         light *= np.clip(1 + np.minimum(ppos[:, 2], 0) * 5.0, 0.12, 1)  # unter der Erde wird es dunkel
         col = to_lin(alb) * light[:, None] + to_lin(alb) * emit[:, None]
         rgba[mask, :3] = col
-        rgba[mask, 3] = 1
+        rgba[mask, 3] = np.where(np.isin(mids, occ_ids), 0.0, 1.0) if occ_ids else 1
         player_px[mask] = isplayer
 
     if sm is not None and not topdown:
@@ -645,7 +655,7 @@ def render(scene, preset, phi=0.0, shadow=True):
         t = Q[..., 2] / back[2]
         G = Q - t[..., None] * back
         free = ~mask
-        gl = sm.lit(G[free], bias=0.0)
+        gl = sm_ground.lit(G[free], bias=0.0)
         rgba[free, 3] = GROUND_SHADOW * (1 - gl)
         rgba[free, :3] = 0
 

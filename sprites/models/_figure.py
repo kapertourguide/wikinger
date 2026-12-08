@@ -4,20 +4,24 @@ Siedler-Figur (Wikinger), schaut nach −Y. Kittel in Material PLAYER: das Spiel
 figure(s, t, pose, tool, hat)
   pose: "walk" | "carry" | "work"
   tool: None | "axe" | "pickaxe" | "hammer" | "shovel" | "scythe" | "rod" | "bow"
-  hat:  None | "hood_red" | "hood_green" | "hood_blue" | "cap_grey" | "cap_leather" | "straw" | "hat_green"
+  hat:  None | "hood_red" | "hood_green" | "hood_blue" | "hood_dark" | "hood_brown" | "cap_grey" | "cap_leather"
+        | "cap_blue" | "cap_white" | "baker" | "straw" | "hat_green" | "hat_brown" | "helmet"
+  Innenberufe (nur Laufen): zusätzlich apron = Material der Schürze, carry_item = "sack" (Schulter) | "bucket"
+  (linke Hand), Werkzeuge über der Schulter auch "spear" | "saw" | "cleaver" | "staff".
 Arbeitsbewegung je Werkzeug: Axt/Spitzhacke beidhändig von oben, Hammer einhändig, Schaufel graben (vorgebeugt),
 Sense mähen (Schwung zur Seite), Angel (Rute wippt), Bogen (spannen).
 """
 import math
 
-from _palette import (BEAM, BELT, BOOTS, CAP_GREY, CAP_LEATHER, FEATHER, HAIR, HOOD_BLUE, HOOD_GREEN, HOOD_RED, NET,
-                      PLANKS, PLAYER, SKIN, STEEL, STRAW_HAT, TROUSERS)
+from _palette import (APRON_LEATHER, BEAM, BELT, BOOTS, CAP_GREY, CAP_LEATHER, FEATHER, FLOUR, HAIR, HELMET, HOOD_BLUE,
+                      HOOD_DARK, HOOD_GREEN, HOOD_RED, IRON, NET, PLANKS, PLAYER, SACK, SKIN, STEEL, STRAW_HAT,
+                      TROUSERS)
 
 HIP = 0.2
 LEG = 0.2
 SHOULDER = 0.155  # Schulterhöhe über der Hüfte
 ARM = 0.155
-WALK_TOOLS = {"axe", "pickaxe", "hammer", "shovel", "scythe", "rod", "bow"}
+WALK_TOOLS = {"axe", "pickaxe", "hammer", "shovel", "scythe", "rod", "bow", "spear", "saw", "cleaver", "staff"}
 
 
 def _pulse(t, down=0.35):
@@ -41,6 +45,13 @@ def _tool_geom(s, tool, length_base):
             s.beam((0, -0.07, z - L + 0.02), (0, 0.07, z - L - 0.01), 0.013, STEEL)
         else:
             s.box(0, 0, z - L - 0.005, 0.022, 0.05, 0.026, STEEL)
+    elif tool == "bucket":
+        s.beam((0, 0, z), (0, 0, z - 0.03), 0.005, IRON)
+        s.cylinder((0, 0, z - 0.11), (0, 0, z - 0.03), 0.042, PLANKS, r1=0.05, seg=10)
+        s.cylinder((0, 0, z - 0.04), (0, 0, z - 0.03), 0.051, IRON, seg=10)
+    elif tool == "cleaver":
+        s.cylinder((0, 0, z + 0.02), (0, 0, z - 0.06), 0.011, PLANKS, seg=6)
+        s.box(0, -0.03, z - 0.13, 0.01, 0.07, 0.075, STEEL)
     elif tool == "shovel":
         s.cylinder((0, 0, z + 0.04), (0, 0, z - 0.2), 0.01, PLANKS, seg=6)
         s.poly([(-0.035, 0, z - 0.2), (0.035, 0, z - 0.2), (0.03, 0, z - 0.27), (0, 0, z - 0.29), (-0.03, 0, z - 0.27)], STEEL)
@@ -50,12 +61,22 @@ def _hat(s, hat, hz):
     if hat is None:
         return
     if hat.startswith("hood"):
-        mat = {"hood_red": HOOD_RED, "hood_green": HOOD_GREEN, "hood_blue": HOOD_BLUE}[hat]
+        mat = {"hood_red": HOOD_RED, "hood_green": HOOD_GREEN, "hood_blue": HOOD_BLUE, "hood_dark": HOOD_DARK,
+               "hood_brown": CAP_LEATHER}[hat]
         s.blob(0, 0.01, hz + 0.012, 0.058, 0.058, 0.058, mat, seg=9, rings=6)
         s.cylinder((0, 0.02, hz + 0.04), (0, 0.06, hz - 0.01), 0.03, mat, r1=0.01, seg=6)
     elif hat.startswith("cap"):
-        mat = CAP_GREY if hat == "cap_grey" else CAP_LEATHER
+        mat = {"cap_grey": CAP_GREY, "cap_blue": HOOD_BLUE, "cap_white": FLOUR}.get(hat, CAP_LEATHER)
         s.blob(0, 0.005, hz + 0.03, 0.054, 0.054, 0.035, mat, seg=9, rings=5)
+    elif hat == "baker":
+        s.cylinder((0, 0, hz + 0.02), (0, 0, hz + 0.075), 0.052, FLOUR, r1=0.06, seg=10)
+        s.blob(0, 0, hz + 0.078, 0.062, 0.062, 0.025, FLOUR, seg=10, rings=4)
+    elif hat == "helmet":
+        s.cylinder((0, 0, hz + 0.0), (0, 0, hz + 0.1), 0.057, HELMET, r1=0.008, seg=10)
+        s.box(0, -0.055, hz - 0.035, 0.012, 0.01, 0.05, HELMET)  # Nasenschutz
+    elif hat == "hat_brown":
+        s.cylinder((0, 0, hz + 0.03), (0, 0, hz + 0.036), 0.08, CAP_LEATHER, seg=10)
+        s.cylinder((0, 0, hz + 0.034), (0, 0, hz + 0.08), 0.045, CAP_LEATHER, r1=0.04, seg=8)
     elif hat == "straw":
         s.cylinder((0, 0, hz + 0.03), (0, 0, hz + 0.036), 0.1, STRAW_HAT, seg=12)
         s.cylinder((0, 0, hz + 0.034), (0, 0, hz + 0.08), 0.05, STRAW_HAT, r1=0.03, seg=10)
@@ -74,7 +95,7 @@ def _arm(s, side, angle, spread, tool=None):
             _tool_geom(s, tool, ARM)
 
 
-def figure(s, t, pose="walk", tool=None, hat=None):
+def figure(s, t, pose="walk", tool=None, hat=None, apron=None, carry_item=None):
     ph = 2 * math.pi * t
     moving = pose in ("walk", "carry")
     swing = math.sin(ph) * 30 if moving else 0.0
@@ -107,18 +128,46 @@ def figure(s, t, pose="walk", tool=None, hat=None):
             s.blob(0, 0.012, hz + 0.018, 0.053, 0.05, 0.045, HAIR, seg=9, rings=5)
         s.blob(0, -0.036, hz - 0.032, 0.034, 0.022, 0.036, HAIR, seg=7, rings=4)
         _hat(s, hat, hz)
-        _arms(s, t, ph, pose, tool, swing)
+        if apron is not None:
+            # Schürze vorn (−Y): vom Brustbein bis über die Knie, mit Latz
+            s.quad((-0.055, -0.071, 0.02), (0.055, -0.071, 0.02), (0.06, -0.075, -0.12), (-0.06, -0.075, -0.12), apron)
+            s.quad((-0.035, -0.066, 0.13), (0.035, -0.066, 0.13), (0.045, -0.071, 0.02), (-0.045, -0.071, 0.02), apron)
+        if carry_item == "sack":
+            s.blob(0.05, 0.035, SHOULDER + 0.045, 0.06, 0.045, 0.045, SACK, seg=8, rings=5)
+        _arms(s, t, ph, pose, tool, swing, carry_item)
 
 
-def _arms(s, t, ph, pose, tool, swing):
+def _arms(s, t, ph, pose, tool, swing, carry_item=None):
     if pose == "carry":
         for side, sg in ((-1, -1), (1, 1)):
             _arm(s, side, -165 + sg * 4, 12)
         return
     if pose == "walk":
         # Werkzeug über der rechten Schulter (Stiel schräg nach hinten), linker Arm schwingt
-        _arm(s, -1, -swing * 0.9, 8)
-        if tool in WALK_TOOLS:
+        if carry_item == "bucket":
+            _arm(s, -1, -swing * 0.3, 22, "bucket")
+        else:
+            _arm(s, -1, -swing * 0.9, 8)
+        if carry_item == "sack":
+            _arm(s, 1, -165, 6)  # hält den Sack auf der Schulter
+        elif tool == "spear":
+            # Speer aufrecht in der rechten Hand, Spitze nach oben
+            _arm(s, 1, -25, 10)
+            hx, hy, hz = 0.1, -0.07, SHOULDER - 0.13
+            s.cylinder((hx, hy, hz - 0.2), (hx, hy, hz + 0.32), 0.009, PLANKS, seg=6)
+            s.cylinder((hx, hy, hz + 0.32), (hx, hy, hz + 0.39), 0.016, STEEL, r1=0.001, seg=6)
+        elif tool == "staff":
+            _arm(s, 1, -20 + swing * 0.3, 10)
+            hx, hy, hz = 0.1, -0.06, SHOULDER - 0.14
+            s.cylinder((hx, hy - 0.03, -HIP), (hx, hy, hz + 0.15), 0.011, PLANKS, seg=6)
+        elif tool == "saw":
+            _arm(s, 1, -35, 8)
+            with s.at(0.075, 0.02, SHOULDER + 0.02, tilt_x=135):
+                s.cylinder((0, 0, 0.04), (0, 0, -0.02), 0.012, PLANKS, seg=6)
+                s.poly([(0, -0.005, -0.02), (0, 0.035, -0.02), (0, 0.022, -0.26), (0, -0.005, -0.26)], STEEL)
+        elif tool == "cleaver":
+            _arm(s, 1, swing * 0.6, 8, "cleaver")
+        elif tool in WALK_TOOLS:
             _arm(s, 1, -35, 8)
             with s.at(0.075, 0.02, SHOULDER + 0.02, tilt_x=135):
                 _tool_geom(s, tool if tool not in ("rod", "bow", "scythe") else "shovel_stick", 0.0) if tool in ("axe", "pickaxe", "hammer", "shovel") else None

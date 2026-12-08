@@ -247,6 +247,11 @@ export function buildingShape(world: World, b: Building): Drawable {
     // Rauch aus dem Schornstein, solange gearbeitet wird
     const smoke = useSprite && !b.paused && b.worker !== null ? spriteInfo.smoke(key) : null;
     if (smoke) for (const [dx, dy] of smoke) cmds.push(...smokeCmds(p.x + dx, p.y + dy, world.time, b.id));
+    // Schweine im Gehege bewegen sich (eigene Bildfolge über dem Gebäude)
+    if (b.type === "pigfarm" && useSprite) {
+      const frame = animFrame("building_pigfarm_pigs", "idle", world.time + b.id * 331, 150);
+      if (frame) sprites.push({ key: frame, x: p.x, y: p.y });
+    }
     if (b.type === "mill") {
       const frame = animFrame("building_mill_sails", "spin", b.paused ? 0 : world.time, 70);
       if (frame) {
