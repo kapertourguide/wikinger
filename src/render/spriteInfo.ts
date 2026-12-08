@@ -11,9 +11,11 @@ export interface SpriteInfo {
   animation(sheet: string, name: string): string[] | null;
   /** Rauchpunkte eines Spritesheets (Versatz vom Fußpunkt in Weltpixeln), z. B. Schornsteine. */
   smoke(sheet: string): [number, number][] | null;
+  /** Arbeitseffekte (Glut, Funken, Staub) als Versatz vom Fußpunkt. */
+  fx(sheet: string): WorkFx[] | null;
 }
 
-const NONE: SpriteInfo = { has: () => false, top: () => 0, animation: () => null, smoke: () => null };
+const NONE: SpriteInfo = { has: () => false, top: () => 0, animation: () => null, smoke: () => null, fx: () => null };
 
 export let spriteInfo: SpriteInfo = NONE;
 
@@ -26,4 +28,11 @@ export function animFrame(sheet: string, name: string, time: number, frameMs: nu
   const frames = spriteInfo.animation(sheet, name);
   if (!frames || frames.length === 0) return null;
   return frames[Math.floor(time / frameMs) % frames.length];
+}
+
+/** Arbeitseffekt eines Gebäudes: Art und Versatz vom Fußpunkt (logische Pixel). */
+export interface WorkFx {
+  t: "glow" | "embers" | "sparks" | "sawdust" | "flour";
+  x: number;
+  y: number;
 }

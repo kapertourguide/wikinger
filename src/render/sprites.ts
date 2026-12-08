@@ -1,5 +1,5 @@
 import { Assets, type Spritesheet, type Texture } from "pixi.js";
-import { setSpriteInfo, type SpriteInfo } from "./spriteInfo";
+import { setSpriteInfo, type SpriteInfo, type WorkFx } from "./spriteInfo";
 
 /**
  * Lädt die Spritesheets aus public/sprites (erzeugt von sprites/render.py oder blender/render_sprites.py).
@@ -14,7 +14,7 @@ interface FrameData {
 interface SheetData {
   frames: Record<string, FrameData>;
   animations?: Record<string, string[]>;
-  meta?: { scale?: string; smoke?: [number, number][] };
+  meta?: { scale?: string; smoke?: [number, number][]; fx?: WorkFx[] };
 }
 
 class SpriteLibrary implements SpriteInfo {
@@ -22,6 +22,7 @@ class SpriteLibrary implements SpriteInfo {
   private readonly tops = new Map<string, number>();
   private readonly anims = new Map<string, string[]>();
   private readonly smokes = new Map<string, [number, number][]>();
+  private readonly fxs = new Map<string, WorkFx[]>();
 
   has(key: string): boolean {
     return this.textures.has(key);
@@ -37,6 +38,10 @@ class SpriteLibrary implements SpriteInfo {
 
   smoke(sheet: string): [number, number][] | null {
     return this.smokes.get(sheet) ?? null;
+  }
+
+  fx(sheet: string): WorkFx[] | null {
+    return this.fxs.get(sheet) ?? null;
   }
 
   texture(key: string): Texture | null {
@@ -100,6 +105,7 @@ class SpriteLibrary implements SpriteInfo {
     }
     for (const [anim, keys] of Object.entries(data.animations ?? {})) this.anims.set(`${name}:${anim}`, keys);
     if (data.meta?.smoke?.length) this.smokes.set(name, data.meta.smoke);
+    if (data.meta?.fx?.length) this.fxs.set(name, data.meta.fx);
   }
 }
 

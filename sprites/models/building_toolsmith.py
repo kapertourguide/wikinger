@@ -4,6 +4,7 @@ from _parts import *
 
 PRESET = "medium"
 ICON = True
+FX = [("glow", (0.06, 0.0, 0.21)), ("sparks", (0.2, 0.2, 0.17))]  # Esse glüht, am Amboss sprühen Funken im Hammertakt
 SMOKE = [(0.04, 0.04, 0.69)]  # Schornstein oben (Feldeinheiten): hier steigt im Spiel Rauch auf
 
 

@@ -4,6 +4,7 @@ from _parts import *
 
 PRESET = "medium"
 ICON = True
+FX = [("flour", (0.27, 0.04, 0.06))]  # Mühlentür: Mehlstaub
 
 
 def build(s, anim, t):

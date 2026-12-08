@@ -4,6 +4,7 @@ import { tileCenter, worldToFlatTile } from "../core/iso";
 import { BuildSize, MapObject } from "../core/types";
 import type { World } from "../core/world/World";
 import { drawCommands } from "./drawCommands";
+import { collectAnimals } from "./animals";
 import { isStandingObject, objectSprite } from "./objectShapes";
 import { animFrame } from "./spriteInfo";
 import { sprites } from "./sprites";
@@ -191,6 +192,7 @@ export class WorldRenderer {
       const side = s.x - s.y < s.target.x - s.target.y ? 1 : -1; // vom Holzfäller weg (im Bild links/rechts)
       felling.set(s.target.y * m.width + s.target.x, { k: 1 - Math.max(0, s.timer) / FALL_MS, side });
     }
+    collectAnimals(world, c0, c1, r0, r1, items);
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
         const obj = m.getObject(c, r);

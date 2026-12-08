@@ -80,11 +80,15 @@ def render_model(name, out_dir, preview=True):
                     animations["_".join(x for x in (label, "player") if x)] = pkeys
     W, H = build_sheet(name, frames, preset, animations, out_dir, trim=getattr(mod, "TRIM", False))
     smoke = getattr(mod, "SMOKE", None)
-    if smoke:
-        # Rauchpunkte ins JSON: Versatz vom Fußpunkt in logischen Pixeln (das Spiel lässt dort Rauch aufsteigen)
+    fx = getattr(mod, "FX", None)
+    if smoke or fx:
+        # Rauch- und Effektpunkte ins JSON: Versatz vom Fußpunkt in logischen Pixeln
         path = os.path.join(out_dir, name + ".json")
         data = json.load(open(path, encoding="utf-8"))
-        data["meta"]["smoke"] = [screen_offset(p) for p in smoke]
+        if smoke:
+            data["meta"]["smoke"] = [screen_offset(p) for p in smoke]
+        if fx:
+            data["meta"]["fx"] = [{"t": t, "x": screen_offset(p)[0], "y": screen_offset(p)[1]} for t, p in fx]
         json.dump(data, open(path, "w", encoding="utf-8"), indent=1)
     if getattr(mod, "ICON", False):
         s = Scene()

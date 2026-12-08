@@ -4,6 +4,7 @@ from _parts import *
 
 PRESET = "medium"
 ICON = True
+FX = [("sawdust", (0.31, -0.02, 0.15))]  # Sägebock: Späne
 
 
 def build(s, anim, t):

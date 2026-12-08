@@ -3,7 +3,7 @@ import { vertexToWorld, type Point } from "../core/iso";
 import { BuildSize } from "../core/types";
 import { BUILDINGS, type BuildingType, type Job, type WareType } from "../core/world/defs";
 import type { Building, Flag, Settler, World } from "../core/world/World";
-import { animFrame, spriteInfo } from "./spriteInfo";
+import { animFrame, spriteInfo, type WorkFx } from "./spriteInfo";
 
 /**
  * Platzhalter-Grafik für Straßen, Gebäude, Flaggen, Waren und Siedler als einfache Zeichenbefehle.
@@ -217,6 +217,83 @@ function smokeCmds(x: number, y: number, time: number, seed: number): DrawCmd[] 
   return out;
 }
 
+/** Pseudozufall 0..1 aus zwei Zahlen (für Funken und Staub, ohne Zustand). */
+function rnd(a: number, b: number): number {
+  const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return v - Math.floor(v);
+}
+
+/**
+ * Arbeitseffekte am Gebäude. Glut glimmt, solange jemand im Haus ist; Funken, Späne und Mehlstaub nur,
+ * während gerade etwas hergestellt wird.
+ */
+function workFxCmds(fx: WorkFx, x: number, y: number, time: number, working: boolean, seed: number): DrawCmd[] {
+  const out: DrawCmd[] = [];
+  switch (fx.t) {
+    case "glow": {
+      const f = 0.75 + 0.25 * Math.sin(time / 90 + seed) * Math.sin(time / 37 + seed * 2);
+      const k = (working ? 1 : 0.55) * f;
+      out.push({ t: "ellipse", x, y, rx: 5.5, ry: 3.6, fill: 0xff7a1a, alpha: 0.18 * k });
+      out.push({ t: "ellipse", x, y, rx: 3.2, ry: 2.2, fill: 0xffa040, alpha: 0.35 * k });
+      out.push({ t: "ellipse", x, y, rx: 1.5, ry: 1.1, fill: 0xffe08a, alpha: 0.7 * k });
+      break;
+    }
+    case "embers": {
+      if (!working) break;
+      for (let i = 0; i < 6; i++) {
+        const ph = (time / 1400 + i / 6 + seed * 0.13) % 1;
+        const cyc = Math.floor(time / 1400 + i / 6 + seed * 0.13);
+        const dx = (rnd(i, cyc) - 0.5) * 6 + Math.sin(ph * 9 + i) * 1.2;
+        out.push({ t: "circle", x: x + dx, y: y - ph * 16, r: 0.7, fill: ph < 0.5 ? 0xffd070 : 0xff8030, alpha: 0.9 * (1 - ph) });
+      }
+      break;
+    }
+    case "sparks": {
+      if (!working) break;
+      // Hammertakt: alle 650 ms ein Schlag, die Funken fliegen 260 ms im Bogen
+      const beat = time / 650 + seed * 0.29;
+      const ph = (beat % 1) / 0.4;
+      if (ph > 1) break;
+      const n = Math.floor(beat);
+      for (let i = 0; i < 7; i++) {
+        const a = -Math.PI * (0.15 + 0.7 * rnd(i, n));
+        const v = 7 + 7 * rnd(i + 9, n);
+        const px = x + Math.cos(a) * v * ph;
+        const py = y + Math.sin(a) * v * ph + 9 * ph * ph;
+        out.push({ t: "circle", x: px, y: py, r: 0.65, fill: i % 2 ? 0xffe9a0 : 0xffb040, alpha: 1 - ph });
+      }
+      out.push({ t: "circle", x, y, r: 2.2 * (1 - ph), fill: 0xfff2c0, alpha: 0.6 * (1 - ph) });
+      break;
+    }
+    case "sawdust": {
+      if (!working) break;
+      for (let i = 0; i < 8; i++) {
+        const ph = (time / 700 + i / 8 + seed * 0.2) % 1;
+        const cyc = Math.floor(time / 700 + i / 8 + seed * 0.2);
+        const dx = (rnd(i, cyc) - 0.3) * 9 * ph;
+        out.push({ t: "circle", x: x + dx, y: y - 2 + ph * 9 + ph * ph * 3, r: 0.6, fill: 0xe6c88e, alpha: 0.9 * (1 - ph) });
+      }
+      break;
+    }
+    case "flour": {
+      if (!working) break;
+      for (let i = 0; i < 4; i++) {
+        const ph = (time / 2200 + i / 4 + seed * 0.31) % 1;
+        out.push({
+          t: "circle",
+          x: x + ph * 10 + Math.sin(ph * 5 + i) * 1.5,
+          y: y - ph * 7,
+          r: 1.2 + ph * 3.2,
+          fill: 0xf4f0e6,
+          alpha: 0.5 * (1 - ph) * Math.min(1, ph * 5),
+        });
+      }
+      break;
+    }
+  }
+  return out;
+}
+
 /** Name des Baustellen-Sprites je Gebäudegröße. */
 const CONSTRUCTION_SPRITE: Partial<Record<BuildSize, string>> = {
   [BuildSize.Small]: "construction_small",
@@ -247,6 +324,13 @@ export function buildingShape(world: World, b: Building): Drawable {
     // Rauch aus dem Schornstein, solange gearbeitet wird
     const smoke = useSprite && !b.paused && b.worker !== null ? spriteInfo.smoke(key) : null;
     if (smoke) for (const [dx, dy] of smoke) cmds.push(...smokeCmds(p.x + dx, p.y + dy, world.time, b.id));
+    // Arbeit im Haus: Glut, Funken, Späne, Mehlstaub
+    const fxs = useSprite && !b.paused && b.worker !== null ? spriteInfo.fx(key) : null;
+    if (fxs) {
+      const w = world.settlers.get(b.worker!);
+      const working = !!w && w.state === "working";
+      if (w) for (const fx of fxs) cmds.push(...workFxCmds(fx, p.x + fx.x, p.y + fx.y, world.time, working, b.id));
+    }
     // Schweine im Gehege bewegen sich (eigene Bildfolge über dem Gebäude)
     if (b.type === "pigfarm" && useSprite) {
       const frame = animFrame("building_pigfarm_pigs", "idle", world.time + b.id * 331, 150);

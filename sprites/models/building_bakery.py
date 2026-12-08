@@ -4,6 +4,7 @@ from _parts import *
 
 PRESET = "medium"
 ICON = True
+FX = [("glow", (-0.17, -0.34, 0.06))]  # Ofenloch: Glut flackert
 SMOKE = [(-0.1, 0.24, 0.62)]  # Schornstein oben (Feldeinheiten): hier steigt im Spiel Rauch auf
 
 

@@ -4,3 +4,5 @@ dist/
 .DS_Store
 sprites/preview/
 sprites/varianten_out/
+__pycache__/
+*.pyc

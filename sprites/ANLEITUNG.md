@@ -257,3 +257,16 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
 - **Schweine:** `building_pigfarm` ohne Schweine (das Icon zeigt sie über `build_icon`), darüber die Bildfolge `building_pigfarm_pigs` (`idle`, 24 Bilder, 150 ms): Ein Schwein dreht Runden, eines wühlt, eines läuft am Trog hin und her, eines schaut sich um.
 - Neu in iso.py: `Mat(..., occlude=True)`, ein unsichtbarer Verdecker. Er verdeckt im Bild, erscheint aber nicht und wirft keinen Bodenschatten. Damit sind die Schweine hinter Zaun und Stall korrekt verdeckt.
 - Neu in sheet.py/render.py: `TRIM = True` schneidet alle Bilder eines Blatts auf den gemeinsamen sichtbaren Bereich zu und führt den Anker mit. Die Schweine brauchen so 2976×90 statt 3840×3840 Pixel.
+
+### 2026-12-08 – Arbeit im Haus und Tiere
+- **Arbeitseffekte:** Modelle können `FX = [("glow"|"embers"|"sparks"|"sawdust"|"flour", (x, y, z)), …]` setzen. render.py schreibt sie als `meta.fx`. Das Spiel zeichnet sie (`workFxCmds` in worldShapes.ts) nur bei besetztem, nicht pausiertem Gebäude.
+  - **Glut:** glimmt, solange jemand da ist, und wird beim Arbeiten heller. Sie sitzt im Bäckerofen, in der Schmelze und in der Esse.
+  - **Nur während der Herstellung** (Arbeiter im Zustand `working`):
+    - aufsteigende Funken an der Schmelze,
+    - Funken im Hammertakt am Amboss,
+    - Sägespäne am Sägebock,
+    - Mehlstaub an der Mühlentür.
+- **Tiere** (`src/render/animals.ts`): reine Darstellung, alles folgt aus Kartenseed, Feld und Zeit. Nichts wird gespeichert, und das Spiel bleibt unverändert.
+  - **Schafe** (`models/sheep.py`, `graze`/`walk` × 6 Richtungen): Herden zu dritt auf freien Wiesenfeldern (0,6 % der Felder). Sie grasen und trotten ein Stück hin und zurück. Wird dort gebaut, verschwinden sie.
+  - **Vögel:** Schwärme aus 4 Vögeln kreisen über Waldfeldern (1,2 % der Baumfelder). Sie werden als Striche mit Flügelschlag und Schatten über allem gezeichnet.
+  - **Fische:** springen gelegentlich aus Wasserfeldern (2,5 %) und hinterlassen Ringe.
