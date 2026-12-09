@@ -277,6 +277,36 @@ async function start() {
   hud.btnModeCancel.addEventListener("click", () => controller.cancelMode());
   hud.btnModeConfirm.addEventListener("click", () => controller.confirm());
 
+  // ---------------------------------------------------------------- Zurück-Geste auf dem Handy abfangen
+  /*
+   * Android: Wischen vom Bildschirmrand ist „Zurück“ und schließt die Seite, wenn es keinen
+   * Verlauf gibt. Wir legen nach einer Berührung einen Verlaufseintrag an; „Zurück“ landet dann
+   * hier: erst Dialog schließen, Straßenbau abbrechen oder Auswahl aufheben, sonst nur ein Hinweis.
+   * Ein zweites Zurückwischen direkt danach verlässt das Spiel wie gewohnt. Der Eintrag wird erst
+   * bei der nächsten Berührung neu angelegt (Chrome überspringt Einträge ohne Nutzeraktion).
+   */
+  let backGuard = false;
+  const armBackGuard = (e: PointerEvent) => {
+    if (backGuard || e.pointerType === "mouse") return;
+    history.pushState({ backGuard: true }, "", location.href);
+    backGuard = true;
+  };
+  window.addEventListener("pointerdown", armBackGuard, { capture: true });
+  window.addEventListener("popstate", () => {
+    if (!backGuard) return;
+    backGuard = false;
+    if (newGame.isOpen) newGame.close();
+    else if (victory.isOpen) victory.close();
+    else if (menu.isOpen) menu.close();
+    else if (economy.isOpen) economy.close();
+    else if (controller.hasSomethingToCancel) controller.key("escape");
+    else {
+      hud.toast("Nochmal zurückwischen, um das Spiel zu verlassen");
+      return;
+    }
+    // Etwas wurde geschlossen: Schutz gleich wieder aktiv lassen (beim nächsten Tippen neu anlegen)
+  });
+
   // Feste Simulationsschritte, Darstellung dazwischen weich interpoliert
   let accumulator = 0;
   let panelTimer = 0;

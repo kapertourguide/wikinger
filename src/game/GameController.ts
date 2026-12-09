@@ -156,6 +156,11 @@ export class GameController {
     }
   }
 
+  /** Gibt es etwas, das „Zurück“ zuerst abbrechen soll (Straßenbau oder ausgewähltes Feld)? */
+  get hasSomethingToCancel(): boolean {
+    return this.mode.kind === "road" || this.selected !== null;
+  }
+
   cancelMode(): void {
     this.mode = { kind: "normal" };
     this.hud.setMode(null);
