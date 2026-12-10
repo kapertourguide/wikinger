@@ -275,6 +275,7 @@ async function start() {
   hud.btnSpeed.addEventListener("click", cycleSpeed);
   hud.btnNew.addEventListener("click", newMap);
   hud.btnModeCancel.addEventListener("click", () => controller.cancelMode());
+  hud.onClose = () => controller.deselect();
   hud.btnModeConfirm.addEventListener("click", () => controller.confirm());
 
   // ---------------------------------------------------------------- Zurück-Geste auf dem Handy abfangen

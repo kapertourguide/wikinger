@@ -309,6 +309,31 @@ input[type="text"]:focus {
   filter: drop-shadow(0 2px 2px rgba(58, 31, 12, 0.45));
 }
 
+/* Kopf des Infofelds: Titel, rechts der Knopf „X“ */
+#info .title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#info .title .title-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#hud #info .title button.close {
+  flex: none;
+  width: 34px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0;
+  margin: -4px -4px -2px 0;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+  font-variant: normal;
+}
+
 #info-rows {
   color: var(--ink);
 }
@@ -1008,6 +1033,18 @@ body.debug #info {
     font-size: 15px;
   }
 
+  /* Nichts ausgewählt: kein Infofeld (mit dem Finger gibt es kein Darüberfahren) */
+  #info.empty:not(:has(#info-debug:not(.hidden))) {
+    display: none;
+  }
+
+  #hud #info .title button.close {
+    width: 40px;
+    min-height: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+
   /* Infofeld als Blatt über der Werkzeugleiste */
   #info {
     top: auto;
@@ -1320,5 +1357,12 @@ body.debug #info {
 
   .menu-box {
     max-height: calc(100dvh - 12px);
+  }
+}
+
+/* Handy quer: ohne Auswahl ebenfalls kein Infofeld */
+@media (max-height: 500px) and (orientation: landscape) {
+  #info.empty:not(:has(#info-debug:not(.hidden))) {
+    display: none;
   }
 }

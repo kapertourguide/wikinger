@@ -36,6 +36,8 @@ export interface PanelContent {
   title: string;
   /** Bild neben dem Titel (Icon-Schlüssel, z. B. building_sawmill_icon). */
   icon?: string;
+  /** Feld ist ausgewählt: Knopf „X“ zum Schließen zeigen. */
+  closable?: boolean;
   /** Fortschrittsbalken 0..1 unter den Zeilen (Baustelle). */
   progress?: number;
   rows: [string, string][];
@@ -48,7 +50,10 @@ export interface PanelContent {
 
 /** Die HTML-Oberfläche über dem Spielfeld. Kennt keine Spiellogik, nur Inhalte. */
 export class Hud {
+  private readonly info = $<HTMLDivElement>("info");
   private readonly infoTitle = $<HTMLDivElement>("info-title");
+  /** Wird beim Knopf „X“ im Infofeld aufgerufen (Auswahl aufheben). */
+  onClose: (() => void) | null = null;
   private readonly infoRows = $<HTMLDivElement>("info-rows");
   private readonly infoActions = $<HTMLDivElement>("info-actions");
   private readonly stats = $<HTMLDivElement>("stats-text");
@@ -103,13 +108,29 @@ export class Hud {
     // Zeilen und Buttons getrennt nur bei Änderung neu aufbauen:
     // Zahlen dürfen sich laufend ändern, Buttons sollen beim Antippen nicht verschwinden
     const progress = content.progress === undefined ? undefined : Math.round(content.progress * 100);
-    const rowsKey = JSON.stringify([content.id, content.title, content.icon, progress, content.rows, content.hint, content.debug?.rows]);
+    this.info.classList.toggle("empty", content.id === "none");
+    const rowsKey = JSON.stringify([content.id, content.title, content.icon, content.closable, progress, content.rows, content.hint, content.debug?.rows]);
     if (rowsKey !== this.lastRowsKey) {
       this.lastRowsKey = rowsKey;
       const img = content.icon ? iconImg(content.icon, 56, content.title) : null;
       const text = document.createElement("span");
       text.textContent = content.title;
-      this.infoTitle.replaceChildren(...(img ? [img, text] : [text]));
+      text.className = "title-text";
+      const head: HTMLElement[] = img ? [img, text] : [text];
+      if (content.closable) {
+        const close = document.createElement("button");
+        close.className = "close";
+        close.title = "Schließen (Esc)";
+        close.setAttribute("aria-label", "Schließen");
+        close.textContent = "✕";
+        close.addEventListener("click", (e) => {
+          e.stopPropagation();
+          close.blur();
+          this.onClose?.();
+        });
+        head.push(close);
+      }
+      this.infoTitle.replaceChildren(...head);
       this.infoTitle.classList.toggle("with-icon", !!img);
       if (content.rows.length === 0) this.infoRows.textContent = content.hint ?? "";
       else this.infoRows.replaceChildren(...content.rows.map(([k, v]) => row(k, v)));

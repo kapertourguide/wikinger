@@ -157,6 +157,11 @@ export class GameController {
   }
 
   /** Gibt es etwas, das „Zurück“ zuerst abbrechen soll (Straßenbau oder ausgewähltes Feld)? */
+  /** Auswahl aufheben (Knopf „X“ im Infofeld). */
+  deselect(): void {
+    this.select(null);
+  }
+
   get hasSomethingToCancel(): boolean {
     return this.mode.kind === "road" || this.selected !== null;
   }
@@ -234,7 +239,7 @@ export class GameController {
         debug: this.debug ? globalDebug(this.world, (fn) => this.act(fn)) : undefined,
       });
     } else {
-      this.hud.showPanel(this.panelFor(tile, this.selected !== null));
+      this.hud.showPanel({ ...this.panelFor(tile, this.selected !== null), closable: this.selected !== null });
     }
     this.showWorkArea();
     this.showDiagnosisOnMap();
