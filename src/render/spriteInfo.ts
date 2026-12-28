@@ -13,9 +13,11 @@ export interface SpriteInfo {
   smoke(sheet: string): [number, number][] | null;
   /** Arbeitseffekte (Glut, Funken, Staub) als Versatz vom Fußpunkt. */
   fx(sheet: string): WorkFx[] | null;
+  /** Bildadresse eines Icons für die Oberfläche, z. B. "ware_log_icon". */
+  icon(key: string): string | null;
 }
 
-const NONE: SpriteInfo = { has: () => false, top: () => 0, animation: () => null, smoke: () => null, fx: () => null };
+const NONE: SpriteInfo = { has: () => false, top: () => 0, animation: () => null, smoke: () => null, fx: () => null, icon: () => null };
 
 export let spriteInfo: SpriteInfo = NONE;
 

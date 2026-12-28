@@ -8,7 +8,7 @@ export const wareIcon = (type: string) => `ware_${type}_icon`;
 export const buildingIcon = (type: string) => `building_${type}_icon`;
 
 export function iconUrl(key: string): string | null {
-  return spriteInfo.has(key) ? `${import.meta.env.BASE_URL}sprites/${key}.png` : null;
+  return spriteInfo.icon(key);
 }
 
 export function iconImg(key: string, size: number, alt = ""): HTMLImageElement | null {

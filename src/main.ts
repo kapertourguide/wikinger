@@ -14,6 +14,7 @@ import { TileHighlight } from "./render/TileHighlight";
 import { WorldRenderer } from "./render/WorldRenderer";
 import { sprites } from "./render/sprites";
 import { Hud } from "./ui/Hud";
+import { LoadingScreen } from "./ui/LoadingScreen";
 import { EconomyWindow } from "./ui/EconomyWindow";
 import { NewGameDialog } from "./ui/NewGameDialog";
 import { SaveMenu } from "./ui/SaveMenu";
@@ -28,6 +29,8 @@ function seedFromUrl(): number | null {
   return s !== null && /^\d+$/.test(s) ? Number(s) : null;
 }
 
+const loading = new LoadingScreen();
+
 async function start() {
   const app = new Application();
   await app.init({
@@ -40,7 +43,7 @@ async function start() {
   document.getElementById("game")!.appendChild(app.canvas);
 
   // Sprites aus public/sprites laden; was fehlt, zeichnet das Spiel als Platzhalter
-  const spriteCount = await sprites.load();
+  const spriteCount = await sprites.load((share) => loading.progress(share));
   if (spriteCount > 0) console.info(`${spriteCount} Spritesheets geladen`);
 
   // Ebenen: Gelände (mit Straßen) → Markierungen → Gebäude und Siedler
@@ -378,10 +381,14 @@ async function start() {
       }
     }
   });
+
+  loading.close();
+  sprites.preloadIcons();
 }
 
 start().catch((err) => {
   console.error(err);
+  loading.close();
   document.body.insertAdjacentHTML(
     "beforeend",
     `<pre style="position:fixed;inset:20px;color:#fff;white-space:pre-wrap">Fehler beim Start:\n${String(err)}</pre>`,

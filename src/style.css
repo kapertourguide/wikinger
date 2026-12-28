@@ -59,6 +59,43 @@ body {
   pointer-events: none;
 }
 
+/* Ladeanzeige: verdeckt alles, bis das Spiel bereit ist */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #1b2633;
+}
+
+.loading-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--leather-text);
+}
+
+.loading-track {
+  width: min(300px, 70vw);
+  height: 14px;
+  padding: 3px;
+  border: 1px solid var(--stitch);
+  border-radius: 7px;
+  background: var(--leather-dark);
+}
+
+#loading-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--stitch);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.15s linear;
+}
+
 .hidden {
   display: none !important;
 }
