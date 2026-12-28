@@ -357,7 +357,7 @@ export class GameController {
       const counts = new Map<string, number>();
       for (const s of w.settlers.values()) if (s.owner === b.owner) counts.set(s.job, (counts.get(s.job) ?? 0) + 1);
       rows.push(["Träger", String(counts.get("carrier") ?? 0)]);
-      rows.push(["Arbeiter", String((counts.get("woodcutter") ?? 0) + (counts.get("sawyer") ?? 0))]);
+      rows.push(["Arbeiter", String([...counts].reduce((n, [job, c]) => (job === "carrier" || job === "builder" ? n : n + c), 0))]);
       rows.push(["Bauarbeiter", String(counts.get("builder") ?? 0)]);
       rows.push(["Bretter hergestellt", String(w.player(b.owner).produced.board)]);
       rows.push(...this.stockRows(b.stock));
