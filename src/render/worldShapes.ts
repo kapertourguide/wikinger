@@ -2,7 +2,7 @@ import type { GameMap } from "../core/GameMap";
 import { vertexToWorld, type Point } from "../core/iso";
 import { BuildSize } from "../core/types";
 import { BUILDINGS, type BuildingType, type Job, type WareType } from "../core/world/defs";
-import type { Building, Flag, Settler, World } from "../core/world/World";
+import type { Building, Flag, Segment, Settler, World } from "../core/world/World";
 import { animFrame, spriteInfo, type WorkFx } from "./spriteInfo";
 
 /**
@@ -131,21 +131,22 @@ export function groundPoint(map: GameMap, x: number, y: number): Point {
   return vertexToWorld(x, y, map.heightAt(x, y));
 }
 
-/**
- * Straßen als Linien durch die Feldmitten. Gezeichnet in Lagen über alle Straßen hinweg
- * (erst alle Ränder, dann alle Wegflächen, dann alle Mitten), damit an Kreuzungen kein Rand über einem anderen Weg liegt.
- */
-export function roadShapes(world: World): DrawCmd[] {
-  const paths: number[][] = [];
-  for (const seg of world.segments.values()) {
-    const pts: number[] = [];
-    for (const t of seg.path) {
-      const p = groundPoint(world.map, t.x + 0.5, t.y + 0.5);
-      pts.push(p.x, p.y);
-    }
-    paths.push(pts);
+/** Linie einer Straße durch die Feldmitten (x, y, x, y, …). */
+export function roadPoints(world: World, seg: Segment): number[] {
+  const pts: number[] = [];
+  for (const t of seg.path) {
+    const p = groundPoint(world.map, t.x + 0.5, t.y + 0.5);
+    pts.push(p.x, p.y);
   }
-  const layers: Omit<Extract<DrawCmd, { t: "line" }>, "t" | "pts">[] = spriteInfo.has("terrain_road")
+  return pts;
+}
+
+/**
+ * Lagen einer Straße von unten nach oben. Jede wird erst über alle Straßen hinweg gezeichnet, dann kommt die nächste
+ * (siehe RoadRenderer).
+ */
+export function roadStyles(): Omit<Extract<DrawCmd, { t: "line" }>, "t" | "pts">[] {
+  return spriteInfo.has("terrain_road")
     ? [
         // Erdweg: weicher dunkler Rand ins Gras, Weg mit Textur, ausgetretene hellere Mitte
         { width: 13, color: 0x3e3020, alpha: 0.22 },
@@ -157,9 +158,6 @@ export function roadShapes(world: World): DrawCmd[] {
         { width: 9, color: 0x6e5333, alpha: 0.55 },
         { width: 5, color: 0xc8a56e, alpha: 0.95 },
       ];
-  const out: DrawCmd[] = [];
-  for (const layer of layers) for (const pts of paths) out.push({ t: "line", pts, ...layer });
-  return out;
 }
 
 function boxCmds(p: Point, s: HouseStyle, wallH: number, withRoof: boolean): DrawCmd[] {

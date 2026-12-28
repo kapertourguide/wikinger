@@ -7,6 +7,7 @@ import { drawCommands } from "./drawCommands";
 import { collectAnimals } from "./animals";
 import { isStandingObject, objectSprite } from "./objectShapes";
 import { animFrame } from "./spriteInfo";
+import { RoadRenderer } from "./RoadRenderer";
 import { sprites } from "./sprites";
 import type { ViewRect } from "./TerrainRenderer";
 import {
@@ -16,7 +17,6 @@ import {
   flagShape,
   groundPoint,
   playerColor,
-  roadShapes,
   settlerDir,
   settlerShape,
   type Drawable,
@@ -24,7 +24,7 @@ import {
 
 /**
  * Zeichnet die Spielwelt über dem Gelände:
- * - Straßen (nur neu, wenn sich das Netz ändert)
+ * - Straßen (blockweise, nur neu, wenn sich dort etwas ändert)
  * - Bauplatz-Markierungen (auf Wunsch)
  * - Gebäude, Flaggen, Waren und Siedler (jedes Bild neu, nach Tiefe sortiert)
  */
@@ -39,7 +39,7 @@ export class WorldRenderer {
   /** Gehört über die Bäume: alles, was steht und läuft. */
   readonly entityView = new Container();
 
-  private readonly roads = new Graphics();
+  private readonly roads = new RoadRenderer();
   private readonly borders = new Graphics();
   private readonly spots = new Graphics();
   /** Wiederverwendete Zeichenflächen und Sprites für Gebäude, Flaggen und Siedler. */
@@ -54,16 +54,17 @@ export class WorldRenderer {
   showBuildSpots = false;
 
   constructor() {
-    this.groundView.addChild(this.borders, this.roads, this.spots);
+    this.groundView.addChild(this.borders, this.roads.view, this.spots);
   }
 
   update(world: World, view: ViewRect, alpha: number, deltaMs: number): void {
     if (world.staticDirty) {
       world.staticDirty = false;
-      this.roads.clear();
-      drawCommands(this.roads, roadShapes(world));
+      this.roads.update(world);
       this.spotsTimer = Infinity; // Bauplätze neu berechnen
     }
+
+    this.roads.cull(view);
 
     if (world.territoryDirty) {
       world.territoryDirty = false;
