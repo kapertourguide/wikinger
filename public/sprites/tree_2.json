@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "tree_2.png",
+  "image": "tree_2.webp",
   "format": "RGBA8888",
   "size": {
    "w": 202,

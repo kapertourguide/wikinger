@@ -3005,7 +3005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_wellkeeper.png",
+  "image": "settler_wellkeeper.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1418,

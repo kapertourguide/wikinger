@@ -3005,7 +3005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_miner.png",
+  "image": "settler_miner.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1637,

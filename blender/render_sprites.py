@@ -9,7 +9,7 @@ Was das Skript macht
                 (sprite_building_woodcutter, sprite_settler_carrier, sprite_ware_log …) mit passenden Einstellungen.
 3. "render":    rendert jede nicht leere Collection "sprite_<name>" und baut daraus ein Spritesheet:
                 <name>.png + <name>.json im PixiJS-Format (frames, animations, anchor, scale = 2).
-                Danach "python3 sprites/trim.py <name>" ausführen: schneidet leere Ränder weg (spart Grafikspeicher).
+                Danach "python3 sprites/trim.py <name>" ausführen: schneidet leere Ränder weg und macht WebP daraus.
 
 Aufruf
 ------

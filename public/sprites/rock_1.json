@@ -100,7 +100,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "rock_1.png",
+  "image": "rock_1.webp",
   "format": "RGBA8888",
   "size": {
    "w": 406,

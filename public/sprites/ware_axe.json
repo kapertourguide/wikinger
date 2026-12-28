@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_axe.png",
+  "image": "ware_axe.webp",
   "format": "RGBA8888",
   "size": {
    "w": 55,

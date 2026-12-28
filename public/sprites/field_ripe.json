@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "field_ripe.png",
+  "image": "field_ripe.webp",
   "format": "RGBA8888",
   "size": {
    "w": 245,

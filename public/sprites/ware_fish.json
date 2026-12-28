@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_fish.png",
+  "image": "ware_fish.webp",
   "format": "RGBA8888",
   "size": {
    "w": 51,

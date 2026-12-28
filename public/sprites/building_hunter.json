@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_hunter.png",
+  "image": "building_hunter.webp",
   "format": "RGBA8888",
   "size": {
    "w": 207,

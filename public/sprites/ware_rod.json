@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_rod.png",
+  "image": "ware_rod.webp",
   "format": "RGBA8888",
   "size": {
    "w": 60,

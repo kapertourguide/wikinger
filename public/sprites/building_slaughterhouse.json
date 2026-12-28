@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_slaughterhouse.png",
+  "image": "building_slaughterhouse.webp",
   "format": "RGBA8888",
   "size": {
    "w": 195,

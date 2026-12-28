@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_log.png",
+  "image": "ware_log.webp",
   "format": "RGBA8888",
   "size": {
    "w": 57,

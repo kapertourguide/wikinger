@@ -751,7 +751,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_pigfarm_pigs.png",
+  "image": "building_pigfarm_pigs.webp",
   "format": "RGBA8888",
   "size": {
    "w": 2743,

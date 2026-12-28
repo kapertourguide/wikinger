@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_cleaver.png",
+  "image": "ware_cleaver.webp",
   "format": "RGBA8888",
   "size": {
    "w": 50,

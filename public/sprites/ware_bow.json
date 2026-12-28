@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_bow.png",
+  "image": "ware_bow.webp",
   "format": "RGBA8888",
   "size": {
    "w": 56,

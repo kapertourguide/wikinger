@@ -15,16 +15,17 @@ function spritePack(): Plugin {
     const index = JSON.parse(readFileSync(join(dir, "index.json"), "utf-8")) as { sheets?: string[]; textures?: string[] };
     // Die Prüfsumme kommt an die Bildadresse: So passt nie ein altes Bild aus dem Browser-Cache zu neuen Bildpositionen
     const image = (file: string) => {
-      const png = readFileSync(join(dir, file));
-      return { file: `${file}?v=${createHash("sha256").update(png).digest("hex").slice(0, 8)}`, bytes: png.length };
+      const content = readFileSync(join(dir, file));
+      return { file: `${file}?v=${createHash("sha256").update(content).digest("hex").slice(0, 8)}`, bytes: content.length };
     };
     const pack = { sheets: {}, textures: {}, icons: {} } as Record<"sheets" | "textures" | "icons", Record<string, unknown>>;
     for (const name of index.sheets ?? []) {
-      if (!existsSync(join(dir, `${name}.png`))) continue; // fehlt das Bild, zeichnet das Spiel den Platzhalter
-      if (name.endsWith("_icon")) pack.icons[name] = image(`${name}.png`).file;
-      else pack.sheets[name] = { ...image(`${name}.png`), data: JSON.parse(readFileSync(join(dir, `${name}.json`), "utf-8")) };
+      const data = JSON.parse(readFileSync(join(dir, `${name}.json`), "utf-8")) as { meta: { image: string } };
+      if (!existsSync(join(dir, data.meta.image))) continue; // fehlt das Bild, zeichnet das Spiel den Platzhalter
+      if (name.endsWith("_icon")) pack.icons[name] = image(data.meta.image).file;
+      else pack.sheets[name] = { ...image(data.meta.image), data };
     }
-    for (const name of index.textures ?? []) if (existsSync(join(dir, `${name}@2x.png`))) pack.textures[name] = image(`${name}@2x.png`);
+    for (const name of index.textures ?? []) if (existsSync(join(dir, `${name}@2x.webp`))) pack.textures[name] = image(`${name}@2x.webp`);
     return JSON.stringify(pack);
   };
   return {

@@ -6005,7 +6005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_carrier.png",
+  "image": "settler_carrier.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1434,

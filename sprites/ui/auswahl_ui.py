@@ -70,12 +70,12 @@ CARDS = [("woodcutter", "Holzfäller", {"board": 2}), ("forester", "Förster", {
 
 
 def stage(v):
-    res = "".join(f"<span class='res'><img class='ico' src='{img(f'ware_{w}_icon.png')}'><b>{n}</b></span>"
+    res = "".join(f"<span class='res'><img class='ico' src='{img(f'ware_{w}_icon.webp')}'><b>{n}</b></span>"
                   for w, n in (("log", 24), ("board", 16), ("stone", 12), ("fish", 5), ("bread", 3), ("axe", 2)))
     cards = ""
     for i, (b, name, cost) in enumerate(CARDS):
-        c = "".join(f"<span><img src='{img(f'ware_{w}_icon.png')}'>{n}</span>" for w, n in cost.items())
-        cards += f"<div class='card{' off' if b == 'storehouse' else ''}'><img class='b' src='{img(f'building_{b}_icon.png')}'><div class='n'>{name}</div><div class='cost'>{c}</div></div>"
+        c = "".join(f"<span><img src='{img(f'ware_{w}_icon.webp')}'>{n}</span>" for w, n in cost.items())
+        cards += f"<div class='card{' off' if b == 'storehouse' else ''}'><img class='b' src='{img(f'building_{b}_icon.webp')}'><div class='n'>{name}</div><div class='cost'>{c}</div></div>"
     tools = [("menu", "M"), ("eco", "P"), ("zin", "+"), ("zout", "−"), ("spots", "B"), ("grid", "G"), ("new", "N")]
     tb = "".join(f"<div class='tool{' on' if k == 'spots' else ''}'>{svg(k)}<span class='key'>{key}</span></div>" for k, key in tools[:6])
     tb += "<div class='speed'>1×</div>" + f"<div class='tool'>{svg('new')}<span class='key'>N</span></div>"
@@ -84,12 +84,12 @@ def stage(v):
   <div class='resbar pnl'>{res}<span class='sep'></span><span class='realm'><span class='dot' style='background:#2f6fd6'></span><b>Gebiet 4 %</b></span>
     <span class='realm'><span class='dot' style='background:#d04a3a'></span>3 %<span class='dot' style='background:#e0b030'></span>2 %</span></div>
   <div class='info pnl'>
-    <div class='head'><img src='{img('building_woodcutter_icon.png')}'><div><h3>Holzfällerhütte</h3><small>fällt Bäume im Umkreis von 6 Feldern</small></div></div>
-    <div class='row'><span>Arbeiter</span><span><img class='ico' src='{img('ware_axe_icon.png')}'> Holzfäller</span></div>
+    <div class='head'><img src='{img('building_woodcutter_icon.webp')}'><div><h3>Holzfällerhütte</h3><small>fällt Bäume im Umkreis von 6 Feldern</small></div></div>
+    <div class='row'><span>Arbeiter</span><span><img class='ico' src='{img('ware_axe_icon.webp')}'> Holzfäller</span></div>
     <div class='row'><span>Fällt gerade einen Baum</span><span>62 %</span></div>
     <div class='bar'><i></i></div>
     <div class='row'><span>Bereit zum Abholen</span><span>2 / 6</span></div>
-    <div class='slots'>{''.join(f"<div class='slot'>{'<img src=' + chr(39) + img('ware_log_icon.png') + chr(39) + '>' if i < 2 else ''}</div>" for i in range(6))}</div>
+    <div class='slots'>{''.join(f"<div class='slot'>{'<img src=' + chr(39) + img('ware_log_icon.webp') + chr(39) + '>' if i < 2 else ''}</div>" for i in range(6))}</div>
     <div class='actions'><span class='btn'>{svg('pause')}Anhalten</span><span class='btn'>{svg('area')}Bereich</span><span class='btn'>{svg('demolish')}Abreißen</span></div>
   </div>
   <div class='build pnl'>

@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_fisher.png",
+  "image": "building_fisher.webp",
   "format": "RGBA8888",
   "size": {
    "w": 160,

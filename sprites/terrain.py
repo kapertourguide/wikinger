@@ -2,7 +2,7 @@
 """
 Bodentexturen für das Gelände: nahtlos wiederholbar, schon in Spielperspektive (Iso 2:1).
 
-    python3 sprites/terrain.py            → public/sprites/terrain_<boden>@2x.png + Vorschau sprites/preview/terrain_<boden>.png
+    python3 sprites/terrain.py            → public/sprites/terrain_<boden>@2x.webp + Vorschau sprites/preview/terrain_<boden>.png
 
 Eine Textur deckt PERIOD × PERIOD Felder ab (Bildschirm: 128·PERIOD × 64·PERIOD logische Pixel, gespeichert in 2×).
 Muster am Boden werden über die Feldkoordinaten erzeugt (liegen also flach), Halme und Wellen im Bild (stehen senkrecht/waagerecht).
@@ -16,6 +16,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from werkstatt.webp import save_webp  # noqa: E402
+
 OUT = os.path.join(HERE, "..", "public", "sprites")
 PREVIEW = os.path.join(HERE, "preview")
 PERIOD = 4  # Felder je Texturkachel
@@ -253,18 +256,18 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(PREVIEW, exist_ok=True)
     if not sys.argv[1:] or "water_waves" in names:
-        water_waves().save(os.path.join(OUT, "terrain_water_waves@2x.png"), optimize=True)
+        save_webp(water_waves(), os.path.join(OUT, "terrain_water_waves@2x.webp"))
         print("terrain_water_waves: RGBA")
         names = [n for n in names if n != "water_waves"]
     for n in names:
         img = TERRAINS[n]()
-        Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGB").save(os.path.join(OUT, f"terrain_{n}@2x.png"), optimize=True)
+        save_webp(Image.fromarray((img * 255 + 0.5).astype(np.uint8), "RGB"), os.path.join(OUT, f"terrain_{n}@2x.webp"))
         preview(n, img)
         print(f"terrain_{n}: {W}×{H}, Mittel {np.round(img.reshape(-1, 3).mean(0) * TINT_FLAT, 3)}")
     # Liste der Texturen ins Inhaltsverzeichnis
     idx_path = os.path.join(OUT, "index.json")
     idx = json.load(open(idx_path)) if os.path.exists(idx_path) else {"sheets": []}
-    idx["textures"] = sorted(f[:-7] for f in os.listdir(OUT) if f.startswith("terrain_") and f.endswith("@2x.png"))
+    idx["textures"] = sorted(f[:-8] for f in os.listdir(OUT) if f.startswith("terrain_") and f.endswith("@2x.webp"))
     json.dump(idx, open(idx_path, "w"), indent=1)
 
 

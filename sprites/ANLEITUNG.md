@@ -26,9 +26,9 @@ python3 sprites/render.py --all                         # alles
 ```
 
 Ergebnis je Modell:
-- `public/sprites/<name>.png` + `<name>.json`: Spritesheet im PixiJS-Format (Anker = Feldmitte, `scale: 2`, Animationen benannt)
+- `public/sprites/<name>.webp` (verlustfrei) + `<name>.json`: Spritesheet im PixiJS-Format (Anker = Feldmitte, `scale: 2`, Animationen benannt)
   Leere Ränder werden dabei weggeschnitten und die Bilder dicht gepackt (`werkstatt/trim.py`, verlustfrei). Nach einem Render aus Blender
-  einmal `python3 sprites/trim.py <name>` ausführen. Wer Bilder aus einem Blatt ausschneidet, nimmt `full_frame()` von dort.
+  einmal `python3 sprites/trim.py <name>` ausführen (Blender schreibt PNG, daraus wird dabei WebP). Wer Bilder aus einem Blatt ausschneidet, nimmt `full_frame()` von dort.
   Beim Bauen fasst `vite.config.ts` alle Beschreibungen zu `sprites/pack.json` zusammen (im Dev-Server bei jedem Laden frisch), nur die lädt das Spiel.
 - `sprites/preview/<name>.png`: Sprite auf Wiesenfeldern, oben in Render-Größe, darunter in **Spielgröße (1×)**
 - `sprites/preview/<name>_zoom.png`: vierfach vergrößert, für Details
@@ -163,7 +163,7 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
 
 ## 9. Gelände (Bodentexturen)
 
-- `python3 sprites/terrain.py [boden …]` erzeugt `public/sprites/terrain_<boden>@2x.png` (meadow, forest, sand, water, mountain, snow, swamp)
+- `python3 sprites/terrain.py [boden …]` erzeugt `public/sprites/terrain_<boden>@2x.webp` (meadow, forest, sand, water, mountain, snow, swamp)
   und trägt sie unter `textures` in `index.json` ein. Vorschau mit Feldraster: `sprites/preview/terrain_<boden>.png`.
 - Eine Textur deckt 4 × 4 Felder ab (512 × 256 px bei 2×) und ist nahtlos. Muster am Boden kommen aus periodischem Rauschen über den
   Feldkoordinaten (liegen flach), Halme, Wellen und Schilf werden im Bild gezeichnet (stehen senkrecht bzw. waagerecht).
@@ -237,7 +237,7 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
   Im Spiel: beim Arbeiten (`gathering`, `building`, `leveling`) `work`-Bilder, Blick zum Ziel (s.target, sonst zum Gebäude).
   Settler-Leinwand auf 96 × 88 verbreitert (Werkzeug ragte sonst über den Rand). Rendern aller Berufe dauert länger als ein einzelner
   Befehl darf (180 s): in Gruppen zu zwei bis drei Berufen rendern.
-- 2026-12-07: **Icons in der Oberfläche** (`src/ui/icons.ts`: `iconUrl`, `iconImg`, `wareIcon`, `buildingIcon`; URL = `sprites/<name>_icon.png`).
+- 2026-12-07: **Icons in der Oberfläche** (`src/ui/icons.ts`: `iconUrl`, `iconImg`, `wareIcon`, `buildingIcon`; URL = `sprites/<name>_icon.webp`).
   Lageranzeige als Kacheln (6 Spalten, Icon + Anzahl, Name als Tooltip), Wirtschaftsfenster mit Icon je Ware, Baumenü als Raster mit
   Gebäudebild, Name und Kosten-Icons (`PanelAction.icon/name/cost`). Alle `building_*` haben `ICON = True`; ein Modell kann mit
   `build_icon(s, anim, t)` eine eigene Icon-Fassung bauen (Mühle mit Flügeln). `ICON_ROTATE = 35` stellt lange, flache Icons schräg

@@ -3005,7 +3005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_sawyer.png",
+  "image": "settler_sawyer.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1661,

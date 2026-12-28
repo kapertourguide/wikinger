@@ -1,4 +1,4 @@
-"""Spritesheet (PNG) + JSON im PixiJS-Format, gleich wie blender/render_sprites.py."""
+"""Spritesheet (WebP) + JSON im PixiJS-Format, gleich wie blender/render_sprites.py."""
 import json
 import math
 import os
@@ -6,6 +6,7 @@ import os
 from PIL import Image
 
 from .iso import RES
+from .webp import save_webp
 
 
 def build_sheet(name, frames, preset, animations, out_dir, trim=False):
@@ -47,11 +48,11 @@ def build_sheet(name, frames, preset, animations, out_dir, trim=False):
             "opaque": {"x": bb[0], "y": bb[1], "w": bb[2] - bb[0], "h": bb[3] - bb[1]},
         }
     os.makedirs(out_dir, exist_ok=True)
-    sheet.save(os.path.join(out_dir, name + ".png"), optimize=True)
+    save_webp(sheet, os.path.join(out_dir, name + ".webp"))
     data = {"frames": meta}
     if animations:
         data["animations"] = animations
-    data["meta"] = {"app": "sprites/render.py", "image": name + ".png", "format": "RGBA8888",
+    data["meta"] = {"app": "sprites/render.py", "image": name + ".webp", "format": "RGBA8888",
                     "size": {"w": W, "h": H}, "scale": str(RES)}
     with open(os.path.join(out_dir, name + ".json"), "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1)
@@ -61,7 +62,7 @@ def build_sheet(name, frames, preset, animations, out_dir, trim=False):
 def write_index(out_dir):
     """public/sprites/index.json: welche Spritesheets es gibt. Das Spiel lädt genau diese."""
     names = sorted(f[:-5] for f in os.listdir(out_dir) if f.endswith(".json") and f != "index.json")
-    textures = sorted(f[:-7] for f in os.listdir(out_dir) if f.startswith("terrain_") and f.endswith("@2x.png"))
+    textures = sorted(f[:-8] for f in os.listdir(out_dir) if f.startswith("terrain_") and f.endswith("@2x.webp"))
     with open(os.path.join(out_dir, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"sheets": names, "textures": textures}, f, indent=1)
     return names

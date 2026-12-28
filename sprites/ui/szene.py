@@ -23,7 +23,8 @@ _sheets = {}
 
 def frame(sheet, key=None):
     if sheet not in _sheets:
-        _sheets[sheet] = (json.load(open(os.path.join(SPR, sheet + ".json"))), Image.open(os.path.join(SPR, sheet + ".png")).convert("RGBA"))
+        data = json.load(open(os.path.join(SPR, sheet + ".json"), encoding="utf-8"))
+        _sheets[sheet] = (data, Image.open(os.path.join(SPR, data["meta"]["image"])).convert("RGBA"))
     d, im = _sheets[sheet]
     key = key or next(iter(d["frames"]))
     f = d["frames"][key]
@@ -55,12 +56,12 @@ def tiled(tex_name, scale):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    img = tiled("terrain_meadow@2x.png", Z / 2)
+    img = tiled("terrain_meadow@2x.webp", Z / 2)
     a = np.asarray(img).astype(float)
     a[..., :3] *= 0.8  # wie TINT_FLAT im Spiel
     img = Image.fromarray(a.astype(np.uint8), "RGBA")
     # Wege von Flagge zu Flagge
-    road = tiled("terrain_road@2x.png", Z / 2)
+    road = tiled("terrain_road@2x.webp", Z / 2)
     mask = Image.new("L", (W, H), 0)
     d = ImageDraw.Draw(mask)
     paths = [[(8, 7), (9, 7), (10, 7), (11, 7), (12, 6)], [(8, 7), (9, 8), (10, 9), (10, 10), (10, 11)],

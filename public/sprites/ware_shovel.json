@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_shovel.png",
+  "image": "ware_shovel.webp",
   "format": "RGBA8888",
   "size": {
    "w": 58,

@@ -9005,7 +9005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_farmer.png",
+  "image": "settler_farmer.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1057,

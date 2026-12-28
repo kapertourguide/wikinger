@@ -381,7 +381,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "flag.png",
+  "image": "flag.webp",
   "format": "RGBA8888",
   "size": {
    "w": 224,

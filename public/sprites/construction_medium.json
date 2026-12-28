@@ -131,7 +131,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "construction_medium.png",
+  "image": "construction_medium.webp",
   "format": "RGBA8888",
   "size": {
    "w": 211,

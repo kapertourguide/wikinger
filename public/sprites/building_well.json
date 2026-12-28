@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_well.png",
+  "image": "building_well.webp",
   "format": "RGBA8888",
   "size": {
    "w": 133,

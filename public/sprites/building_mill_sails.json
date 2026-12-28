@@ -255,7 +255,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_mill_sails.png",
+  "image": "building_mill_sails.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1883,

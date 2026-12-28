@@ -3005,7 +3005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_pigbreeder.png",
+  "image": "settler_pigbreeder.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1519,

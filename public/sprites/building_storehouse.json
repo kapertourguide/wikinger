@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_storehouse.png",
+  "image": "building_storehouse.webp",
   "format": "RGBA8888",
   "size": {
    "w": 250,

@@ -2,7 +2,7 @@ import { spriteInfo } from "../render/spriteInfo";
 
 /**
  * Icons für die Oberfläche: Die Werkstatt rendert zu Waren und Gebäuden ein bildfüllendes Icon
- * (public/sprites/<name>_icon.png). Gibt es keins, bleibt die Oberfläche beim Text.
+ * (public/sprites/<name>_icon.webp). Gibt es keins, bleibt die Oberfläche beim Text.
  */
 export const wareIcon = (type: string) => `ware_${type}_icon`;
 export const buildingIcon = (type: string) => `building_${type}_icon`;

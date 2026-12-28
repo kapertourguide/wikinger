@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_scythe.png",
+  "image": "ware_scythe.webp",
   "format": "RGBA8888",
   "size": {
    "w": 55,

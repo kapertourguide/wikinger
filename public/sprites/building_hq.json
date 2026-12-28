@@ -63,7 +63,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_hq.png",
+  "image": "building_hq.webp",
   "format": "RGBA8888",
   "size": {
    "w": 482,

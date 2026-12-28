@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_sawmill_icon.png",
+  "image": "building_sawmill_icon.webp",
   "format": "RGBA8888",
   "size": {
    "w": 256,

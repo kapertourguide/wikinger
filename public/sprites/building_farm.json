@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_farm.png",
+  "image": "building_farm.webp",
   "format": "RGBA8888",
   "size": {
    "w": 393,

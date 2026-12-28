@@ -105,7 +105,7 @@ class SpriteLibrary implements SpriteInfo {
     for (const url of this.icons.values()) new Image().src = url;
   }
 
-  /** Einzelne, wiederholbare Textur (Gelände): <name>@2x.png, wird über die Fläche gekachelt. */
+  /** Einzelne, wiederholbare Textur (Gelände): <name>@2x.webp, wird über die Fläche gekachelt. */
   private async loadTexture(name: string, url: string): Promise<void> {
     const tex = await Assets.load<Texture>(url);
     const src = tex.source;

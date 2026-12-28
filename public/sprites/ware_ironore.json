@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_ironore.png",
+  "image": "ware_ironore.webp",
   "format": "RGBA8888",
   "size": {
    "w": 32,

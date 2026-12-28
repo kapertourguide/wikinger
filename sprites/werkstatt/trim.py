@@ -9,6 +9,8 @@ import os
 
 from PIL import Image
 
+from .webp import save_webp
+
 # Durchsichtiger Rand um den sichtbaren Inhalt und Abstand zwischen den Bildern (Texturpixel).
 # Nötig, weil das Spiel Mipmaps nutzt: Ohne Abstand scheinen beim Herauszoomen Nachbarbilder durch.
 MARGIN = 4
@@ -39,13 +41,35 @@ def _pack(sizes, width):
     return pos, used, y + shelf
 
 
-def trim_sheet(out_dir, name):
-    """Schneidet <name>.png/.json zu. Mehrfach aufrufen schadet nicht. Gibt (Pixel vorher, Pixel nachher) zurück."""
-    png, js = os.path.join(out_dir, name + ".png"), os.path.join(out_dir, name + ".json")
-    with Image.open(png) as im:
-        sheet = im.convert("RGBA")
-    with open(js, encoding="utf-8") as f:
+def _load(out_dir, name):
+    """Beschreibung und Bild eines Blatts (Blender liefert PNG, die Werkstatt WebP; der Name steht in meta.image)."""
+    with open(os.path.join(out_dir, name + ".json"), encoding="utf-8") as f:
         data = json.load(f)
+    with Image.open(os.path.join(out_dir, data["meta"]["image"])) as im:
+        return data, im.convert("RGBA")
+
+
+def _save(out_dir, name, data, sheet):
+    """Speichert als WebP und räumt ein ersetztes PNG weg."""
+    old, new = data["meta"]["image"], name + ".webp"
+    save_webp(sheet, os.path.join(out_dir, new))
+    data["meta"]["image"] = new
+    with open(os.path.join(out_dir, name + ".json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, indent=1)
+    if old != new:
+        os.remove(os.path.join(out_dir, old))
+
+
+def convert_sheet(out_dir, name):
+    """Nur nach WebP umwandeln, ohne Zuschnitt (Icons)."""
+    data, sheet = _load(out_dir, name)
+    if data["meta"]["image"] != name + ".webp":
+        _save(out_dir, name, data, sheet)
+
+
+def trim_sheet(out_dir, name):
+    """Schneidet ein Blatt zu und speichert es als WebP. Mehrfach aufrufen schadet nicht. Gibt (Pixel vorher, Pixel nachher) zurück."""
+    data, sheet = _load(out_dir, name)
 
     rects, crops, index, slot = [], [], {}, []
     for entry in data["frames"].values():
@@ -82,7 +106,5 @@ def trim_sheet(out_dir, name):
         entry["spriteSourceSize"] = {"x": x0, "y": y0, "w": w, "h": h}
     data["meta"]["size"] = {"w": W, "h": H}
     before = sheet.width * sheet.height
-    out.save(png, optimize=True)
-    with open(js, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(data, f, indent=1)
+    _save(out_dir, name, data, out)
     return before, W * H

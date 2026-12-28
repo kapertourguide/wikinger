@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_forester.png",
+  "image": "building_forester.webp",
   "format": "RGBA8888",
   "size": {
    "w": 169,

@@ -25,7 +25,7 @@ def tinted(im, tint):
 
 def cell(name):
     data = json.load(open(os.path.join(SRC, name + ".json")))
-    sheet = Image.open(os.path.join(SRC, name + ".png"))
+    sheet = Image.open(os.path.join(SRC, data["meta"]["image"]))
     frames = data["frames"]
     anchor = frames[name]["anchor"]["y"]
     im = full_frame(sheet, frames[name])

@@ -9005,7 +9005,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "settler_stonemason.png",
+  "image": "settler_stonemason.webp",
   "format": "RGBA8888",
   "size": {
    "w": 1252,

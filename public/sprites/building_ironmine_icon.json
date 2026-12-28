@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "building_ironmine_icon.png",
+  "image": "building_ironmine_icon.webp",
   "format": "RGBA8888",
   "size": {
    "w": 256,

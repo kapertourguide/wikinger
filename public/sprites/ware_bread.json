@@ -33,7 +33,7 @@
  },
  "meta": {
   "app": "sprites/render.py",
-  "image": "ware_bread.png",
+  "image": "ware_bread.webp",
   "format": "RGBA8888",
   "size": {
    "w": 38,
