@@ -77,6 +77,10 @@ describe("KI-Gegner", () => {
     const world = createMatch({ size: 96, seed: 3, opponents: 2, level: "hard" });
     const ai = new AiController(world);
     play(world, ai, 12 * 60);
+    // Mitten in einer Bauplatzsuche speichern: Auch ihr Zwischenstand muss erhalten bleiben
+    const searching = () => ai.toSave().memory.some((m) => m.search?.tiles && m.search.checked > 0);
+    for (let i = 0; i < 20 * 120 && !searching(); i++) play(world, ai, 0.05);
+    expect(searching()).toBe(true);
     const { world: loaded, file } = readSave(writeSave(world, undefined, ai.toSave()));
     const loadedAi = new AiController(loaded, file.ai);
     play(world, ai, 8 * 60);

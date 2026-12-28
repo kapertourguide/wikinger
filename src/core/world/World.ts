@@ -30,6 +30,7 @@ import {
   type StockType,
   type WareType,
 } from "./defs";
+import { FlagHeap } from "./FlagHeap";
 import { findTilePath, isoLength, type Tile } from "./pathfinding";
 
 export interface Pos {
@@ -907,9 +908,12 @@ export class World {
       if (!f) return null;
       target = f.id;
     }
-    return this.createSegment(fromFlagId, target, path);
+    const seg = this.createSegment(fromFlagId, target, path);
+    this.rerouteWares();
+    return seg;
   }
 
+  /** Legt den Abschnitt nur an. Wer ihn aufruft, muss danach einmal `rerouteWares` aufrufen (teuer). */
   private createSegment(a: number, b: number, path: Tile[]): Segment {
     const seg: Segment = { id: this.nextId++, a, b, path, carrier: null, owner: this.flags.get(a)!.owner };
     this.segments.set(seg.id, seg);
@@ -918,7 +922,6 @@ export class World {
     this.flags.get(a)!.segments.push(seg.id);
     this.flags.get(b)!.segments.push(seg.id);
     this.staticDirty = true;
-    this.rerouteWares();
     return seg;
   }
 
@@ -938,6 +941,11 @@ export class World {
 
   /** Eine neue Flagge auf einer Straße teilt sie in zwei Abschnitte: ein zusätzlicher Träger kommt dazu. */
   private splitSegment(seg: Segment, flag: Flag): void {
+    this.splitAt(seg, flag);
+    this.rerouteWares();
+  }
+
+  private splitAt(seg: Segment, flag: Flag): void {
     const k = seg.path.findIndex((p) => p.x === flag.x && p.y === flag.y);
     this.detachSegment(seg);
     const first = this.createSegment(seg.a, flag.id, seg.path.slice(0, k + 1));
@@ -964,7 +972,6 @@ export class World {
     c.path = [];
     c.state = "idle";
     c.timer = 0;
-    this.rerouteWares();
   }
 
   removeSegment(id: number): void {
@@ -1275,19 +1282,14 @@ export class World {
     if (cached && cached.v === this.routeVersion) return cached;
     const dist = new Map<number, number>([[root, 0]]);
     const parent = new Map<number, Segment>();
-    const open = new Set<number>([root]);
+    // Bei gleicher Entfernung gilt, was zuerst entdeckt wurde: So sind die Wege eindeutig
+    const order = new Map<number, number>([[root, 0]]);
+    const open = new FlagHeap();
+    open.push(root, 0, 0);
     const done = new Set<number>();
     while (open.size) {
-      let cur = -1;
-      let best = Infinity;
-      for (const f of open) {
-        const d = dist.get(f)!;
-        if (d < best) {
-          best = d;
-          cur = f;
-        }
-      }
-      open.delete(cur);
+      const { flag: cur, dist: best } = open.pop();
+      if (done.has(cur)) continue; // inzwischen auf kürzerem Weg erreicht
       done.add(cur);
       const flag = this.flags.get(cur);
       if (!flag) continue;
@@ -1299,7 +1301,9 @@ export class World {
         if (nd < (dist.get(other) ?? Infinity)) {
           dist.set(other, nd);
           parent.set(other, seg);
-          open.add(other);
+          let rank = order.get(other);
+          if (rank === undefined) order.set(other, (rank = order.size));
+          open.push(other, nd, rank);
         }
       }
     }

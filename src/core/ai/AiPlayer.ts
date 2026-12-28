@@ -8,6 +8,9 @@
  * 2. Wenn weniger Baustellen offen sind als erlaubt: das nächste Gebäude wählen
  * 3. Einen guten Platz suchen, bauen und mit dem Straßennetz verbinden
  *
+ * Ein Denkschritt verteilt sich auf mehrere Ticks (siehe `Search`), damit das Spiel nicht ruckelt.
+ * Die Arbeit je Tick ist abgezählt und nicht nach Uhrzeit begrenzt: So bleibt das Spiel deterministisch.
+ *
  * Die Stufen unterscheiden sich in Denktempo, gleichzeitigen Baustellen und Sorgfalt.
  */
 import { Random } from "../random";
@@ -34,6 +37,12 @@ export const AI_SETTINGS: Record<AiLevel, LevelSettings> = {
   hard: { think: 2500, sites: 2, samples: 100, splitRoads: true, foodMargin: 0.1 },
 };
 
+/** Höchstens so viele Felder prüfen und so viele Bauplätze bewerten, bevor der nächste Tick weitermacht. */
+const TILES_PER_TICK = 600;
+const SCORES_PER_TICK = 20;
+/** Die besten so vielen Plätze werden ausprobiert, einer je Tick. */
+const SITE_TRIES = 4;
+
 /** Ungefähre Nahrung pro Minute je Betrieb (aus Probeläufen). */
 const FOOD_PER_MIN: Partial<Record<BuildingType, number>> = {
   fisher: 1.8,
@@ -45,8 +54,27 @@ const FOOD_PER_MIN: Partial<Record<BuildingType, number>> = {
 type Lack = "coal" | "iron" | "rock" | "tree" | "shore";
 const LACK_NAMES: Record<Lack, string> = { coal: "Kohle", iron: "Eisen", rock: "Steine", tree: "Holz", shore: "Fischgründe" };
 
+/** Laufende Bauplatzsuche. Steht im Spielstand, also nur einfache Daten. */
+interface Search {
+  /** Gebäude, die noch infrage kommen, mit Begründung; gesucht wird für das erste. null = noch nicht überlegt */
+  wishes: [BuildingType, string][] | null;
+  /** Felder für wishes[0] in zufälliger Reihenfolge; null = noch nicht gesammelt oder schon fertig bewertet */
+  tiles: number[] | null;
+  /** nächstes Feld in `tiles` */
+  next: number;
+  /** wie viele Bauplätze schon bewertet sind */
+  checked: number;
+  /** bewertete Plätze; sobald `ranked` gilt, nur noch die besten, der beste zuerst */
+  sites: { i: number; s: number }[];
+  ranked: boolean;
+}
+
+const newSearch = (wishes: Search["wishes"]): Search => ({ wishes, tiles: null, next: 0, checked: 0, sites: [], ranked: false });
+
 interface Memory {
   timer: number;
+  /** null = wartet auf den nächsten Denkschritt */
+  search: Search | null;
   /** Felder, an denen Bauen oder Verbinden nicht geklappt hat: Feld → Zeitpunkt, ab dem es wieder versucht wird */
   badTiles: Map<number, number>;
   /** Gebäudearten, für die zuletzt kein Platz gefunden wurde: Art → Zeitpunkt */
@@ -58,7 +86,7 @@ interface Memory {
 /** Zustand der KI im Spielstand: Zufall und Gedächtnis je Reich. */
 export interface AiSave {
   rng: number;
-  memory: { owner: number; timer: number; badTiles: [number, number][]; noSite: [BuildingType, number][]; plan: string }[];
+  memory: { owner: number; timer: number; badTiles: [number, number][]; noSite: [BuildingType, number][]; plan: string; search?: Search | null }[];
 }
 
 export class AiController {
@@ -71,8 +99,8 @@ export class AiController {
     this.rng = new Random(world.map.seed ^ 0x41a1);
     if (!saved) return;
     this.rng.setState(saved.rng);
-    for (const { owner, timer, badTiles, noSite, plan } of saved.memory) {
-      this.memory.set(owner, { timer, badTiles: new Map(badTiles), noSite: new Map(noSite), plan });
+    for (const { owner, timer, badTiles, noSite, plan, search } of saved.memory) {
+      this.memory.set(owner, { timer, badTiles: new Map(badTiles), noSite: new Map(noSite), plan, search: search ?? null });
     }
   }
 
@@ -87,6 +115,7 @@ export class AiController {
         badTiles: active(m.badTiles),
         noSite: active(m.noSite),
         plan: m.plan,
+        search: structuredClone(m.search),
       })),
     };
   }
@@ -100,13 +129,17 @@ export class AiController {
       let m = this.memory.get(p.id);
       if (!m) {
         // Versetzt anfangen, damit nicht alle KIs im selben Tick denken
-        m = { timer: 1500 + p.id * 700, badTiles: new Map(), noSite: new Map(), plan: "" };
+        m = { timer: 1500 + p.id * 700, badTiles: new Map(), noSite: new Map(), plan: "", search: null };
         this.memory.set(p.id, m);
       }
       m.timer -= dt;
-      if (m.timer > 0) continue;
-      m.timer = level.think;
-      this.think(p.id, level, m);
+      if (m.search) {
+        this.continueSearch(p.id, level, m, m.search);
+      } else if (m.timer <= 0) {
+        m.timer = level.think;
+        this.cleanUp(p.id, this.buildingsOf(p.id), level);
+        m.search = newSearch(null);
+      }
     }
   }
 
@@ -117,31 +150,53 @@ export class AiController {
 
   // ---------------------------------------------------------------- Denken
 
-  private think(owner: number, level: LevelSettings, m: Memory): void {
-    const w = this.world;
-    const mine = [...w.buildings.values()].filter((b) => b.owner === owner);
-    this.cleanUp(owner, mine, level);
+  private buildingsOf(owner: number): Building[] {
+    return [...this.world.buildings.values()].filter((b) => b.owner === owner);
+  }
 
+  /** Ein Stück weiterdenken: überlegen, Plätze bewerten oder einen Platz ausprobieren. */
+  private continueSearch(owner: number, level: LevelSettings, m: Memory, search: Search): void {
+    if (!search.wishes) {
+      const wishes = this.nextWishes(owner, level, m);
+      m.search = wishes && newSearch(wishes);
+      return;
+    }
+    const wish = search.wishes[0];
+    if (!wish) {
+      m.plan = "nichts zu tun";
+      m.search = null;
+      return;
+    }
+    const [type, why] = wish;
+    if (!search.ranked) {
+      this.rankSites(owner, type, level, m, search);
+      return;
+    }
+    const site = search.sites.shift();
+    if (!site) {
+      m.noSite.set(type, this.world.time + 45_000);
+      m.search = newSearch(search.wishes.slice(1));
+    } else if (this.tryBuild(owner, type, site.i, m)) {
+      m.plan = `baut ${BUILDINGS[type].name}: ${why}`;
+      m.search = null;
+    }
+  }
+
+  /** Was jetzt gebaut werden könnte, oder null, wenn genug Baustellen offen sind. */
+  private nextWishes(owner: number, level: LevelSettings, m: Memory): [BuildingType, string][] | null {
+    const w = this.world;
+    const mine = this.buildingsOf(owner);
     const sites = mine.filter((b) => !b.done).length;
     // Fehlen Baustoffe, darf trotz voller Baustellen ein Holzfäller oder Steinbruch dazukommen
     const stock = w.totalStock(owner);
     const starving = (stock.board === 0 || stock.stone === 0) && sites < level.sites + 1;
     if (sites >= level.sites && !starving) {
       m.plan = `wartet auf ${sites} Baustelle(n)`;
-      return;
+      return null;
     }
     let wishes = this.wishes(owner, mine, level);
     if (sites >= level.sites) wishes = wishes.filter(([t]) => t === "woodcutter" || t === "quarry" || t === "sawmill");
-    for (const [type, why] of wishes) {
-      const blocked = m.noSite.get(type);
-      if (blocked !== undefined && blocked > w.time) continue;
-      if (this.tryBuild(owner, type, level, m)) {
-        m.plan = `baut ${BUILDINGS[type].name}: ${why}`;
-        return;
-      }
-      m.noSite.set(type, w.time + 45_000);
-    }
-    m.plan = "nichts zu tun";
+    return wishes.filter(([t]) => (m.noSite.get(t) ?? 0) <= w.time);
   }
 
   /** Gewünschte Gebäude in Reihenfolge der Dringlichkeit. */
@@ -312,13 +367,10 @@ export class AiController {
 
   // ---------------------------------------------------------------- Bauen
 
-  private tryBuild(owner: number, type: BuildingType, level: LevelSettings, m: Memory): boolean {
+  /** Eigene Felder, die für das Gebäude infrage kommen (Minen nur auf Berg), in zufälliger Reihenfolge. */
+  private candidates(owner: number, type: BuildingType): number[] {
     const w = this.world;
     const map = w.map;
-    const network = this.networkFlags(owner);
-    if (!network.length) return false;
-
-    // Kandidaten: zufällige eigene Felder (bei Minen nur Berg)
     const own: number[] = [];
     const W = map.width;
     for (let i = 0; i < w.territory.length; i++) {
@@ -340,17 +392,26 @@ export class AiController {
       }
       own.push(i);
     }
-    const scored: { i: number; s: number }[] = [];
-    // Stichprobe ohne Wiederholung; teure Bewertung nur für Felder, auf denen das Gebäude stehen kann
     for (let k = own.length - 1; k > 0; k--) {
       const j = Math.floor(this.rng.next() * (k + 1));
       [own[k], own[j]] = [own[j], own[k]];
     }
-    let checked = 0;
+    return own;
+  }
+
+  /** Stichprobe der Felder bewerten, je Tick ein Teil davon. Setzt am Ende `ranked`. */
+  private rankSites(owner: number, type: BuildingType, level: LevelSettings, m: Memory, search: Search): void {
+    const w = this.world;
+    const map = w.map;
+    const tiles = (search.tiles ??= this.candidates(owner, type));
+    const network = this.networkFlags(owner);
+    const lastTile = Math.min(tiles.length, search.next + TILES_PER_TICK);
+    const lastCheck = Math.min(level.samples, search.checked + SCORES_PER_TICK);
+    // Teure Bewertung nur für Felder, auf denen das Gebäude stehen kann
     const noShovel = w.totalStock(owner).shovel === 0;
     const needsLeveling = BUILDINGS[type].size === BuildSize.Medium || BUILDINGS[type].size === BuildSize.Large;
-    for (let k = 0; k < own.length && checked < level.samples; k++) {
-      const i = own[k];
+    while (search.next < lastTile && search.checked < lastCheck) {
+      const i = tiles[search.next++];
       const bad = m.badTiles.get(i);
       if (bad !== undefined && bad > w.time) continue;
       const x = i % map.width;
@@ -358,25 +419,30 @@ export class AiController {
       if (!w.canPlaceBuilding(type, x, y, undefined, undefined, owner)) continue;
       // Ohne Schaufel nur Plätze, die nicht planiert werden müssen
       if (noShovel && needsLeveling && map.tileSlope(x, y) !== 0) continue;
-      checked++;
+      search.checked++;
       const s = this.score(owner, type, x, y, network);
-      if (s > -Infinity) scored.push({ i, s });
+      if (s > -Infinity) search.sites.push({ i, s });
     }
-    scored.sort((a, b) => b.s - a.s);
+    if (search.next < tiles.length && search.checked < level.samples) return;
+    search.sites = search.sites.sort((a, b) => b.s - a.s).slice(0, SITE_TRIES);
+    search.tiles = null;
+    search.ranked = true;
+  }
 
-    for (const { i } of scored.slice(0, 4)) {
-      const x = i % map.width;
-      const y = Math.floor(i / map.width);
-      const b = w.placeBuilding(type, x, y, false, owner);
-      if (!b) continue;
-      if (this.connect(owner, w.flags.get(b.flag)!, network)) return true;
-      // Nicht anschließbar: wieder abreißen und den Platz eine Weile meiden
-      const flagId = b.flag;
-      w.removeBuilding(b.id);
-      const f = w.flags.get(flagId);
-      if (f && f.segments.length === 0 && f.building === null) w.removeFlag(flagId);
-      m.badTiles.set(i, w.time + 120_000);
-    }
+  /** Gebäude auf dieses Feld setzen und ans Straßennetz anschließen. Klappt das nicht, bleibt alles wie vorher. */
+  private tryBuild(owner: number, type: BuildingType, tile: number, m: Memory): boolean {
+    const w = this.world;
+    const x = tile % w.map.width;
+    const y = Math.floor(tile / w.map.width);
+    const b = w.placeBuilding(type, x, y, false, owner);
+    if (!b) return false; // der Platz wurde inzwischen verbaut
+    if (this.connect(owner, w.flags.get(b.flag)!, this.networkFlags(owner))) return true;
+    // Nicht anschließbar: wieder abreißen und den Platz eine Weile meiden
+    const flagId = b.flag;
+    w.removeBuilding(b.id);
+    const f = w.flags.get(flagId);
+    if (f && f.segments.length === 0 && f.building === null) w.removeFlag(flagId);
+    m.badTiles.set(tile, w.time + 120_000);
     return false;
   }
 
