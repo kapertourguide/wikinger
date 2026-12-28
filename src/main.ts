@@ -6,7 +6,7 @@ import { readSave, writeSave, type SaveFile } from "./core/save";
 import { BALANCE, TERRITORY } from "./core/world/defs";
 import { World } from "./core/world/World";
 import { GameController } from "./game/GameController";
-import { AUTOSAVE_ID, listSlots, loadSlot, newSlotId, saveSlot, type SlotInfo } from "./game/saveSlots";
+import { AUTOSAVE_ID, listSlots, loadAuto, migrateSlots, newSlotId, saveAuto, saveSlot, type SlotInfo } from "./game/saveSlots";
 import { InputController } from "./input/InputController";
 import { Camera } from "./render/Camera";
 import { TerrainRenderer } from "./render/TerrainRenderer";
@@ -119,11 +119,17 @@ async function start() {
     gameTime: world.time,
     seed: world.map.seed,
   });
+  void migrateSlots();
+  let autosaveFailed = false;
   const autosave = () => {
     try {
-      saveSlot(slotInfo(AUTOSAVE_ID, "Letztes Spiel"), writeSave(world, viewState(), ai.toSave()));
+      saveAuto(slotInfo(AUTOSAVE_ID, "Letztes Spiel"), writeSave(world, viewState(), ai.toSave()));
+      autosaveFailed = false;
     } catch (e) {
       console.warn("Autosave fehlgeschlagen:", e);
+      // Einmal melden, nicht alle 2 Minuten
+      if (!autosaveFailed) hud.toast(`Automatisches Speichern geht nicht: ${(e as Error).message}`);
+      autosaveFailed = true;
     }
   };
   const loadGame = (json: string) => {
@@ -167,7 +173,7 @@ async function start() {
     start: startMatch,
     continueLast: lastAuto
       ? () => {
-          const json = loadSlot(AUTOSAVE_ID);
+          const json = loadAuto();
           if (!json) return;
           try {
             loadGame(json);

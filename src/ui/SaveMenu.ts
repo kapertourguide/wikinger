@@ -4,7 +4,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 
 export interface SaveMenuActions {
   /** Aktuellen Stand unter diesem Namen speichern (neuer Platz). */
-  save(name: string): void;
+  save(name: string): Promise<void>;
   /** Spielstand-JSON laden; wirft bei Fehlern. */
   load(json: string): void;
   /** Spiel anhalten, solange das Menü offen ist. */
@@ -65,20 +65,26 @@ export class SaveMenu {
     else this.open();
   }
 
-  private saveNow(): void {
+  private saving = false;
+
+  private async saveNow(): Promise<void> {
+    if (this.saving) return; // Doppelklick
+    this.saving = true;
     const name = this.nameInput.value.trim() || `Spielstand ${new Date().toLocaleString("de-DE")}`;
     try {
-      this.actions.save(name);
+      await this.actions.save(name);
       this.actions.toast(`Gespeichert: ${name}`);
       this.nameInput.value = "";
       this.render();
     } catch (e) {
       this.actions.toast((e as Error).message);
+    } finally {
+      this.saving = false;
     }
   }
 
-  private loadSlot(slot: SlotInfo): void {
-    const json = loadSlot(slot.id);
+  private async loadSlot(slot: SlotInfo): Promise<void> {
+    const json = await loadSlot(slot.id);
     if (!json) {
       this.actions.toast("Spielstand nicht gefunden");
       return;
@@ -92,9 +98,12 @@ export class SaveMenu {
     }
   }
 
-  private exportSlot(slot: SlotInfo): void {
-    const json = loadSlot(slot.id);
-    if (!json) return;
+  private async exportSlot(slot: SlotInfo): Promise<void> {
+    const json = await loadSlot(slot.id);
+    if (!json) {
+      this.actions.toast("Spielstand nicht gefunden");
+      return;
+    }
     const date = slot.savedAt.slice(0, 10);
     downloadText(`${safeFilename(`Wikinger ${slot.name} ${date}`)}.json`, json);
   }
@@ -151,7 +160,7 @@ export class SaveMenu {
             "Löschen",
             () => {
               if (!confirm(`„${slot.name}“ löschen?`)) return;
-              deleteSlot(slot.id);
+              void deleteSlot(slot.id);
               this.render();
             },
             "danger",

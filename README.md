@@ -148,7 +148,7 @@ Nahrung brauchen Außenposten und Minen.
 
 Button **„Menü“** (oder Taste `M`) öffnet die Spielstände; das Spiel ist pausiert, solange das Menü offen ist.
 
-- **Speichern:** Namen eingeben, „Speichern“. Bis zu 12 Spielstände im Browser (ein Spielstand hat etwa 90 KB).
+- **Speichern:** Namen eingeben, „Speichern“. Bis zu 12 Spielstände im Browser (ein Spielstand hat je nach Karte und Spieldauer etwa 100 bis 700 KB).
 - **Laden, Löschen:** in der Liste. Geht beim Laden etwas schief, läuft das bisherige Spiel weiter.
 - **Export:** lädt den Spielstand als `.json`-Datei herunter, z. B. zum Sichern oder um einen Fehlerzustand weiterzugeben.
 - **Datei laden …:** importiert eine exportierte Datei (auch von einem anderen Gerät).
@@ -156,6 +156,7 @@ Button **„Menü“** (oder Taste `M`) öffnet die Spielstände; das Spiel ist 
 
 Gespeichert wird die komplette Spielwelt samt Kamera-Ansicht, Gebäude-Einstellungen und dem Gedächtnis der KI-Gegner. Ein geladenes Spiel läuft exakt so weiter wie das Original
 (Tests in `src/core/save.test.ts` und `src/core/ai/ai.test.ts`). Das Format hat eine Versionsnummer (`SAVE_VERSION` in `src/core/save.ts`), damit ältere Spielstände später umgewandelt werden können.
+Gespeicherte Stände liegen in IndexedDB, der automatische im `localStorage` (`src/game/saveSlots.ts`). Ist der Speicher voll, meldet das Spiel es.
 Die Spielstände liegen im Browser je Adresse getrennt: `localhost` und die Netzwerk-Adresse fürs Handy haben eigene Listen.
 
 ## Steuerung
