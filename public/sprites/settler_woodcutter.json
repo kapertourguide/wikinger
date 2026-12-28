@@ -2,18 +2,18 @@
  "frames": {
   "settler_woodcutter_walk_E_00": {
    "frame": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 998,
+    "y": 159,
+    "w": 103,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 57,
+    "w": 103,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -32,18 +32,18 @@
   },
   "settler_woodcutter_walk_E_player_00": {
    "frame": {
-    "x": 192,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 403,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -62,18 +62,18 @@
   },
   "settler_woodcutter_walk_E_01": {
    "frame": {
-    "x": 384,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1109,
+    "y": 159,
+    "w": 103,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 57,
+    "w": 103,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -92,18 +92,18 @@
   },
   "settler_woodcutter_walk_E_player_01": {
    "frame": {
-    "x": 576,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 451,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -122,18 +122,18 @@
   },
   "settler_woodcutter_walk_E_02": {
    "frame": {
-    "x": 768,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 121,
+    "y": 294,
+    "w": 102,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 59,
+    "w": 102,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -152,18 +152,18 @@
   },
   "settler_woodcutter_walk_E_player_02": {
    "frame": {
-    "x": 960,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 691,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -182,18 +182,18 @@
   },
   "settler_woodcutter_walk_E_03": {
    "frame": {
-    "x": 1152,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1109,
+    "y": 159,
+    "w": 103,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 57,
+    "w": 103,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -212,18 +212,18 @@
   },
   "settler_woodcutter_walk_E_player_03": {
    "frame": {
-    "x": 1344,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 451,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -242,18 +242,18 @@
   },
   "settler_woodcutter_walk_E_04": {
    "frame": {
-    "x": 1536,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 998,
+    "y": 159,
+    "w": 103,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 57,
+    "w": 103,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -272,18 +272,18 @@
   },
   "settler_woodcutter_walk_E_player_04": {
    "frame": {
-    "x": 1728,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 403,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -302,18 +302,18 @@
   },
   "settler_woodcutter_walk_E_05": {
    "frame": {
-    "x": 1920,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1220,
+    "y": 159,
+    "w": 103,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 57,
+    "w": 103,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -332,18 +332,18 @@
   },
   "settler_woodcutter_walk_E_player_05": {
    "frame": {
-    "x": 2112,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 499,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -362,18 +362,18 @@
   },
   "settler_woodcutter_walk_E_06": {
    "frame": {
-    "x": 2304,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 231,
+    "y": 294,
+    "w": 102,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 59,
+    "w": 102,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -392,18 +392,18 @@
   },
   "settler_woodcutter_walk_E_player_06": {
    "frame": {
-    "x": 2496,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 305,
+    "y": 1057,
+    "w": 41,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 41,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -422,18 +422,18 @@
   },
   "settler_woodcutter_walk_E_07": {
    "frame": {
-    "x": 2688,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1220,
+    "y": 159,
+    "w": 103,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 57,
+    "w": 103,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -452,18 +452,18 @@
   },
   "settler_woodcutter_walk_E_player_07": {
    "frame": {
-    "x": 2880,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 499,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -482,18 +482,18 @@
   },
   "settler_woodcutter_carry_E_00": {
    "frame": {
-    "x": 3072,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1429,
+    "y": 294,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -512,18 +512,18 @@
   },
   "settler_woodcutter_carry_E_player_00": {
    "frame": {
-    "x": 3264,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1365,
+    "y": 897,
+    "w": 34,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -542,18 +542,18 @@
   },
   "settler_woodcutter_carry_E_01": {
    "frame": {
-    "x": 3456,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 308,
+    "y": 419,
+    "w": 91,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 62,
+    "w": 91,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -572,18 +572,18 @@
   },
   "settler_woodcutter_carry_E_player_01": {
    "frame": {
-    "x": 3648,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1071,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -602,18 +602,18 @@
   },
   "settler_woodcutter_carry_E_02": {
    "frame": {
-    "x": 3840,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 725,
+    "y": 419,
+    "w": 94,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 63,
+    "w": 94,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -632,18 +632,18 @@
   },
   "settler_woodcutter_carry_E_player_02": {
    "frame": {
-    "x": 0,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1407,
+    "y": 897,
+    "w": 34,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 66,
+    "w": 34,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -662,18 +662,18 @@
   },
   "settler_woodcutter_carry_E_03": {
    "frame": {
-    "x": 192,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 308,
+    "y": 419,
+    "w": 91,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 62,
+    "w": 91,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -692,18 +692,18 @@
   },
   "settler_woodcutter_carry_E_player_03": {
    "frame": {
-    "x": 384,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1071,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -722,18 +722,18 @@
   },
   "settler_woodcutter_carry_E_04": {
    "frame": {
-    "x": 576,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1429,
+    "y": 294,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -752,18 +752,18 @@
   },
   "settler_woodcutter_carry_E_player_04": {
    "frame": {
-    "x": 768,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1365,
+    "y": 897,
+    "w": 34,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -782,18 +782,18 @@
   },
   "settler_woodcutter_carry_E_05": {
    "frame": {
-    "x": 960,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 407,
+    "y": 419,
+    "w": 91,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 62,
+    "w": 91,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -812,18 +812,18 @@
   },
   "settler_woodcutter_carry_E_player_05": {
    "frame": {
-    "x": 1152,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1113,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -842,18 +842,18 @@
   },
   "settler_woodcutter_carry_E_06": {
    "frame": {
-    "x": 1344,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 827,
+    "y": 419,
+    "w": 94,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 63,
+    "w": 94,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -872,18 +872,18 @@
   },
   "settler_woodcutter_carry_E_player_06": {
    "frame": {
-    "x": 1536,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1449,
+    "y": 897,
+    "w": 34,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 66,
+    "w": 34,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -902,18 +902,18 @@
   },
   "settler_woodcutter_carry_E_07": {
    "frame": {
-    "x": 1728,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 407,
+    "y": 419,
+    "w": 91,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 62,
+    "w": 91,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -932,18 +932,18 @@
   },
   "settler_woodcutter_carry_E_player_07": {
    "frame": {
-    "x": 1920,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1113,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -962,18 +962,18 @@
   },
   "settler_woodcutter_work_E_00": {
    "frame": {
-    "x": 2112,
-    "y": 176,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 112,
+    "h": 151
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 25,
+    "w": 112,
+    "h": 151
    },
    "sourceSize": {
     "w": 192,
@@ -992,18 +992,18 @@
   },
   "settler_woodcutter_work_E_player_00": {
    "frame": {
-    "x": 2304,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1605,
+    "y": 780,
+    "w": 34,
+    "h": 77
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 60,
+    "w": 34,
+    "h": 77
    },
    "sourceSize": {
     "w": 192,
@@ -1022,18 +1022,18 @@
   },
   "settler_woodcutter_work_E_01": {
    "frame": {
-    "x": 2496,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 774,
+    "y": 0,
+    "w": 116,
+    "h": 140
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 36,
+    "w": 116,
+    "h": 140
    },
    "sourceSize": {
     "w": 192,
@@ -1052,18 +1052,18 @@
   },
   "settler_woodcutter_work_E_player_01": {
    "frame": {
-    "x": 2688,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 929,
+    "y": 897,
+    "w": 41,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 65,
+    "w": 41,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -1082,18 +1082,18 @@
   },
   "settler_woodcutter_work_E_02": {
    "frame": {
-    "x": 2880,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1250,
+    "y": 661,
+    "w": 121,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 67,
+    "w": 121,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -1112,18 +1112,18 @@
   },
   "settler_woodcutter_work_E_player_02": {
    "frame": {
-    "x": 3072,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 784,
+    "y": 981,
+    "w": 46,
+    "h": 53
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 85,
+    "w": 46,
+    "h": 53
    },
    "sourceSize": {
     "w": 192,
@@ -1142,18 +1142,18 @@
   },
   "settler_woodcutter_work_E_03": {
    "frame": {
-    "x": 3264,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 749,
+    "y": 780,
+    "w": 102,
+    "h": 108
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 69,
+    "y": 68,
+    "w": 102,
+    "h": 108
    },
    "sourceSize": {
     "w": 192,
@@ -1172,18 +1172,18 @@
   },
   "settler_woodcutter_work_E_player_03": {
    "frame": {
-    "x": 3456,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 54,
+    "y": 1057,
+    "w": 43,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 87,
+    "w": 43,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1202,18 +1202,18 @@
   },
   "settler_woodcutter_work_E_04": {
    "frame": {
-    "x": 3648,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 625,
+    "y": 780,
+    "w": 116,
+    "h": 108
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 68,
+    "w": 116,
+    "h": 108
    },
    "sourceSize": {
     "w": 192,
@@ -1232,18 +1232,18 @@
   },
   "settler_woodcutter_work_E_player_04": {
    "frame": {
-    "x": 3840,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1274,
+    "y": 981,
+    "w": 45,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 86,
+    "w": 45,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1262,18 +1262,18 @@
   },
   "settler_woodcutter_work_E_05": {
    "frame": {
-    "x": 0,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 598,
+    "y": 419,
+    "w": 119,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 63,
+    "w": 119,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -1292,18 +1292,18 @@
   },
   "settler_woodcutter_work_E_player_05": {
    "frame": {
-    "x": 192,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 674,
+    "y": 981,
+    "w": 47,
+    "h": 59
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 78,
+    "w": 47,
+    "h": 59
    },
    "sourceSize": {
     "w": 192,
@@ -1322,18 +1322,18 @@
   },
   "settler_woodcutter_work_E_06": {
    "frame": {
-    "x": 384,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1010,
+    "y": 0,
+    "w": 116,
+    "h": 137
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 39,
+    "w": 116,
+    "h": 137
    },
    "sourceSize": {
     "w": 192,
@@ -1352,18 +1352,18 @@
   },
   "settler_woodcutter_work_E_player_06": {
    "frame": {
-    "x": 576,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1601,
+    "y": 897,
+    "w": 42,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 67,
+    "w": 42,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1382,18 +1382,18 @@
   },
   "settler_woodcutter_work_E_07": {
    "frame": {
-    "x": 768,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 320,
+    "y": 0,
+    "w": 113,
+    "h": 149
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 27,
+    "w": 113,
+    "h": 149
    },
    "sourceSize": {
     "w": 192,
@@ -1412,18 +1412,18 @@
   },
   "settler_woodcutter_work_E_player_07": {
    "frame": {
-    "x": 960,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 159,
+    "y": 897,
+    "w": 34,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 80,
+    "y": 61,
+    "w": 34,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -1442,18 +1442,18 @@
   },
   "settler_woodcutter_walk_SE_00": {
    "frame": {
-    "x": 1152,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 94,
+    "y": 159,
+    "w": 85,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 49,
+    "w": 85,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -1472,18 +1472,18 @@
   },
   "settler_woodcutter_walk_SE_player_00": {
    "frame": {
-    "x": 1344,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 105,
+    "y": 1057,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1502,18 +1502,18 @@
   },
   "settler_woodcutter_walk_SE_01": {
    "frame": {
-    "x": 1536,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 159,
+    "w": 86,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 49,
+    "w": 86,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -1532,18 +1532,18 @@
   },
   "settler_woodcutter_walk_SE_player_01": {
    "frame": {
-    "x": 1728,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 155,
+    "y": 1057,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1562,18 +1562,18 @@
   },
   "settler_woodcutter_walk_SE_02": {
    "frame": {
-    "x": 1920,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 280,
+    "y": 159,
+    "w": 89,
+    "h": 125
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 51,
+    "w": 89,
+    "h": 125
    },
    "sourceSize": {
     "w": 192,
@@ -1592,18 +1592,18 @@
   },
   "settler_woodcutter_walk_SE_player_02": {
    "frame": {
-    "x": 2112,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 205,
+    "y": 1057,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1622,18 +1622,18 @@
   },
   "settler_woodcutter_walk_SE_03": {
    "frame": {
-    "x": 2304,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 159,
+    "w": 86,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 49,
+    "w": 86,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -1652,18 +1652,18 @@
   },
   "settler_woodcutter_walk_SE_player_03": {
    "frame": {
-    "x": 2496,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 155,
+    "y": 1057,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1682,18 +1682,18 @@
   },
   "settler_woodcutter_walk_SE_04": {
    "frame": {
-    "x": 2688,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 94,
+    "y": 159,
+    "w": 85,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 49,
+    "w": 85,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -1712,18 +1712,18 @@
   },
   "settler_woodcutter_walk_SE_player_04": {
    "frame": {
-    "x": 2880,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 105,
+    "y": 1057,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1742,18 +1742,18 @@
   },
   "settler_woodcutter_walk_SE_05": {
    "frame": {
-    "x": 3072,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 187,
+    "y": 159,
+    "w": 85,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 49,
+    "w": 85,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -1772,18 +1772,18 @@
   },
   "settler_woodcutter_walk_SE_player_05": {
    "frame": {
-    "x": 3264,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1652,
+    "y": 981,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1802,18 +1802,18 @@
   },
   "settler_woodcutter_walk_SE_06": {
    "frame": {
-    "x": 3456,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 377,
+    "y": 159,
+    "w": 86,
+    "h": 125
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 51,
+    "w": 86,
+    "h": 125
    },
    "sourceSize": {
     "w": 192,
@@ -1832,18 +1832,18 @@
   },
   "settler_woodcutter_walk_SE_player_06": {
    "frame": {
-    "x": 3648,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1596,
+    "y": 981,
+    "w": 48,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 48,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1862,18 +1862,18 @@
   },
   "settler_woodcutter_walk_SE_07": {
    "frame": {
-    "x": 3840,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 187,
+    "y": 159,
+    "w": 85,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 49,
+    "w": 85,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -1892,18 +1892,18 @@
   },
   "settler_woodcutter_walk_SE_player_07": {
    "frame": {
-    "x": 0,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1652,
+    "y": 981,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1922,18 +1922,18 @@
   },
   "settler_woodcutter_carry_SE_00": {
    "frame": {
-    "x": 192,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 444,
+    "y": 541,
+    "w": 86,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 86,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -1952,18 +1952,18 @@
   },
   "settler_woodcutter_carry_SE_player_00": {
    "frame": {
-    "x": 384,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 170,
+    "y": 981,
+    "w": 36,
+    "h": 66
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 66
    },
    "sourceSize": {
     "w": 192,
@@ -1982,18 +1982,18 @@
   },
   "settler_woodcutter_carry_SE_01": {
    "frame": {
-    "x": 576,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1287,
+    "y": 541,
+    "w": 91,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 65,
+    "w": 91,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -2012,18 +2012,18 @@
   },
   "settler_woodcutter_carry_SE_player_01": {
    "frame": {
-    "x": 768,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 126,
+    "y": 981,
+    "w": 36,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -2042,18 +2042,18 @@
   },
   "settler_woodcutter_carry_SE_02": {
    "frame": {
-    "x": 960,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 506,
+    "y": 661,
+    "w": 95,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 66,
+    "w": 95,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -2072,18 +2072,18 @@
   },
   "settler_woodcutter_carry_SE_player_02": {
    "frame": {
-    "x": 1152,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 214,
+    "y": 981,
+    "w": 36,
+    "h": 66
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 71,
+    "w": 36,
+    "h": 66
    },
    "sourceSize": {
     "w": 192,
@@ -2102,18 +2102,18 @@
   },
   "settler_woodcutter_carry_SE_03": {
    "frame": {
-    "x": 1344,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1287,
+    "y": 541,
+    "w": 91,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 65,
+    "w": 91,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -2132,18 +2132,18 @@
   },
   "settler_woodcutter_carry_SE_player_03": {
    "frame": {
-    "x": 1536,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 126,
+    "y": 981,
+    "w": 36,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -2162,18 +2162,18 @@
   },
   "settler_woodcutter_carry_SE_04": {
    "frame": {
-    "x": 1728,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 444,
+    "y": 541,
+    "w": 86,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 86,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -2192,18 +2192,18 @@
   },
   "settler_woodcutter_carry_SE_player_04": {
    "frame": {
-    "x": 1920,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 170,
+    "y": 981,
+    "w": 36,
+    "h": 66
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 66
    },
    "sourceSize": {
     "w": 192,
@@ -2222,18 +2222,18 @@
   },
   "settler_woodcutter_carry_SE_05": {
    "frame": {
-    "x": 2112,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 98,
+    "y": 661,
+    "w": 86,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 65,
+    "w": 86,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -2252,18 +2252,18 @@
   },
   "settler_woodcutter_carry_SE_player_05": {
    "frame": {
-    "x": 2304,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 126,
+    "y": 981,
+    "w": 36,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -2282,18 +2282,18 @@
   },
   "settler_woodcutter_carry_SE_06": {
    "frame": {
-    "x": 2496,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1013,
+    "y": 661,
+    "w": 86,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 66,
+    "w": 86,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -2312,18 +2312,18 @@
   },
   "settler_woodcutter_carry_SE_player_06": {
    "frame": {
-    "x": 2688,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 258,
+    "y": 981,
+    "w": 36,
+    "h": 66
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 71,
+    "w": 36,
+    "h": 66
    },
    "sourceSize": {
     "w": 192,
@@ -2342,18 +2342,18 @@
   },
   "settler_woodcutter_carry_SE_07": {
    "frame": {
-    "x": 2880,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 98,
+    "y": 661,
+    "w": 86,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 65,
+    "w": 86,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -2372,18 +2372,18 @@
   },
   "settler_woodcutter_carry_SE_player_07": {
    "frame": {
-    "x": 3072,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 126,
+    "y": 981,
+    "w": 36,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -2402,18 +2402,18 @@
   },
   "settler_woodcutter_work_SE_00": {
    "frame": {
-    "x": 3264,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 661,
+    "y": 0,
+    "w": 105,
+    "h": 145
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 31,
+    "w": 105,
+    "h": 145
    },
    "sourceSize": {
     "w": 192,
@@ -2432,18 +2432,18 @@
   },
   "settler_woodcutter_work_SE_player_00": {
    "frame": {
-    "x": 3456,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 827,
+    "y": 897,
+    "w": 43,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 65,
+    "w": 43,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -2462,18 +2462,18 @@
   },
   "settler_woodcutter_work_SE_01": {
    "frame": {
-    "x": 3648,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 571,
+    "y": 159,
+    "w": 104,
+    "h": 123
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 53,
+    "w": 104,
+    "h": 123
    },
    "sourceSize": {
     "w": 192,
@@ -2492,18 +2492,18 @@
   },
   "settler_woodcutter_work_SE_player_01": {
    "frame": {
-    "x": 3840,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 432,
+    "y": 981,
+    "w": 52,
+    "h": 63
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 74,
+    "w": 52,
+    "h": 63
    },
    "sourceSize": {
     "w": 192,
@@ -2522,18 +2522,18 @@
   },
   "settler_woodcutter_work_SE_02": {
    "frame": {
-    "x": 0,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1056,
+    "y": 419,
+    "w": 117,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 64,
+    "w": 117,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -2552,18 +2552,18 @@
   },
   "settler_woodcutter_work_SE_player_02": {
    "frame": {
-    "x": 192,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 892,
+    "y": 981,
+    "w": 57,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 84,
+    "w": 57,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2582,18 +2582,18 @@
   },
   "settler_woodcutter_work_SE_03": {
    "frame": {
-    "x": 384,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 232,
+    "y": 541,
+    "w": 105,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 64,
+    "w": 105,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -2612,18 +2612,18 @@
   },
   "settler_woodcutter_work_SE_player_03": {
    "frame": {
-    "x": 576,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1150,
+    "y": 981,
+    "w": 54,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 84,
+    "w": 54,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2642,18 +2642,18 @@
   },
   "settler_woodcutter_work_SE_04": {
    "frame": {
-    "x": 768,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1181,
+    "y": 419,
+    "w": 117,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 64,
+    "w": 117,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -2672,18 +2672,18 @@
   },
   "settler_woodcutter_work_SE_player_04": {
    "frame": {
-    "x": 960,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1022,
+    "y": 981,
+    "w": 56,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 84,
+    "w": 56,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2702,18 +2702,18 @@
   },
   "settler_woodcutter_work_SE_05": {
    "frame": {
-    "x": 1152,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1306,
+    "y": 419,
+    "w": 110,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 64,
+    "w": 110,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -2732,18 +2732,18 @@
   },
   "settler_woodcutter_work_SE_player_05": {
    "frame": {
-    "x": 1344,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1468,
+    "y": 981,
+    "w": 56,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 85,
+    "w": 56,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -2762,18 +2762,18 @@
   },
   "settler_woodcutter_work_SE_06": {
    "frame": {
-    "x": 1536,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 886,
+    "y": 159,
+    "w": 104,
+    "h": 119
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 57,
+    "w": 104,
+    "h": 119
    },
    "sourceSize": {
     "w": 192,
@@ -2792,18 +2792,18 @@
   },
   "settler_woodcutter_work_SE_player_06": {
    "frame": {
-    "x": 1728,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 552,
+    "y": 981,
+    "w": 53,
+    "h": 61
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 76,
+    "w": 53,
+    "h": 61
    },
    "sourceSize": {
     "w": 192,
@@ -2822,18 +2822,18 @@
   },
   "settler_woodcutter_work_SE_07": {
    "frame": {
-    "x": 1920,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 898,
+    "y": 0,
+    "w": 104,
+    "h": 139
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 37,
+    "w": 104,
+    "h": 139
    },
    "sourceSize": {
     "w": 192,
@@ -2852,18 +2852,18 @@
   },
   "settler_woodcutter_work_SE_player_07": {
    "frame": {
-    "x": 2112,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1491,
+    "y": 897,
+    "w": 47,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 67,
+    "w": 47,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -2882,18 +2882,18 @@
   },
   "settler_woodcutter_walk_SW_00": {
    "frame": {
-    "x": 2304,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1331,
+    "y": 159,
+    "w": 110,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 110,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -2912,18 +2912,18 @@
   },
   "settler_woodcutter_walk_SW_player_00": {
    "frame": {
-    "x": 2496,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 925,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -2942,18 +2942,18 @@
   },
   "settler_woodcutter_walk_SW_01": {
    "frame": {
-    "x": 2688,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 294,
+    "w": 113,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 59,
+    "w": 113,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2972,18 +2972,18 @@
   },
   "settler_woodcutter_walk_SW_player_01": {
    "frame": {
-    "x": 2880,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 879,
+    "y": 1057,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3002,18 +3002,18 @@
   },
   "settler_woodcutter_walk_SW_02": {
    "frame": {
-    "x": 3072,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 557,
+    "y": 294,
+    "w": 114,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 60,
+    "w": 114,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -3032,18 +3032,18 @@
   },
   "settler_woodcutter_walk_SW_player_02": {
    "frame": {
-    "x": 3264,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 547,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3062,18 +3062,18 @@
   },
   "settler_woodcutter_walk_SW_03": {
    "frame": {
-    "x": 3456,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 294,
+    "w": 113,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 59,
+    "w": 113,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -3092,18 +3092,18 @@
   },
   "settler_woodcutter_walk_SW_player_03": {
    "frame": {
-    "x": 3648,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 879,
+    "y": 1057,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3122,18 +3122,18 @@
   },
   "settler_woodcutter_walk_SW_04": {
    "frame": {
-    "x": 3840,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1331,
+    "y": 159,
+    "w": 110,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 110,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -3152,18 +3152,18 @@
   },
   "settler_woodcutter_walk_SW_player_04": {
    "frame": {
-    "x": 0,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 925,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3182,18 +3182,18 @@
   },
   "settler_woodcutter_walk_SW_05": {
    "frame": {
-    "x": 192,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 1554,
+    "y": 159,
+    "w": 117,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 59,
+    "w": 117,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -3212,18 +3212,18 @@
   },
   "settler_woodcutter_walk_SW_player_05": {
    "frame": {
-    "x": 384,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 967,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3242,18 +3242,18 @@
   },
   "settler_woodcutter_walk_SW_06": {
    "frame": {
-    "x": 576,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 429,
+    "y": 294,
+    "w": 120,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 60,
+    "w": 120,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -3272,18 +3272,18 @@
   },
   "settler_woodcutter_walk_SW_player_06": {
    "frame": {
-    "x": 768,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 1009,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3302,18 +3302,18 @@
   },
   "settler_woodcutter_walk_SW_07": {
    "frame": {
-    "x": 960,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 1554,
+    "y": 159,
+    "w": 117,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 59,
+    "w": 117,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -3332,18 +3332,18 @@
   },
   "settler_woodcutter_walk_SW_player_07": {
    "frame": {
-    "x": 1152,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 967,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -3362,18 +3362,18 @@
   },
   "settler_woodcutter_carry_SW_00": {
    "frame": {
-    "x": 1344,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 538,
+    "y": 541,
+    "w": 83,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 83,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3392,18 +3392,18 @@
   },
   "settler_woodcutter_carry_SW_player_00": {
    "frame": {
-    "x": 1536,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 1701,
+    "y": 897,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 67,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3422,18 +3422,18 @@
   },
   "settler_woodcutter_carry_SW_01": {
    "frame": {
-    "x": 1728,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 629,
+    "y": 541,
+    "w": 83,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 83,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3452,18 +3452,18 @@
   },
   "settler_woodcutter_carry_SW_player_01": {
    "frame": {
-    "x": 1920,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 981,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3482,18 +3482,18 @@
   },
   "settler_woodcutter_carry_SW_02": {
    "frame": {
-    "x": 2112,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 192,
+    "y": 661,
+    "w": 84,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 65,
+    "w": 84,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -3512,18 +3512,18 @@
   },
   "settler_woodcutter_carry_SW_player_02": {
    "frame": {
-    "x": 2304,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 42,
+    "y": 981,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3542,18 +3542,18 @@
   },
   "settler_woodcutter_carry_SW_03": {
    "frame": {
-    "x": 2496,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 629,
+    "y": 541,
+    "w": 83,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 83,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3572,18 +3572,18 @@
   },
   "settler_woodcutter_carry_SW_player_03": {
    "frame": {
-    "x": 2688,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 981,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3602,18 +3602,18 @@
   },
   "settler_woodcutter_carry_SW_04": {
    "frame": {
-    "x": 2880,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 538,
+    "y": 541,
+    "w": 83,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 83,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3632,18 +3632,18 @@
   },
   "settler_woodcutter_carry_SW_player_04": {
    "frame": {
-    "x": 3072,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 1701,
+    "y": 897,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 67,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3662,18 +3662,18 @@
   },
   "settler_woodcutter_carry_SW_05": {
    "frame": {
-    "x": 3264,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 345,
+    "y": 541,
+    "w": 91,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 64,
+    "w": 91,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3692,18 +3692,18 @@
   },
   "settler_woodcutter_carry_SW_player_05": {
    "frame": {
-    "x": 3456,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 981,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3722,18 +3722,18 @@
   },
   "settler_woodcutter_carry_SW_06": {
    "frame": {
-    "x": 3648,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 1185,
+    "y": 541,
+    "w": 94,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 65,
+    "w": 94,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -3752,18 +3752,18 @@
   },
   "settler_woodcutter_carry_SW_player_06": {
    "frame": {
-    "x": 3840,
-    "y": 880,
-    "w": 192,
-    "h": 176
+    "x": 84,
+    "y": 981,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 69,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3782,18 +3782,18 @@
   },
   "settler_woodcutter_carry_SW_07": {
    "frame": {
-    "x": 0,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 345,
+    "y": 541,
+    "w": 91,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 64,
+    "w": 91,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3812,18 +3812,18 @@
   },
   "settler_woodcutter_carry_SW_player_07": {
    "frame": {
-    "x": 192,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 981,
+    "w": 34,
+    "h": 68
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
    },
    "sourceSize": {
     "w": 192,
@@ -3842,18 +3842,18 @@
   },
   "settler_woodcutter_work_SW_00": {
    "frame": {
-    "x": 384,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 471,
+    "y": 159,
+    "w": 92,
+    "h": 124
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 69,
+    "y": 52,
+    "w": 92,
+    "h": 124
    },
    "sourceSize": {
     "w": 192,
@@ -3872,18 +3872,18 @@
   },
   "settler_woodcutter_work_SW_player_00": {
    "frame": {
-    "x": 576,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 878,
+    "y": 897,
+    "w": 43,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 65,
+    "w": 43,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -3902,18 +3902,18 @@
   },
   "settler_woodcutter_work_SW_01": {
    "frame": {
-    "x": 768,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 962,
+    "y": 541,
+    "w": 104,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 65,
+    "w": 104,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -3932,18 +3932,18 @@
   },
   "settler_woodcutter_work_SW_player_01": {
    "frame": {
-    "x": 960,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 492,
+    "y": 981,
+    "w": 52,
+    "h": 63
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 63,
+    "y": 74,
+    "w": 52,
+    "h": 63
    },
    "sourceSize": {
     "w": 192,
@@ -3962,18 +3962,18 @@
   },
   "settler_woodcutter_work_SW_02": {
    "frame": {
-    "x": 1152,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1424,
+    "y": 419,
+    "w": 110,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 64,
+    "w": 110,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -3992,18 +3992,18 @@
   },
   "settler_woodcutter_work_SW_player_02": {
    "frame": {
-    "x": 1344,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 957,
+    "y": 981,
+    "w": 57,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 84,
+    "w": 57,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -4022,18 +4022,18 @@
   },
   "settler_woodcutter_work_SW_03": {
    "frame": {
-    "x": 1536,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 117,
+    "y": 541,
+    "w": 107,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 62,
+    "y": 64,
+    "w": 107,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -4052,18 +4052,18 @@
   },
   "settler_woodcutter_work_SW_player_03": {
    "frame": {
-    "x": 1728,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1212,
+    "y": 981,
+    "w": 54,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 84,
+    "w": 54,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -4082,18 +4082,18 @@
   },
   "settler_woodcutter_work_SW_04": {
    "frame": {
-    "x": 1920,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 541,
+    "w": 109,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 59,
+    "y": 64,
+    "w": 109,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -4112,18 +4112,18 @@
   },
   "settler_woodcutter_work_SW_player_04": {
    "frame": {
-    "x": 2112,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1086,
+    "y": 981,
+    "w": 56,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 61,
+    "y": 84,
+    "w": 56,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -4142,18 +4142,18 @@
   },
   "settler_woodcutter_work_SW_05": {
    "frame": {
-    "x": 2304,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1542,
+    "y": 419,
+    "w": 110,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 57,
+    "y": 64,
+    "w": 110,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -4172,18 +4172,18 @@
   },
   "settler_woodcutter_work_SW_player_05": {
    "frame": {
-    "x": 2496,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1532,
+    "y": 981,
+    "w": 56,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 85,
+    "w": 56,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4202,18 +4202,18 @@
   },
   "settler_woodcutter_work_SW_06": {
    "frame": {
-    "x": 2688,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 849,
+    "y": 541,
+    "w": 105,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 65,
+    "w": 105,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4232,18 +4232,18 @@
   },
   "settler_woodcutter_work_SW_player_06": {
    "frame": {
-    "x": 2880,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 613,
+    "y": 981,
+    "w": 53,
+    "h": 61
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 62,
+    "y": 76,
+    "w": 53,
+    "h": 61
    },
    "sourceSize": {
     "w": 192,
@@ -4262,18 +4262,18 @@
   },
   "settler_woodcutter_work_SW_07": {
    "frame": {
-    "x": 3072,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1449,
+    "y": 159,
+    "w": 97,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 58,
+    "w": 97,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -4292,18 +4292,18 @@
   },
   "settler_woodcutter_work_SW_player_07": {
    "frame": {
-    "x": 3264,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1546,
+    "y": 897,
+    "w": 47,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 67,
+    "w": 47,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -4322,18 +4322,18 @@
   },
   "settler_woodcutter_walk_W_00": {
    "frame": {
-    "x": 3456,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1485,
+    "y": 541,
+    "w": 90,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 90,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4352,18 +4352,18 @@
   },
   "settler_woodcutter_walk_W_player_00": {
    "frame": {
-    "x": 3648,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 738,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 84,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4382,18 +4382,18 @@
   },
   "settler_woodcutter_walk_W_01": {
    "frame": {
-    "x": 3840,
-    "y": 1056,
-    "w": 192,
-    "h": 176
+    "x": 1583,
+    "y": 541,
+    "w": 90,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 90,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4412,18 +4412,18 @@
   },
   "settler_woodcutter_walk_W_player_01": {
    "frame": {
-    "x": 0,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 785,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 85,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4442,18 +4442,18 @@
   },
   "settler_woodcutter_walk_W_02": {
    "frame": {
-    "x": 192,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 609,
+    "y": 661,
+    "w": 95,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 66,
+    "w": 95,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -4472,18 +4472,18 @@
   },
   "settler_woodcutter_walk_W_player_02": {
    "frame": {
-    "x": 384,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 595,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4502,18 +4502,18 @@
   },
   "settler_woodcutter_walk_W_03": {
    "frame": {
-    "x": 576,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1583,
+    "y": 541,
+    "w": 90,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 90,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4532,18 +4532,18 @@
   },
   "settler_woodcutter_walk_W_player_03": {
    "frame": {
-    "x": 768,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 785,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 85,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4562,18 +4562,18 @@
   },
   "settler_woodcutter_walk_W_04": {
    "frame": {
-    "x": 960,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1485,
+    "y": 541,
+    "w": 90,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 90,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4592,18 +4592,18 @@
   },
   "settler_woodcutter_walk_W_player_04": {
    "frame": {
-    "x": 1152,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 738,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 84,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4622,18 +4622,18 @@
   },
   "settler_woodcutter_walk_W_05": {
    "frame": {
-    "x": 1344,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 661,
+    "w": 90,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 90,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4652,18 +4652,18 @@
   },
   "settler_woodcutter_walk_W_player_05": {
    "frame": {
-    "x": 1536,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 832,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 85,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4682,18 +4682,18 @@
   },
   "settler_woodcutter_walk_W_06": {
    "frame": {
-    "x": 1728,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 712,
+    "y": 661,
+    "w": 95,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 66,
+    "w": 95,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -4712,18 +4712,18 @@
   },
   "settler_woodcutter_walk_W_player_06": {
    "frame": {
-    "x": 1920,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 255,
+    "y": 1057,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4742,18 +4742,18 @@
   },
   "settler_woodcutter_walk_W_07": {
    "frame": {
-    "x": 2112,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 661,
+    "w": 90,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 90,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -4772,18 +4772,18 @@
   },
   "settler_woodcutter_walk_W_player_07": {
    "frame": {
-    "x": 2304,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 832,
+    "y": 1057,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 85,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -4802,18 +4802,18 @@
   },
   "settler_woodcutter_carry_W_00": {
    "frame": {
-    "x": 2496,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1054,
+    "y": 294,
+    "w": 83,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 60,
+    "w": 83,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -4832,18 +4832,18 @@
   },
   "settler_woodcutter_carry_W_player_00": {
    "frame": {
-    "x": 2688,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1155,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 63,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -4862,18 +4862,18 @@
   },
   "settler_woodcutter_carry_W_01": {
    "frame": {
-    "x": 2880,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1233,
+    "y": 294,
+    "w": 90,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 90,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -4892,18 +4892,18 @@
   },
   "settler_woodcutter_carry_W_player_01": {
    "frame": {
-    "x": 3072,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1197,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -4922,18 +4922,18 @@
   },
   "settler_woodcutter_carry_W_02": {
    "frame": {
-    "x": 3264,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 419,
+    "w": 95,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 62,
+    "w": 95,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -4952,18 +4952,18 @@
   },
   "settler_woodcutter_carry_W_player_02": {
    "frame": {
-    "x": 3456,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1239,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -4982,18 +4982,18 @@
   },
   "settler_woodcutter_carry_W_03": {
    "frame": {
-    "x": 3648,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1233,
+    "y": 294,
+    "w": 90,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 90,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -5012,18 +5012,18 @@
   },
   "settler_woodcutter_carry_W_player_03": {
    "frame": {
-    "x": 3840,
-    "y": 1232,
-    "w": 192,
-    "h": 176
+    "x": 1197,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -5042,18 +5042,18 @@
   },
   "settler_woodcutter_carry_W_04": {
    "frame": {
-    "x": 0,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1054,
+    "y": 294,
+    "w": 83,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 60,
+    "w": 83,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -5072,18 +5072,18 @@
   },
   "settler_woodcutter_carry_W_player_04": {
    "frame": {
-    "x": 192,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1155,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 63,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -5102,18 +5102,18 @@
   },
   "settler_woodcutter_carry_W_05": {
    "frame": {
-    "x": 384,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1331,
+    "y": 294,
+    "w": 90,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 90,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -5132,18 +5132,18 @@
   },
   "settler_woodcutter_carry_W_player_05": {
    "frame": {
-    "x": 576,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1281,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -5162,18 +5162,18 @@
   },
   "settler_woodcutter_carry_W_06": {
    "frame": {
-    "x": 768,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 103,
+    "y": 419,
+    "w": 95,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 62,
+    "w": 95,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -5192,18 +5192,18 @@
   },
   "settler_woodcutter_carry_W_player_06": {
    "frame": {
-    "x": 960,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1323,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -5222,18 +5222,18 @@
   },
   "settler_woodcutter_carry_W_07": {
    "frame": {
-    "x": 1152,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1331,
+    "y": 294,
+    "w": 90,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 90,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -5252,18 +5252,18 @@
   },
   "settler_woodcutter_carry_W_player_07": {
    "frame": {
-    "x": 1344,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1281,
+    "y": 897,
+    "w": 34,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -5282,18 +5282,18 @@
   },
   "settler_woodcutter_work_W_00": {
    "frame": {
-    "x": 1536,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 683,
+    "y": 159,
+    "w": 88,
+    "h": 122
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 54,
+    "w": 88,
+    "h": 122
    },
    "sourceSize": {
     "w": 192,
@@ -5312,18 +5312,18 @@
   },
   "settler_woodcutter_work_W_player_00": {
    "frame": {
-    "x": 1728,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 201,
+    "y": 897,
+    "w": 34,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 61,
+    "w": 34,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -5342,18 +5342,18 @@
   },
   "settler_woodcutter_work_W_01": {
    "frame": {
-    "x": 1920,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 929,
+    "y": 419,
+    "w": 119,
+    "h": 112
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 46,
+    "y": 64,
+    "w": 119,
+    "h": 112
    },
    "sourceSize": {
     "w": 192,
@@ -5372,18 +5372,18 @@
   },
   "settler_woodcutter_work_W_player_01": {
    "frame": {
-    "x": 2112,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 978,
+    "y": 897,
+    "w": 41,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 65,
+    "w": 41,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -5402,18 +5402,18 @@
   },
   "settler_woodcutter_work_W_02": {
    "frame": {
-    "x": 2304,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 200,
+    "y": 780,
+    "w": 136,
+    "h": 108
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 34,
+    "y": 68,
+    "w": 136,
+    "h": 108
    },
    "sourceSize": {
     "w": 192,
@@ -5432,18 +5432,18 @@
   },
   "settler_woodcutter_work_W_player_02": {
    "frame": {
-    "x": 2496,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 838,
+    "y": 981,
+    "w": 46,
+    "h": 53
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 85,
+    "w": 46,
+    "h": 53
    },
    "sourceSize": {
     "w": 192,
@@ -5462,18 +5462,18 @@
   },
   "settler_woodcutter_work_W_03": {
    "frame": {
-    "x": 2688,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 487,
+    "y": 780,
+    "w": 130,
+    "h": 108
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 42,
+    "y": 68,
+    "w": 130,
+    "h": 108
    },
    "sourceSize": {
     "w": 192,
@@ -5492,18 +5492,18 @@
   },
   "settler_woodcutter_work_W_player_03": {
    "frame": {
-    "x": 2880,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1321,
+    "y": 1057,
+    "w": 43,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 88,
+    "w": 43,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -5522,18 +5522,18 @@
   },
   "settler_woodcutter_work_W_04": {
    "frame": {
-    "x": 3072,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 344,
+    "y": 780,
+    "w": 135,
+    "h": 108
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 36,
+    "y": 68,
+    "w": 135,
+    "h": 108
    },
    "sourceSize": {
     "w": 192,
@@ -5552,18 +5552,18 @@
   },
   "settler_woodcutter_work_W_player_04": {
    "frame": {
-    "x": 3264,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1327,
+    "y": 981,
+    "w": 45,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 86,
+    "w": 45,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -5582,18 +5582,18 @@
   },
   "settler_woodcutter_work_W_05": {
    "frame": {
-    "x": 3456,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 1107,
+    "y": 661,
+    "w": 135,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 33,
+    "y": 67,
+    "w": 135,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -5612,18 +5612,18 @@
   },
   "settler_woodcutter_work_W_player_05": {
    "frame": {
-    "x": 3648,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 729,
+    "y": 981,
+    "w": 47,
+    "h": 59
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 68,
+    "y": 78,
+    "w": 47,
+    "h": 59
    },
    "sourceSize": {
     "w": 192,
@@ -5642,18 +5642,18 @@
   },
   "settler_woodcutter_work_W_06": {
    "frame": {
-    "x": 3840,
-    "y": 1408,
-    "w": 192,
-    "h": 176
+    "x": 720,
+    "y": 541,
+    "w": 121,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 44,
+    "y": 65,
+    "w": 121,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -5672,18 +5672,18 @@
   },
   "settler_woodcutter_work_W_player_06": {
    "frame": {
-    "x": 0,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1651,
+    "y": 897,
+    "w": 42,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 67,
+    "w": 42,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -5702,18 +5702,18 @@
   },
   "settler_woodcutter_work_W_07": {
    "frame": {
-    "x": 192,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 779,
+    "y": 159,
+    "w": 99,
+    "h": 120
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 56,
+    "w": 99,
+    "h": 120
    },
    "sourceSize": {
     "w": 192,
@@ -5732,18 +5732,18 @@
   },
   "settler_woodcutter_work_W_player_07": {
    "frame": {
-    "x": 384,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 243,
+    "y": 897,
+    "w": 34,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 61,
+    "w": 34,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -5762,18 +5762,18 @@
   },
   "settler_woodcutter_walk_NW_00": {
    "frame": {
-    "x": 576,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1386,
+    "y": 541,
+    "w": 91,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 65,
+    "w": 91,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -5792,18 +5792,18 @@
   },
   "settler_woodcutter_walk_NW_player_00": {
    "frame": {
-    "x": 768,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1372,
+    "y": 1057,
+    "w": 42,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 85,
+    "w": 42,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -5822,18 +5822,18 @@
   },
   "settler_woodcutter_walk_NW_01": {
    "frame": {
-    "x": 960,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 815,
+    "y": 661,
+    "w": 91,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 66,
+    "w": 91,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -5852,18 +5852,18 @@
   },
   "settler_woodcutter_walk_NW_player_01": {
    "frame": {
-    "x": 1152,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 354,
+    "y": 1057,
+    "w": 41,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 85,
+    "w": 41,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -5882,18 +5882,18 @@
   },
   "settler_woodcutter_walk_NW_02": {
    "frame": {
-    "x": 1344,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1599,
+    "y": 661,
+    "w": 94,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 67,
+    "w": 94,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -5912,18 +5912,18 @@
   },
   "settler_woodcutter_walk_NW_player_02": {
    "frame": {
-    "x": 1536,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1422,
+    "y": 1057,
+    "w": 41,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 87,
+    "w": 41,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -5942,18 +5942,18 @@
   },
   "settler_woodcutter_walk_NW_03": {
    "frame": {
-    "x": 1728,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 815,
+    "y": 661,
+    "w": 91,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 66,
+    "w": 91,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -5972,18 +5972,18 @@
   },
   "settler_woodcutter_walk_NW_player_03": {
    "frame": {
-    "x": 1920,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 354,
+    "y": 1057,
+    "w": 41,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 85,
+    "w": 41,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -6002,18 +6002,18 @@
   },
   "settler_woodcutter_walk_NW_04": {
    "frame": {
-    "x": 2112,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1386,
+    "y": 541,
+    "w": 91,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 65,
+    "w": 91,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -6032,18 +6032,18 @@
   },
   "settler_woodcutter_walk_NW_player_04": {
    "frame": {
-    "x": 2304,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1372,
+    "y": 1057,
+    "w": 42,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 85,
+    "w": 42,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -6062,18 +6062,18 @@
   },
   "settler_woodcutter_walk_NW_05": {
    "frame": {
-    "x": 2496,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 914,
+    "y": 661,
+    "w": 91,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 66,
+    "w": 91,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -6092,18 +6092,18 @@
   },
   "settler_woodcutter_walk_NW_player_05": {
    "frame": {
-    "x": 2688,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 1057,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 85,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -6122,18 +6122,18 @@
   },
   "settler_woodcutter_walk_NW_06": {
    "frame": {
-    "x": 2880,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 101,
+    "y": 780,
+    "w": 91,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 67,
+    "w": 91,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -6152,18 +6152,18 @@
   },
   "settler_woodcutter_walk_NW_player_06": {
    "frame": {
-    "x": 3072,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1265,
+    "y": 1057,
+    "w": 48,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 87,
+    "w": 48,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -6182,18 +6182,18 @@
   },
   "settler_woodcutter_walk_NW_07": {
    "frame": {
-    "x": 3264,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 914,
+    "y": 661,
+    "w": 91,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 66,
+    "w": 91,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -6212,18 +6212,18 @@
   },
   "settler_woodcutter_walk_NW_player_07": {
    "frame": {
-    "x": 3456,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 1057,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 85,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -6242,18 +6242,18 @@
   },
   "settler_woodcutter_carry_NW_00": {
    "frame": {
-    "x": 3648,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 870,
+    "y": 294,
+    "w": 84,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 60,
+    "w": 84,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -6272,18 +6272,18 @@
   },
   "settler_woodcutter_carry_NW_player_00": {
    "frame": {
-    "x": 3840,
-    "y": 1584,
-    "w": 192,
-    "h": 176
+    "x": 1027,
+    "y": 897,
+    "w": 36,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -6302,18 +6302,18 @@
   },
   "settler_woodcutter_carry_NW_01": {
    "frame": {
-    "x": 0,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 679,
+    "y": 294,
+    "w": 90,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 60,
+    "w": 90,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -6332,18 +6332,18 @@
   },
   "settler_woodcutter_carry_NW_player_01": {
    "frame": {
-    "x": 192,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 569,
+    "y": 897,
+    "w": 36,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -6362,18 +6362,18 @@
   },
   "settler_woodcutter_carry_NW_02": {
    "frame": {
-    "x": 384,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 206,
+    "y": 419,
+    "w": 94,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 62,
+    "w": 94,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -6392,18 +6392,18 @@
   },
   "settler_woodcutter_carry_NW_player_02": {
    "frame": {
-    "x": 576,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 613,
+    "y": 897,
+    "w": 36,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 64,
+    "w": 36,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -6422,18 +6422,18 @@
   },
   "settler_woodcutter_carry_NW_03": {
    "frame": {
-    "x": 768,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 679,
+    "y": 294,
+    "w": 90,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 60,
+    "w": 90,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -6452,18 +6452,18 @@
   },
   "settler_woodcutter_carry_NW_player_03": {
    "frame": {
-    "x": 960,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 569,
+    "y": 897,
+    "w": 36,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -6482,18 +6482,18 @@
   },
   "settler_woodcutter_carry_NW_04": {
    "frame": {
-    "x": 1152,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 870,
+    "y": 294,
+    "w": 84,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 60,
+    "w": 84,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -6512,18 +6512,18 @@
   },
   "settler_woodcutter_carry_NW_player_04": {
    "frame": {
-    "x": 1344,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 1027,
+    "y": 897,
+    "w": 36,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -6542,18 +6542,18 @@
   },
   "settler_woodcutter_carry_NW_05": {
    "frame": {
-    "x": 1536,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 962,
+    "y": 294,
+    "w": 84,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 60,
+    "w": 84,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -6572,18 +6572,18 @@
   },
   "settler_woodcutter_carry_NW_player_05": {
    "frame": {
-    "x": 1728,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 569,
+    "y": 897,
+    "w": 36,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -6602,18 +6602,18 @@
   },
   "settler_woodcutter_carry_NW_06": {
    "frame": {
-    "x": 1920,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 506,
+    "y": 419,
+    "w": 84,
+    "h": 114
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 62,
+    "w": 84,
+    "h": 114
    },
    "sourceSize": {
     "w": 192,
@@ -6632,18 +6632,18 @@
   },
   "settler_woodcutter_carry_NW_player_06": {
    "frame": {
-    "x": 2112,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 657,
+    "y": 897,
+    "w": 36,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 64,
+    "w": 36,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -6662,18 +6662,18 @@
   },
   "settler_woodcutter_carry_NW_07": {
    "frame": {
-    "x": 2304,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 962,
+    "y": 294,
+    "w": 84,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 60,
+    "w": 84,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -6692,18 +6692,18 @@
   },
   "settler_woodcutter_carry_NW_player_07": {
    "frame": {
-    "x": 2496,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 569,
+    "y": 897,
+    "w": 36,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -6722,18 +6722,18 @@
   },
   "settler_woodcutter_work_NW_00": {
    "frame": {
-    "x": 2688,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 1254,
+    "y": 0,
+    "w": 109,
+    "h": 131
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 45,
+    "w": 109,
+    "h": 131
    },
    "sourceSize": {
     "w": 192,
@@ -6752,18 +6752,18 @@
   },
   "settler_woodcutter_work_NW_player_00": {
    "frame": {
-    "x": 2880,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 897,
+    "w": 44,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 69,
+    "y": 61,
+    "w": 44,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -6782,18 +6782,18 @@
   },
   "settler_woodcutter_work_NW_01": {
    "frame": {
-    "x": 3072,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 1371,
+    "y": 0,
+    "w": 124,
+    "h": 128
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 38,
+    "y": 48,
+    "w": 124,
+    "h": 128
    },
    "sourceSize": {
     "w": 192,
@@ -6812,18 +6812,18 @@
   },
   "settler_woodcutter_work_NW_player_01": {
    "frame": {
-    "x": 3264,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 285,
+    "y": 897,
+    "w": 52,
+    "h": 75
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 62,
+    "y": 63,
+    "w": 52,
+    "h": 75
    },
    "sourceSize": {
     "w": 192,
@@ -6842,18 +6842,18 @@
   },
   "settler_woodcutter_work_NW_02": {
    "frame": {
-    "x": 3456,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 1000,
+    "y": 780,
+    "w": 133,
+    "h": 105
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 30,
+    "y": 71,
+    "w": 133,
+    "h": 105
    },
    "sourceSize": {
     "w": 192,
@@ -6872,18 +6872,18 @@
   },
   "settler_woodcutter_work_NW_player_02": {
    "frame": {
-    "x": 3648,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 1135,
+    "y": 1057,
+    "w": 57,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 88,
+    "w": 57,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -6902,18 +6902,18 @@
   },
   "settler_woodcutter_work_NW_03": {
    "frame": {
-    "x": 3840,
-    "y": 1760,
-    "w": 192,
-    "h": 176
+    "x": 1378,
+    "y": 780,
+    "w": 127,
+    "h": 103
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 35,
+    "y": 73,
+    "w": 127,
+    "h": 103
    },
    "sourceSize": {
     "w": 192,
@@ -6932,18 +6932,18 @@
   },
   "settler_woodcutter_work_NW_player_03": {
    "frame": {
-    "x": 0,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1599,
+    "y": 1057,
+    "w": 54,
+    "h": 49
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 89,
+    "w": 54,
+    "h": 49
    },
    "sourceSize": {
     "w": 192,
@@ -6962,18 +6962,18 @@
   },
   "settler_woodcutter_work_NW_04": {
    "frame": {
-    "x": 192,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1141,
+    "y": 780,
+    "w": 131,
+    "h": 104
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 31,
+    "y": 72,
+    "w": 131,
+    "h": 104
    },
    "sourceSize": {
     "w": 192,
@@ -6992,18 +6992,18 @@
   },
   "settler_woodcutter_work_NW_player_04": {
    "frame": {
-    "x": 384,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1471,
+    "y": 1057,
+    "w": 56,
+    "h": 49
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 61,
+    "y": 89,
+    "w": 56,
+    "h": 49
    },
    "sourceSize": {
     "w": 192,
@@ -7022,18 +7022,18 @@
   },
   "settler_woodcutter_work_NW_05": {
    "frame": {
-    "x": 576,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 859,
+    "y": 780,
+    "w": 133,
+    "h": 107
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 29,
+    "y": 69,
+    "w": 133,
+    "h": 107
    },
    "sourceSize": {
     "w": 192,
@@ -7052,18 +7052,18 @@
   },
   "settler_woodcutter_work_NW_player_05": {
    "frame": {
-    "x": 768,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 302,
+    "y": 981,
+    "w": 57,
+    "h": 65
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 59,
+    "y": 73,
+    "w": 57,
+    "h": 65
    },
    "sourceSize": {
     "w": 192,
@@ -7082,18 +7082,18 @@
   },
   "settler_woodcutter_work_NW_06": {
    "frame": {
-    "x": 960,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1610,
+    "y": 0,
+    "w": 126,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 36,
+    "y": 49,
+    "w": 126,
+    "h": 127
    },
    "sourceSize": {
     "w": 192,
@@ -7112,18 +7112,18 @@
   },
   "settler_woodcutter_work_NW_player_06": {
    "frame": {
-    "x": 1152,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 405,
+    "y": 897,
+    "w": 53,
+    "h": 74
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 62,
+    "y": 64,
+    "w": 53,
+    "h": 74
    },
    "sourceSize": {
     "w": 192,
@@ -7142,18 +7142,18 @@
   },
   "settler_woodcutter_work_NW_07": {
    "frame": {
-    "x": 1344,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1134,
+    "y": 0,
+    "w": 112,
+    "h": 131
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 50,
+    "y": 45,
+    "w": 112,
+    "h": 131
    },
    "sourceSize": {
     "w": 192,
@@ -7172,18 +7172,18 @@
   },
   "settler_woodcutter_work_NW_player_07": {
    "frame": {
-    "x": 1536,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1647,
+    "y": 780,
+    "w": 47,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 61,
+    "w": 47,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -7202,18 +7202,18 @@
   },
   "settler_woodcutter_walk_NE_00": {
    "frame": {
-    "x": 1728,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1074,
+    "y": 541,
+    "w": 103,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 65,
+    "w": 103,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -7232,18 +7232,18 @@
   },
   "settler_woodcutter_walk_NE_player_00": {
    "frame": {
-    "x": 1920,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1051,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -7262,18 +7262,18 @@
   },
   "settler_woodcutter_walk_NE_01": {
    "frame": {
-    "x": 2112,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 284,
+    "y": 661,
+    "w": 103,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 66,
+    "w": 103,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -7292,18 +7292,18 @@
   },
   "settler_woodcutter_walk_NE_player_01": {
    "frame": {
-    "x": 2304,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1380,
+    "y": 981,
+    "w": 38,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -7322,18 +7322,18 @@
   },
   "settler_woodcutter_walk_NE_02": {
    "frame": {
-    "x": 2496,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1379,
+    "y": 661,
+    "w": 102,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 67,
+    "w": 102,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -7352,18 +7352,18 @@
   },
   "settler_woodcutter_walk_NE_player_02": {
    "frame": {
-    "x": 2688,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 643,
+    "y": 1057,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -7382,18 +7382,18 @@
   },
   "settler_woodcutter_walk_NE_03": {
    "frame": {
-    "x": 2880,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 284,
+    "y": 661,
+    "w": 103,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 66,
+    "w": 103,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -7412,18 +7412,18 @@
   },
   "settler_woodcutter_walk_NE_player_03": {
    "frame": {
-    "x": 3072,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1380,
+    "y": 981,
+    "w": 38,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -7442,18 +7442,18 @@
   },
   "settler_woodcutter_walk_NE_04": {
    "frame": {
-    "x": 3264,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1074,
+    "y": 541,
+    "w": 103,
+    "h": 111
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 65,
+    "w": 103,
+    "h": 111
    },
    "sourceSize": {
     "w": 192,
@@ -7472,18 +7472,18 @@
   },
   "settler_woodcutter_walk_NE_player_04": {
    "frame": {
-    "x": 3456,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1051,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -7502,18 +7502,18 @@
   },
   "settler_woodcutter_walk_NE_05": {
    "frame": {
-    "x": 3648,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 395,
+    "y": 661,
+    "w": 103,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 66,
+    "w": 103,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -7532,18 +7532,18 @@
   },
   "settler_woodcutter_walk_NE_player_05": {
    "frame": {
-    "x": 3840,
-    "y": 1936,
-    "w": 192,
-    "h": 176
+    "x": 1426,
+    "y": 981,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -7562,18 +7562,18 @@
   },
   "settler_woodcutter_walk_NE_06": {
    "frame": {
-    "x": 0,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1489,
+    "y": 661,
+    "w": 102,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 67,
+    "w": 102,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -7592,18 +7592,18 @@
   },
   "settler_woodcutter_walk_NE_player_06": {
    "frame": {
-    "x": 192,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1093,
+    "y": 1057,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -7622,18 +7622,18 @@
   },
   "settler_woodcutter_walk_NE_07": {
    "frame": {
-    "x": 384,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 395,
+    "y": 661,
+    "w": 103,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 56,
+    "y": 66,
+    "w": 103,
+    "h": 110
    },
    "sourceSize": {
     "w": 192,
@@ -7652,18 +7652,18 @@
   },
   "settler_woodcutter_walk_NE_player_07": {
    "frame": {
-    "x": 576,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1426,
+    "y": 981,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -7682,18 +7682,18 @@
   },
   "settler_woodcutter_carry_NE_00": {
    "frame": {
-    "x": 768,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 341,
+    "y": 294,
+    "w": 80,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 59,
+    "w": 80,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -7712,18 +7712,18 @@
   },
   "settler_woodcutter_carry_NE_player_00": {
    "frame": {
-    "x": 960,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 701,
+    "y": 897,
+    "w": 34,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 62,
+    "w": 34,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -7742,18 +7742,18 @@
   },
   "settler_woodcutter_carry_NE_01": {
    "frame": {
-    "x": 1152,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1145,
+    "y": 294,
+    "w": 80,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 60,
+    "w": 80,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -7772,18 +7772,18 @@
   },
   "settler_woodcutter_carry_NE_player_01": {
    "frame": {
-    "x": 1344,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 527,
+    "y": 897,
+    "w": 34,
+    "h": 74
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 62,
+    "w": 34,
+    "h": 74
    },
    "sourceSize": {
     "w": 192,
@@ -7802,18 +7802,18 @@
   },
   "settler_woodcutter_carry_NE_02": {
    "frame": {
-    "x": 1536,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1622,
+    "y": 294,
+    "w": 79,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 61,
+    "w": 79,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -7832,18 +7832,18 @@
   },
   "settler_woodcutter_carry_NE_player_02": {
    "frame": {
-    "x": 1728,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 743,
+    "y": 897,
+    "w": 34,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -7862,18 +7862,18 @@
   },
   "settler_woodcutter_carry_NE_03": {
    "frame": {
-    "x": 1920,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1145,
+    "y": 294,
+    "w": 80,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 60,
+    "w": 80,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -7892,18 +7892,18 @@
   },
   "settler_woodcutter_carry_NE_player_03": {
    "frame": {
-    "x": 2112,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 527,
+    "y": 897,
+    "w": 34,
+    "h": 74
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 62,
+    "w": 34,
+    "h": 74
    },
    "sourceSize": {
     "w": 192,
@@ -7922,18 +7922,18 @@
   },
   "settler_woodcutter_carry_NE_04": {
    "frame": {
-    "x": 2304,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 341,
+    "y": 294,
+    "w": 80,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 59,
+    "w": 80,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -7952,18 +7952,18 @@
   },
   "settler_woodcutter_carry_NE_player_04": {
    "frame": {
-    "x": 2496,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 701,
+    "y": 897,
+    "w": 34,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 62,
+    "w": 34,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -7982,18 +7982,18 @@
   },
   "settler_woodcutter_carry_NE_05": {
    "frame": {
-    "x": 2688,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 777,
+    "y": 294,
+    "w": 85,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 60,
+    "w": 85,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -8012,18 +8012,18 @@
   },
   "settler_woodcutter_carry_NE_player_05": {
    "frame": {
-    "x": 2880,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 527,
+    "y": 897,
+    "w": 34,
+    "h": 74
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 62,
+    "w": 34,
+    "h": 74
    },
    "sourceSize": {
     "w": 192,
@@ -8042,18 +8042,18 @@
   },
   "settler_woodcutter_carry_NE_06": {
    "frame": {
-    "x": 3072,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 1526,
+    "y": 294,
+    "w": 88,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 61,
+    "w": 88,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -8072,18 +8072,18 @@
   },
   "settler_woodcutter_carry_NE_player_06": {
    "frame": {
-    "x": 3264,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 785,
+    "y": 897,
+    "w": 34,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -8102,18 +8102,18 @@
   },
   "settler_woodcutter_carry_NE_07": {
    "frame": {
-    "x": 3456,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 777,
+    "y": 294,
+    "w": 85,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 60,
+    "w": 85,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -8132,18 +8132,18 @@
   },
   "settler_woodcutter_carry_NE_player_07": {
    "frame": {
-    "x": 3648,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 527,
+    "y": 897,
+    "w": 34,
+    "h": 74
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 62,
+    "w": 34,
+    "h": 74
    },
    "sourceSize": {
     "w": 192,
@@ -8162,18 +8162,18 @@
   },
   "settler_woodcutter_work_NE_00": {
    "frame": {
-    "x": 3840,
-    "y": 2112,
-    "w": 192,
-    "h": 176
+    "x": 120,
+    "y": 0,
+    "w": 92,
+    "h": 151
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 25,
+    "w": 92,
+    "h": 151
    },
    "sourceSize": {
     "w": 192,
@@ -8192,18 +8192,18 @@
   },
   "settler_woodcutter_work_NE_player_00": {
    "frame": {
-    "x": 0,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 107,
+    "y": 897,
+    "w": 44,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 61,
+    "w": 44,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -8222,18 +8222,18 @@
   },
   "settler_woodcutter_work_NE_01": {
    "frame": {
-    "x": 192,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 441,
+    "y": 0,
+    "w": 101,
+    "h": 148
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 28,
+    "w": 101,
+    "h": 148
    },
    "sourceSize": {
     "w": 192,
@@ -8252,18 +8252,18 @@
   },
   "settler_woodcutter_work_NE_player_01": {
    "frame": {
-    "x": 384,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 345,
+    "y": 897,
+    "w": 52,
+    "h": 75
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 63,
+    "w": 52,
+    "h": 75
    },
    "sourceSize": {
     "w": 192,
@@ -8282,18 +8282,18 @@
   },
   "settler_woodcutter_work_NE_02": {
    "frame": {
-    "x": 576,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 780,
+    "w": 93,
+    "h": 109
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 67,
+    "w": 93,
+    "h": 109
    },
    "sourceSize": {
     "w": 192,
@@ -8312,18 +8312,18 @@
   },
   "settler_woodcutter_work_NE_player_02": {
    "frame": {
-    "x": 768,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 1200,
+    "y": 1057,
+    "w": 57,
+    "h": 50
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 88,
+    "w": 57,
+    "h": 50
    },
    "sourceSize": {
     "w": 192,
@@ -8342,18 +8342,18 @@
   },
   "settler_woodcutter_work_NE_03": {
    "frame": {
-    "x": 960,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 1513,
+    "y": 780,
+    "w": 84,
+    "h": 103
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 73,
+    "w": 84,
+    "h": 103
    },
    "sourceSize": {
     "w": 192,
@@ -8372,18 +8372,18 @@
   },
   "settler_woodcutter_work_NE_player_03": {
    "frame": {
-    "x": 1152,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 1661,
+    "y": 1057,
+    "w": 54,
+    "h": 49
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 89,
+    "w": 54,
+    "h": 49
    },
    "sourceSize": {
     "w": 192,
@@ -8402,18 +8402,18 @@
   },
   "settler_woodcutter_work_NE_04": {
    "frame": {
-    "x": 1344,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 1280,
+    "y": 780,
+    "w": 90,
+    "h": 104
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 72,
+    "w": 90,
+    "h": 104
    },
    "sourceSize": {
     "w": 192,
@@ -8432,18 +8432,18 @@
   },
   "settler_woodcutter_work_NE_player_04": {
    "frame": {
-    "x": 1536,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 1535,
+    "y": 1057,
+    "w": 56,
+    "h": 49
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 89,
+    "w": 56,
+    "h": 49
    },
    "sourceSize": {
     "w": 192,
@@ -8462,18 +8462,18 @@
   },
   "settler_woodcutter_work_NE_05": {
    "frame": {
-    "x": 1728,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 1503,
+    "y": 0,
+    "w": 99,
+    "h": 128
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 48,
+    "w": 99,
+    "h": 128
    },
    "sourceSize": {
     "w": 192,
@@ -8492,18 +8492,18 @@
   },
   "settler_woodcutter_work_NE_player_05": {
    "frame": {
-    "x": 1920,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 367,
+    "y": 981,
+    "w": 57,
+    "h": 65
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 73,
+    "w": 57,
+    "h": 65
    },
    "sourceSize": {
     "w": 192,
@@ -8522,18 +8522,18 @@
   },
   "settler_woodcutter_work_NE_06": {
    "frame": {
-    "x": 2112,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 550,
+    "y": 0,
+    "w": 103,
+    "h": 147
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 29,
+    "w": 103,
+    "h": 147
    },
    "sourceSize": {
     "w": 192,
@@ -8552,18 +8552,18 @@
   },
   "settler_woodcutter_work_NE_player_06": {
    "frame": {
-    "x": 2304,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 466,
+    "y": 897,
+    "w": 53,
+    "h": 74
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 64,
+    "w": 53,
+    "h": 74
    },
    "sourceSize": {
     "w": 192,
@@ -8582,18 +8582,18 @@
   },
   "settler_woodcutter_work_NE_07": {
    "frame": {
-    "x": 2496,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 220,
+    "y": 0,
+    "w": 92,
+    "h": 151
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 25,
+    "w": 92,
+    "h": 151
    },
    "sourceSize": {
     "w": 192,
@@ -8612,18 +8612,18 @@
   },
   "settler_woodcutter_work_NE_player_07": {
    "frame": {
-    "x": 2688,
-    "y": 2288,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 897,
+    "w": 47,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 61,
+    "w": 47,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -9008,8 +9008,8 @@
   "image": "settler_woodcutter.png",
   "format": "RGBA8888",
   "size": {
-   "w": 4032,
-   "h": 2464
+   "w": 1736,
+   "h": 1108
   },
   "scale": "4"
  }

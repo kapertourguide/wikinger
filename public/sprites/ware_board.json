@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 64,
-    "h": 64
+    "w": 55,
+    "h": 26
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 64,
-    "h": 64
+    "x": 7,
+    "y": 36,
+    "w": 55,
+    "h": 26
    },
    "sourceSize": {
     "w": 64,
@@ -36,8 +36,8 @@
   "image": "ware_board.png",
   "format": "RGBA8888",
   "size": {
-   "w": 64,
-   "h": 64
+   "w": 55,
+   "h": 26
   },
   "scale": "4"
  }

@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 245,
+    "h": 140
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 70,
+    "y": 292,
+    "w": 245,
+    "h": 140
    },
    "sourceSize": {
     "w": 384,
@@ -36,8 +36,8 @@
   "image": "field_ripe.png",
   "format": "RGBA8888",
   "size": {
-   "w": 384,
-   "h": 448
+   "w": 245,
+   "h": 140
   },
   "scale": "4"
  }

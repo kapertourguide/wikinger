@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 64,
-    "h": 64
+    "w": 40,
+    "h": 40
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 64,
-    "h": 64
+    "x": 17,
+    "y": 24,
+    "w": 40,
+    "h": 40
    },
    "sourceSize": {
     "w": 64,
@@ -36,8 +36,8 @@
   "image": "ware_water.png",
   "format": "RGBA8888",
   "size": {
-   "w": 64,
-   "h": 64
+   "w": 40,
+   "h": 40
   },
   "scale": "4"
  }

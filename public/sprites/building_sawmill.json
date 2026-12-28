@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 512,
-    "h": 576
+    "w": 227,
+    "h": 206
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 576
+    "x": 167,
+    "y": 316,
+    "w": 227,
+    "h": 206
    },
    "sourceSize": {
     "w": 512,
@@ -36,8 +36,8 @@
   "image": "building_sawmill.png",
   "format": "RGBA8888",
   "size": {
-   "w": 512,
-   "h": 576
+   "w": 227,
+   "h": 206
   },
   "scale": "4",
   "fx": [

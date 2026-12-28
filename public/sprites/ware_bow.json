@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 64,
-    "h": 64
+    "w": 56,
+    "h": 30
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 64,
-    "h": 64
+    "x": 5,
+    "y": 32,
+    "w": 56,
+    "h": 30
    },
    "sourceSize": {
     "w": 64,
@@ -36,8 +36,8 @@
   "image": "ware_bow.png",
   "format": "RGBA8888",
   "size": {
-   "w": 64,
-   "h": 64
+   "w": 56,
+   "h": 30
   },
   "scale": "4"
  }

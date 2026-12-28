@@ -9,14 +9,13 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from werkstatt.preview import _ground  # noqa: E402
+from werkstatt.trim import full_frame  # noqa: E402
 
 SRC = os.path.join(HERE, "varianten_out")
 BLUE = (47, 111, 214)
 
 
-def tinted(sheet, frame, tint):
-    x, y, w, h = frame["x"], frame["y"], frame["w"], frame["h"]
-    im = sheet.crop((x, y, x + w, y + h)).convert("RGBA")
+def tinted(im, tint):
     r, g, b, a = im.split()
     r = r.point(lambda v: v * tint[0] // 255)
     g = g.point(lambda v: v * tint[1] // 255)
@@ -28,12 +27,11 @@ def cell(name):
     data = json.load(open(os.path.join(SRC, name + ".json")))
     sheet = Image.open(os.path.join(SRC, name + ".png"))
     frames = data["frames"]
-    main = frames[name]["frame"]
     anchor = frames[name]["anchor"]["y"]
-    w, h = main["w"], main["h"]
-    im = sheet.crop((main["x"], main["y"], main["x"] + w, main["y"] + h)).convert("RGBA")
+    im = full_frame(sheet, frames[name])
+    w, h = im.size
     if name + "_player" in frames:
-        im.alpha_composite(tinted(sheet, frames[name + "_player"]["frame"], BLUE))
+        im.alpha_composite(tinted(full_frame(sheet, frames[name + "_player"]), BLUE))
     scale = int(data.get("meta", {}).get("scale", "2"))
     if scale != 2:
         w, h = w * 2 // scale, h * 2 // scale

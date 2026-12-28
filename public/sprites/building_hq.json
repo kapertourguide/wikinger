@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 768,
-    "h": 768
+    "w": 449,
+    "h": 357
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 768,
-    "h": 768
+    "x": 178,
+    "y": 375,
+    "w": 449,
+    "h": 357
    },
    "sourceSize": {
     "w": 768,
@@ -32,18 +32,18 @@
   },
   "building_hq_player": {
    "frame": {
-    "x": 768,
+    "x": 457,
     "y": 0,
-    "w": 768,
-    "h": 768
+    "w": 25,
+    "h": 34
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 768,
-    "h": 768
+    "x": 383,
+    "y": 556,
+    "w": 25,
+    "h": 34
    },
    "sourceSize": {
     "w": 768,
@@ -66,8 +66,8 @@
   "image": "building_hq.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1536,
-   "h": 768
+   "w": 482,
+   "h": 357
   },
   "scale": "4"
  }

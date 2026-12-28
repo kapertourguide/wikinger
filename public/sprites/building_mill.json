@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 512,
-    "h": 576
+    "w": 150,
+    "h": 170
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 576
+    "x": 213,
+    "y": 344,
+    "w": 150,
+    "h": 170
    },
    "sourceSize": {
     "w": 512,
@@ -36,8 +36,8 @@
   "image": "building_mill.png",
   "format": "RGBA8888",
   "size": {
-   "w": 512,
-   "h": 576
+   "w": 150,
+   "h": 170
   },
   "scale": "4",
   "fx": [

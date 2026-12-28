@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 47,
+    "h": 41
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 171,
+    "y": 347,
+    "w": 47,
+    "h": 41
    },
    "sourceSize": {
     "w": 384,
@@ -36,8 +36,8 @@
   "image": "stump.png",
   "format": "RGBA8888",
   "size": {
-   "w": 384,
-   "h": 448
+   "w": 47,
+   "h": 41
   },
   "scale": "4"
  }

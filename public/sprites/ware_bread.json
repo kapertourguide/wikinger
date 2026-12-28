@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 64,
-    "h": 64
+    "w": 38,
+    "h": 31
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 64,
-    "h": 64
+    "x": 15,
+    "y": 33,
+    "w": 38,
+    "h": 31
    },
    "sourceSize": {
     "w": 64,
@@ -36,8 +36,8 @@
   "image": "ware_bread.png",
   "format": "RGBA8888",
   "size": {
-   "w": 64,
-   "h": 64
+   "w": 38,
+   "h": 31
   },
   "scale": "4"
  }

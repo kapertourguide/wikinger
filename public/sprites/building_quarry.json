@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 165,
+    "h": 160
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 120,
+    "y": 247,
+    "w": 165,
+    "h": 160
    },
    "sourceSize": {
     "w": 384,
@@ -36,8 +36,8 @@
   "image": "building_quarry.png",
   "format": "RGBA8888",
   "size": {
-   "w": 384,
-   "h": 448
+   "w": 165,
+   "h": 160
   },
   "scale": "4"
  }

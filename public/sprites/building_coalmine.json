@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 512,
-    "h": 512
+    "w": 160,
+    "h": 124
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 512
+    "x": 190,
+    "y": 333,
+    "w": 160,
+    "h": 124
    },
    "sourceSize": {
     "w": 512,
@@ -36,8 +36,8 @@
   "image": "building_coalmine.png",
   "format": "RGBA8888",
   "size": {
-   "w": 512,
-   "h": 512
+   "w": 160,
+   "h": 124
   },
   "scale": "4"
  }

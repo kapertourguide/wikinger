@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 768,
-    "h": 768
+    "w": 283,
+    "h": 243
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 768,
-    "h": 768
+    "x": 230,
+    "y": 427,
+    "w": 283,
+    "h": 243
    },
    "sourceSize": {
     "w": 768,
@@ -36,8 +36,8 @@
   "image": "building_pigfarm.png",
   "format": "RGBA8888",
   "size": {
-   "w": 768,
-   "h": 768
+   "w": 283,
+   "h": 243
   },
   "scale": "4"
  }

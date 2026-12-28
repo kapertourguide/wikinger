@@ -2,18 +2,18 @@
  "frames": {
   "settler_baker_walk_E_00": {
    "frame": {
-    "x": 0,
+    "x": 286,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 84,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 84,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -32,18 +32,18 @@
   },
   "settler_baker_walk_E_player_00": {
    "frame": {
-    "x": 192,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 936,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -62,18 +62,18 @@
   },
   "settler_baker_walk_E_01": {
    "frame": {
-    "x": 384,
+    "x": 1350,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -92,18 +92,18 @@
   },
   "settler_baker_walk_E_player_01": {
    "frame": {
-    "x": 576,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 978,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -122,18 +122,18 @@
   },
   "settler_baker_walk_E_02": {
    "frame": {
-    "x": 768,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 908,
+    "y": 126,
+    "w": 91,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 60,
+    "w": 91,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -152,18 +152,18 @@
   },
   "settler_baker_walk_E_player_02": {
    "frame": {
-    "x": 960,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 752,
+    "y": 251,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -182,18 +182,18 @@
   },
   "settler_baker_walk_E_03": {
    "frame": {
-    "x": 1152,
+    "x": 1350,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -212,18 +212,18 @@
   },
   "settler_baker_walk_E_player_03": {
    "frame": {
-    "x": 1344,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 978,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -242,18 +242,18 @@
   },
   "settler_baker_walk_E_04": {
    "frame": {
-    "x": 1536,
+    "x": 286,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 84,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 84,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -272,18 +272,18 @@
   },
   "settler_baker_walk_E_player_04": {
    "frame": {
-    "x": 1728,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 936,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -302,18 +302,18 @@
   },
   "settler_baker_walk_E_05": {
    "frame": {
-    "x": 1920,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 126,
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -332,18 +332,18 @@
   },
   "settler_baker_walk_E_player_05": {
    "frame": {
-    "x": 2112,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1020,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -362,18 +362,18 @@
   },
   "settler_baker_walk_E_06": {
    "frame": {
-    "x": 2304,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1007,
+    "y": 126,
+    "w": 91,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 60,
+    "w": 91,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -392,18 +392,18 @@
   },
   "settler_baker_walk_E_player_06": {
    "frame": {
-    "x": 2496,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 798,
+    "y": 251,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -422,18 +422,18 @@
   },
   "settler_baker_walk_E_07": {
    "frame": {
-    "x": 2688,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 126,
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -452,18 +452,18 @@
   },
   "settler_baker_walk_E_player_07": {
    "frame": {
-    "x": 2880,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1020,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -482,18 +482,18 @@
   },
   "settler_baker_walk_SE_00": {
    "frame": {
-    "x": 3072,
+    "x": 378,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 84,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 84,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -512,18 +512,18 @@
   },
   "settler_baker_walk_SE_player_00": {
    "frame": {
-    "x": 3264,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1062,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -542,18 +542,18 @@
   },
   "settler_baker_walk_SE_01": {
    "frame": {
-    "x": 3456,
+    "x": 962,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -572,18 +572,18 @@
   },
   "settler_baker_walk_SE_player_01": {
    "frame": {
-    "x": 3648,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1104,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -602,18 +602,18 @@
   },
   "settler_baker_walk_SE_02": {
    "frame": {
-    "x": 3840,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 705,
+    "y": 126,
+    "w": 94,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 60,
+    "w": 94,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -632,18 +632,18 @@
   },
   "settler_baker_walk_SE_player_02": {
    "frame": {
-    "x": 0,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1146,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -662,18 +662,18 @@
   },
   "settler_baker_walk_SE_03": {
    "frame": {
-    "x": 192,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 962,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -692,18 +692,18 @@
   },
   "settler_baker_walk_SE_player_03": {
    "frame": {
-    "x": 384,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1104,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -722,18 +722,18 @@
   },
   "settler_baker_walk_SE_04": {
    "frame": {
-    "x": 576,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 378,
+    "y": 0,
+    "w": 84,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 84,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -752,18 +752,18 @@
   },
   "settler_baker_walk_SE_player_04": {
    "frame": {
-    "x": 768,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1062,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -782,18 +782,18 @@
   },
   "settler_baker_walk_SE_05": {
    "frame": {
-    "x": 960,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 96,
+    "y": 126,
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -812,18 +812,18 @@
   },
   "settler_baker_walk_SE_player_05": {
    "frame": {
-    "x": 1152,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 652,
+    "y": 251,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -842,18 +842,18 @@
   },
   "settler_baker_walk_SE_06": {
    "frame": {
-    "x": 1344,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1106,
+    "y": 126,
+    "w": 91,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 60,
+    "w": 91,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -872,18 +872,18 @@
   },
   "settler_baker_walk_SE_player_06": {
    "frame": {
-    "x": 1536,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 544,
+    "y": 251,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -902,18 +902,18 @@
   },
   "settler_baker_walk_SE_07": {
    "frame": {
-    "x": 1728,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 96,
+    "y": 126,
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -932,18 +932,18 @@
   },
   "settler_baker_walk_SE_player_07": {
    "frame": {
-    "x": 1920,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 652,
+    "y": 251,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -962,18 +962,18 @@
   },
   "settler_baker_walk_SW_00": {
    "frame": {
-    "x": 2112,
-    "y": 176,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 118
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 58,
+    "w": 89,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -992,18 +992,18 @@
   },
   "settler_baker_walk_SW_player_00": {
    "frame": {
-    "x": 2304,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1188,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1022,18 +1022,18 @@
   },
   "settler_baker_walk_SW_01": {
    "frame": {
-    "x": 2496,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1059,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1052,18 +1052,18 @@
   },
   "settler_baker_walk_SW_player_01": {
    "frame": {
-    "x": 2688,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 702,
+    "y": 251,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1082,18 +1082,18 @@
   },
   "settler_baker_walk_SW_02": {
    "frame": {
-    "x": 2880,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1304,
+    "y": 126,
+    "w": 90,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 60,
+    "w": 90,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -1112,18 +1112,18 @@
   },
   "settler_baker_walk_SW_player_02": {
    "frame": {
-    "x": 3072,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 598,
+    "y": 251,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1142,18 +1142,18 @@
   },
   "settler_baker_walk_SW_03": {
    "frame": {
-    "x": 3264,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1059,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1172,18 +1172,18 @@
   },
   "settler_baker_walk_SW_player_03": {
    "frame": {
-    "x": 3456,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 702,
+    "y": 251,
+    "w": 42,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 42,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1202,18 +1202,18 @@
   },
   "settler_baker_walk_SW_04": {
    "frame": {
-    "x": 3648,
-    "y": 176,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 118
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 58,
+    "w": 89,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -1232,18 +1232,18 @@
   },
   "settler_baker_walk_SW_player_04": {
    "frame": {
-    "x": 3840,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1188,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1262,18 +1262,18 @@
   },
   "settler_baker_walk_SW_05": {
    "frame": {
-    "x": 0,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 562,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1292,18 +1292,18 @@
   },
   "settler_baker_walk_SW_player_05": {
    "frame": {
-    "x": 192,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1230,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1322,18 +1322,18 @@
   },
   "settler_baker_walk_SW_06": {
    "frame": {
-    "x": 384,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 393,
+    "y": 126,
+    "w": 96,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 60,
+    "w": 96,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -1352,18 +1352,18 @@
   },
   "settler_baker_walk_SW_player_06": {
    "frame": {
-    "x": 576,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1272,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1382,18 +1382,18 @@
   },
   "settler_baker_walk_SW_07": {
    "frame": {
-    "x": 768,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 562,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1412,18 +1412,18 @@
   },
   "settler_baker_walk_SW_player_07": {
    "frame": {
-    "x": 960,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1230,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1442,18 +1442,18 @@
   },
   "settler_baker_walk_W_00": {
    "frame": {
-    "x": 1152,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 193,
+    "y": 0,
+    "w": 85,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 58,
+    "w": 85,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -1472,18 +1472,18 @@
   },
   "settler_baker_walk_W_player_00": {
    "frame": {
-    "x": 1344,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1314,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1502,18 +1502,18 @@
   },
   "settler_baker_walk_W_01": {
    "frame": {
-    "x": 1536,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 662,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1532,18 +1532,18 @@
   },
   "settler_baker_walk_W_player_01": {
    "frame": {
-    "x": 1728,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 208,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1562,18 +1562,18 @@
   },
   "settler_baker_walk_W_02": {
    "frame": {
-    "x": 1920,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 497,
+    "y": 126,
+    "w": 96,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 60,
+    "w": 96,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -1592,18 +1592,18 @@
   },
   "settler_baker_walk_W_player_02": {
    "frame": {
-    "x": 2112,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 844,
+    "y": 251,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1622,18 +1622,18 @@
   },
   "settler_baker_walk_W_03": {
    "frame": {
-    "x": 2304,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 662,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1652,18 +1652,18 @@
   },
   "settler_baker_walk_W_player_03": {
    "frame": {
-    "x": 2496,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 208,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1682,18 +1682,18 @@
   },
   "settler_baker_walk_W_04": {
    "frame": {
-    "x": 2688,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 193,
+    "y": 0,
+    "w": 85,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 58,
+    "w": 85,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -1712,18 +1712,18 @@
   },
   "settler_baker_walk_W_player_04": {
    "frame": {
-    "x": 2880,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1314,
+    "y": 251,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1742,18 +1742,18 @@
   },
   "settler_baker_walk_W_05": {
    "frame": {
-    "x": 3072,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 762,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1772,18 +1772,18 @@
   },
   "settler_baker_walk_W_player_05": {
    "frame": {
-    "x": 3264,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 250,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1802,18 +1802,18 @@
   },
   "settler_baker_walk_W_06": {
    "frame": {
-    "x": 3456,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 601,
+    "y": 126,
+    "w": 96,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 60,
+    "w": 96,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -1832,18 +1832,18 @@
   },
   "settler_baker_walk_W_player_06": {
    "frame": {
-    "x": 3648,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 890,
+    "y": 251,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1862,18 +1862,18 @@
   },
   "settler_baker_walk_W_07": {
    "frame": {
-    "x": 3840,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 762,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -1892,18 +1892,18 @@
   },
   "settler_baker_walk_W_player_07": {
    "frame": {
-    "x": 0,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 250,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1922,18 +1922,18 @@
   },
   "settler_baker_walk_NW_00": {
    "frame": {
-    "x": 192,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 97,
+    "y": 0,
+    "w": 88,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 58,
+    "w": 88,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -1952,18 +1952,18 @@
   },
   "settler_baker_walk_NW_player_00": {
    "frame": {
-    "x": 384,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 292,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1982,18 +1982,18 @@
   },
   "settler_baker_walk_NW_01": {
    "frame": {
-    "x": 576,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 862,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2012,18 +2012,18 @@
   },
   "settler_baker_walk_NW_player_01": {
    "frame": {
-    "x": 768,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 334,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2042,18 +2042,18 @@
   },
   "settler_baker_walk_NW_02": {
    "frame": {
-    "x": 960,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 288,
+    "y": 126,
+    "w": 97,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 60,
+    "w": 97,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -2072,18 +2072,18 @@
   },
   "settler_baker_walk_NW_player_02": {
    "frame": {
-    "x": 1152,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 376,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2102,18 +2102,18 @@
   },
   "settler_baker_walk_NW_03": {
    "frame": {
-    "x": 1344,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 862,
+    "y": 0,
+    "w": 92,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 59,
+    "w": 92,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2132,18 +2132,18 @@
   },
   "settler_baker_walk_NW_player_03": {
    "frame": {
-    "x": 1536,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 334,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2162,18 +2162,18 @@
   },
   "settler_baker_walk_NW_04": {
    "frame": {
-    "x": 1728,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 97,
+    "y": 0,
+    "w": 88,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 58,
+    "w": 88,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -2192,18 +2192,18 @@
   },
   "settler_baker_walk_NW_player_04": {
    "frame": {
-    "x": 1920,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 292,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2222,18 +2222,18 @@
   },
   "settler_baker_walk_NW_05": {
    "frame": {
-    "x": 2112,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1156,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2252,18 +2252,18 @@
   },
   "settler_baker_walk_NW_player_05": {
    "frame": {
-    "x": 2304,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 108,
+    "y": 251,
+    "w": 42,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 84,
+    "w": 42,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2282,18 +2282,18 @@
   },
   "settler_baker_walk_NW_06": {
    "frame": {
-    "x": 2496,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1205,
+    "y": 126,
+    "w": 91,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 60,
+    "w": 91,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -2312,18 +2312,18 @@
   },
   "settler_baker_walk_NW_player_06": {
    "frame": {
-    "x": 2688,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 251,
+    "w": 46,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 85,
+    "w": 46,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2342,18 +2342,18 @@
   },
   "settler_baker_walk_NW_07": {
    "frame": {
-    "x": 2880,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1156,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2372,18 +2372,18 @@
   },
   "settler_baker_walk_NW_player_07": {
    "frame": {
-    "x": 3072,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 108,
+    "y": 251,
+    "w": 42,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 84,
+    "w": 42,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2402,18 +2402,18 @@
   },
   "settler_baker_walk_NE_00": {
    "frame": {
-    "x": 3264,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 470,
+    "y": 0,
+    "w": 84,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 84,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -2432,18 +2432,18 @@
   },
   "settler_baker_walk_NE_player_00": {
    "frame": {
-    "x": 3456,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 418,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2462,18 +2462,18 @@
   },
   "settler_baker_walk_NE_01": {
    "frame": {
-    "x": 3648,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 192,
+    "y": 126,
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2492,18 +2492,18 @@
   },
   "settler_baker_walk_NE_player_01": {
    "frame": {
-    "x": 3840,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 158,
+    "y": 251,
+    "w": 42,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 84,
+    "w": 42,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2522,18 +2522,18 @@
   },
   "settler_baker_walk_NE_02": {
    "frame": {
-    "x": 0,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1402,
+    "y": 126,
+    "w": 90,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 60,
+    "w": 90,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -2552,18 +2552,18 @@
   },
   "settler_baker_walk_NE_player_02": {
    "frame": {
-    "x": 192,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 54,
+    "y": 251,
+    "w": 46,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 85,
+    "w": 46,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2582,18 +2582,18 @@
   },
   "settler_baker_walk_NE_03": {
    "frame": {
-    "x": 384,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 192,
+    "y": 126,
+    "w": 88,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 59,
+    "w": 88,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2612,18 +2612,18 @@
   },
   "settler_baker_walk_NE_player_03": {
    "frame": {
-    "x": 576,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 158,
+    "y": 251,
+    "w": 42,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 84,
+    "w": 42,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2642,18 +2642,18 @@
   },
   "settler_baker_walk_NE_04": {
    "frame": {
-    "x": 768,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 470,
+    "y": 0,
+    "w": 84,
+    "h": 118
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 58,
+    "w": 84,
+    "h": 118
    },
    "sourceSize": {
     "w": 192,
@@ -2672,18 +2672,18 @@
   },
   "settler_baker_walk_NE_player_04": {
    "frame": {
-    "x": 960,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 418,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2702,18 +2702,18 @@
   },
   "settler_baker_walk_NE_05": {
    "frame": {
-    "x": 1152,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1253,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2732,18 +2732,18 @@
   },
   "settler_baker_walk_NE_player_05": {
    "frame": {
-    "x": 1344,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 460,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2762,18 +2762,18 @@
   },
   "settler_baker_walk_NE_06": {
    "frame": {
-    "x": 1536,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 807,
+    "y": 126,
+    "w": 93,
+    "h": 116
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 60,
+    "w": 93,
+    "h": 116
    },
    "sourceSize": {
     "w": 192,
@@ -2792,18 +2792,18 @@
   },
   "settler_baker_walk_NE_player_06": {
    "frame": {
-    "x": 1728,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 502,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2822,18 +2822,18 @@
   },
   "settler_baker_walk_NE_07": {
    "frame": {
-    "x": 1920,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1253,
+    "y": 0,
+    "w": 89,
+    "h": 117
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 59,
+    "w": 89,
+    "h": 117
    },
    "sourceSize": {
     "w": 192,
@@ -2852,18 +2852,18 @@
   },
   "settler_baker_walk_NE_player_07": {
    "frame": {
-    "x": 2112,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 460,
+    "y": 251,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -3008,8 +3008,8 @@
   "image": "settler_baker.png",
   "format": "RGBA8888",
   "size": {
-   "w": 4032,
-   "h": 880
+   "w": 1492,
+   "h": 303
   },
   "scale": "4"
  }

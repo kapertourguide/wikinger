@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 512,
-    "h": 576
+    "w": 244,
+    "h": 191
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 576
+    "x": 144,
+    "y": 334,
+    "w": 244,
+    "h": 191
    },
    "sourceSize": {
     "w": 512,
@@ -36,8 +36,8 @@
   "image": "building_bakery.png",
   "format": "RGBA8888",
   "size": {
-   "w": 512,
-   "h": 576
+   "w": 244,
+   "h": 191
   },
   "scale": "4",
   "smoke": [

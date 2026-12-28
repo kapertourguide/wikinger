@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 160,
+    "h": 163
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 130,
+    "y": 247,
+    "w": 160,
+    "h": 163
    },
    "sourceSize": {
     "w": 384,
@@ -36,8 +36,8 @@
   "image": "building_fisher.png",
   "format": "RGBA8888",
   "size": {
-   "w": 384,
-   "h": 448
+   "w": 160,
+   "h": 163
   },
   "scale": "4"
  }

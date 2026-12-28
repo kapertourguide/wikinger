@@ -27,6 +27,8 @@ python3 sprites/render.py --all                         # alles
 
 Ergebnis je Modell:
 - `public/sprites/<name>.png` + `<name>.json`: Spritesheet im PixiJS-Format (Anker = Feldmitte, `scale: 2`, Animationen benannt)
+  Leere Ränder werden dabei weggeschnitten und die Bilder dicht gepackt (`werkstatt/trim.py`, verlustfrei). Nach einem Render aus Blender
+  einmal `python3 sprites/trim.py <name>` ausführen. Wer Bilder aus einem Blatt ausschneidet, nimmt `full_frame()` von dort.
 - `sprites/preview/<name>.png`: Sprite auf Wiesenfeldern, oben in Render-Größe, darunter in **Spielgröße (1×)**
 - `sprites/preview/<name>_zoom.png`: vierfach vergrößert, für Details
 - Die Ausgabe meldet eine **WARNUNG**, wenn etwas über den Rand der Leinwand ragt.

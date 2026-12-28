@@ -2,11 +2,15 @@
 """Hintergrundszene für die Oberflächen-Entwürfe: ein Stück Dorf aus den echten Spiel-Sprites (Zoom 1,5)."""
 import json
 import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "sprites"))
+from werkstatt.trim import full_frame  # noqa: E402
+
 SPR = os.path.join(ROOT, "public", "sprites")
 OUT = os.path.join(ROOT, "sprites", "ui_out")
 Z = 2.2
@@ -23,10 +27,9 @@ def frame(sheet, key=None):
     d, im = _sheets[sheet]
     key = key or next(iter(d["frames"]))
     f = d["frames"][key]
-    fr = f["frame"]
-    crop = im.crop((fr["x"], fr["y"], fr["x"] + fr["w"], fr["y"] + fr["h"]))
+    crop = full_frame(im, f)
     s = Z / 4
-    crop = crop.resize((max(1, round(fr["w"] * s)), max(1, round(fr["h"] * s))), Image.LANCZOS)
+    crop = crop.resize((max(1, round(crop.width * s)), max(1, round(crop.height * s))), Image.LANCZOS)
     return crop, f["anchor"]["x"], f["anchor"]["y"]
 
 

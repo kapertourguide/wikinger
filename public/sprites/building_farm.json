@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 768,
-    "h": 768
+    "w": 393,
+    "h": 256
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 768,
-    "h": 768
+    "x": 160,
+    "y": 421,
+    "w": 393,
+    "h": 256
    },
    "sourceSize": {
     "w": 768,
@@ -36,8 +36,8 @@
   "image": "building_farm.png",
   "format": "RGBA8888",
   "size": {
-   "w": 768,
-   "h": 768
+   "w": 393,
+   "h": 256
   },
   "scale": "4"
  }

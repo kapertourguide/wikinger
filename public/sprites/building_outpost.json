@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 217,
+    "h": 281
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 127,
+    "y": 152,
+    "w": 217,
+    "h": 281
    },
    "sourceSize": {
     "w": 384,
@@ -32,18 +32,18 @@
   },
   "building_outpost_player": {
    "frame": {
-    "x": 384,
+    "x": 225,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 25,
+    "h": 35
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 189,
+    "y": 154,
+    "w": 25,
+    "h": 35
    },
    "sourceSize": {
     "w": 384,
@@ -66,8 +66,8 @@
   "image": "building_outpost.png",
   "format": "RGBA8888",
   "size": {
-   "w": 768,
-   "h": 448
+   "w": 250,
+   "h": 281
   },
   "scale": "4"
  }

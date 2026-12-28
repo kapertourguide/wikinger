@@ -2,18 +2,18 @@
  "frames": {
   "settler_pigbreeder_walk_E_00": {
    "frame": {
-    "x": 0,
+    "x": 1127,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -32,18 +32,18 @@
   },
   "settler_pigbreeder_walk_E_player_00": {
    "frame": {
-    "x": 192,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1052,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -62,18 +62,18 @@
   },
   "settler_pigbreeder_walk_E_01": {
    "frame": {
-    "x": 384,
+    "x": 1224,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -92,18 +92,18 @@
   },
   "settler_pigbreeder_walk_E_player_01": {
    "frame": {
-    "x": 576,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1094,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -122,18 +122,18 @@
   },
   "settler_pigbreeder_walk_E_02": {
    "frame": {
-    "x": 768,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1029,
+    "y": 123,
+    "w": 93,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 63,
+    "w": 93,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -152,18 +152,18 @@
   },
   "settler_pigbreeder_walk_E_player_02": {
    "frame": {
-    "x": 960,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 877,
+    "y": 246,
+    "w": 36,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 36,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -182,18 +182,18 @@
   },
   "settler_pigbreeder_walk_E_03": {
    "frame": {
-    "x": 1152,
+    "x": 1224,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -212,18 +212,18 @@
   },
   "settler_pigbreeder_walk_E_player_03": {
    "frame": {
-    "x": 1344,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1094,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -242,18 +242,18 @@
   },
   "settler_pigbreeder_walk_E_04": {
    "frame": {
-    "x": 1536,
+    "x": 1127,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -272,18 +272,18 @@
   },
   "settler_pigbreeder_walk_E_player_04": {
    "frame": {
-    "x": 1728,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1052,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -302,18 +302,18 @@
   },
   "settler_pigbreeder_walk_E_05": {
    "frame": {
-    "x": 1920,
+    "x": 1321,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -332,18 +332,18 @@
   },
   "settler_pigbreeder_walk_E_player_05": {
    "frame": {
-    "x": 2112,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 921,
+    "y": 246,
+    "w": 36,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 36,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -362,18 +362,18 @@
   },
   "settler_pigbreeder_walk_E_06": {
    "frame": {
-    "x": 2304,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1130,
+    "y": 123,
+    "w": 93,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 63,
+    "w": 93,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -392,18 +392,18 @@
   },
   "settler_pigbreeder_walk_E_player_06": {
    "frame": {
-    "x": 2496,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 692,
+    "y": 246,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -422,18 +422,18 @@
   },
   "settler_pigbreeder_walk_E_07": {
    "frame": {
-    "x": 2688,
+    "x": 1321,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -452,18 +452,18 @@
   },
   "settler_pigbreeder_walk_E_player_07": {
    "frame": {
-    "x": 2880,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 921,
+    "y": 246,
+    "w": 36,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 36,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -482,18 +482,18 @@
   },
   "settler_pigbreeder_walk_SE_00": {
    "frame": {
-    "x": 3072,
+    "x": 1418,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -512,18 +512,18 @@
   },
   "settler_pigbreeder_walk_SE_player_00": {
    "frame": {
-    "x": 3264,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 832,
+    "y": 246,
+    "w": 37,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 37,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -542,18 +542,18 @@
   },
   "settler_pigbreeder_walk_SE_01": {
    "frame": {
-    "x": 3456,
+    "x": 629,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 92,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 61,
+    "w": 92,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -572,18 +572,18 @@
   },
   "settler_pigbreeder_walk_SE_player_01": {
    "frame": {
-    "x": 3648,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1009,
+    "y": 246,
+    "w": 35,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 35,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -602,18 +602,18 @@
   },
   "settler_pigbreeder_walk_SE_02": {
    "frame": {
-    "x": 3840,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 823,
+    "y": 123,
+    "w": 95,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 63,
+    "w": 95,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -632,18 +632,18 @@
   },
   "settler_pigbreeder_walk_SE_player_02": {
    "frame": {
-    "x": 0,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1136,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -662,18 +662,18 @@
   },
   "settler_pigbreeder_walk_SE_03": {
    "frame": {
-    "x": 192,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 629,
+    "y": 0,
+    "w": 92,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 61,
+    "w": 92,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -692,18 +692,18 @@
   },
   "settler_pigbreeder_walk_SE_player_03": {
    "frame": {
-    "x": 384,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1009,
+    "y": 246,
+    "w": 35,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 35,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -722,18 +722,18 @@
   },
   "settler_pigbreeder_walk_SE_04": {
    "frame": {
-    "x": 576,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1418,
+    "y": 0,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -752,18 +752,18 @@
   },
   "settler_pigbreeder_walk_SE_player_04": {
    "frame": {
-    "x": 768,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 832,
+    "y": 246,
+    "w": 37,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 37,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -782,18 +782,18 @@
   },
   "settler_pigbreeder_walk_SE_05": {
    "frame": {
-    "x": 960,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 929,
+    "y": 0,
+    "w": 91,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 61,
+    "w": 91,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -812,18 +812,18 @@
   },
   "settler_pigbreeder_walk_SE_player_05": {
    "frame": {
-    "x": 1152,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 593,
+    "y": 246,
+    "w": 43,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 43,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -842,18 +842,18 @@
   },
   "settler_pigbreeder_walk_SE_06": {
    "frame": {
-    "x": 1344,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1231,
+    "y": 123,
+    "w": 92,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 63,
+    "w": 92,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -872,18 +872,18 @@
   },
   "settler_pigbreeder_walk_SE_player_06": {
    "frame": {
-    "x": 1536,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 539,
+    "y": 246,
+    "w": 46,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 46,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -902,18 +902,18 @@
   },
   "settler_pigbreeder_walk_SE_07": {
    "frame": {
-    "x": 1728,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 929,
+    "y": 0,
+    "w": 91,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 61,
+    "w": 91,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -932,18 +932,18 @@
   },
   "settler_pigbreeder_walk_SE_player_07": {
    "frame": {
-    "x": 1920,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 593,
+    "y": 246,
+    "w": 43,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 43,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -962,18 +962,18 @@
   },
   "settler_pigbreeder_walk_SW_00": {
    "frame": {
-    "x": 2112,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 123,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -992,18 +992,18 @@
   },
   "settler_pigbreeder_walk_SW_player_00": {
    "frame": {
-    "x": 2304,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1178,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1022,18 +1022,18 @@
   },
   "settler_pigbreeder_walk_SW_01": {
    "frame": {
-    "x": 2496,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1028,
+    "y": 0,
+    "w": 91,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 61,
+    "w": 91,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1052,18 +1052,18 @@
   },
   "settler_pigbreeder_walk_SW_player_01": {
    "frame": {
-    "x": 2688,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 786,
+    "y": 246,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1082,18 +1082,18 @@
   },
   "settler_pigbreeder_walk_SW_02": {
    "frame": {
-    "x": 2880,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1331,
+    "y": 123,
+    "w": 92,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 63,
+    "w": 92,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -1112,18 +1112,18 @@
   },
   "settler_pigbreeder_walk_SW_player_02": {
    "frame": {
-    "x": 3072,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 644,
+    "y": 246,
+    "w": 40,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 86,
+    "w": 40,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1142,18 +1142,18 @@
   },
   "settler_pigbreeder_walk_SW_03": {
    "frame": {
-    "x": 3264,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1028,
+    "y": 0,
+    "w": 91,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 61,
+    "w": 91,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1172,18 +1172,18 @@
   },
   "settler_pigbreeder_walk_SW_player_03": {
    "frame": {
-    "x": 3456,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 786,
+    "y": 246,
+    "w": 38,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1202,18 +1202,18 @@
   },
   "settler_pigbreeder_walk_SW_04": {
    "frame": {
-    "x": 3648,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 123,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1232,18 +1232,18 @@
   },
   "settler_pigbreeder_walk_SW_player_04": {
    "frame": {
-    "x": 3840,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1178,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1262,18 +1262,18 @@
   },
   "settler_pigbreeder_walk_SW_05": {
    "frame": {
-    "x": 0,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 324,
+    "y": 0,
+    "w": 95,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 61,
+    "w": 95,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1292,18 +1292,18 @@
   },
   "settler_pigbreeder_walk_SW_player_05": {
    "frame": {
-    "x": 192,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1220,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1322,18 +1322,18 @@
   },
   "settler_pigbreeder_walk_SW_06": {
    "frame": {
-    "x": 384,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 505,
+    "y": 123,
+    "w": 98,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 63,
+    "w": 98,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -1352,18 +1352,18 @@
   },
   "settler_pigbreeder_walk_SW_player_06": {
    "frame": {
-    "x": 576,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1262,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1382,18 +1382,18 @@
   },
   "settler_pigbreeder_walk_SW_07": {
    "frame": {
-    "x": 768,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 324,
+    "y": 0,
+    "w": 95,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 71,
+    "y": 61,
+    "w": 95,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1412,18 +1412,18 @@
   },
   "settler_pigbreeder_walk_SW_player_07": {
    "frame": {
-    "x": 960,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1220,
+    "y": 246,
+    "w": 34,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1442,18 +1442,18 @@
   },
   "settler_pigbreeder_walk_W_00": {
    "frame": {
-    "x": 1152,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 729,
+    "y": 0,
+    "w": 92,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 61,
+    "w": 92,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1472,18 +1472,18 @@
   },
   "settler_pigbreeder_walk_W_player_00": {
    "frame": {
-    "x": 1344,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1304,
+    "y": 246,
+    "w": 32,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 81,
+    "y": 84,
+    "w": 32,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1502,18 +1502,18 @@
   },
   "settler_pigbreeder_walk_W_01": {
    "frame": {
-    "x": 1536,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 427,
+    "y": 0,
+    "w": 93,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 93,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1532,18 +1532,18 @@
   },
   "settler_pigbreeder_walk_W_player_01": {
    "frame": {
-    "x": 1728,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 499,
+    "y": 246,
+    "w": 32,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 81,
+    "y": 84,
+    "w": 32,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1562,18 +1562,18 @@
   },
   "settler_pigbreeder_walk_W_02": {
    "frame": {
-    "x": 1920,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 611,
+    "y": 123,
+    "w": 98,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 63,
+    "w": 98,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -1592,18 +1592,18 @@
   },
   "settler_pigbreeder_walk_W_player_02": {
    "frame": {
-    "x": 2112,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 965,
+    "y": 246,
+    "w": 36,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 86,
+    "w": 36,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1622,18 +1622,18 @@
   },
   "settler_pigbreeder_walk_W_03": {
    "frame": {
-    "x": 2304,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 427,
+    "y": 0,
+    "w": 93,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 93,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1652,18 +1652,18 @@
   },
   "settler_pigbreeder_walk_W_player_03": {
    "frame": {
-    "x": 2496,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 499,
+    "y": 246,
+    "w": 32,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 81,
+    "y": 84,
+    "w": 32,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1682,18 +1682,18 @@
   },
   "settler_pigbreeder_walk_W_04": {
    "frame": {
-    "x": 2688,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 729,
+    "y": 0,
+    "w": 92,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 61,
+    "w": 92,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1712,18 +1712,18 @@
   },
   "settler_pigbreeder_walk_W_player_04": {
    "frame": {
-    "x": 2880,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1304,
+    "y": 246,
+    "w": 32,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 81,
+    "y": 84,
+    "w": 32,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1742,18 +1742,18 @@
   },
   "settler_pigbreeder_walk_W_05": {
    "frame": {
-    "x": 3072,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 528,
+    "y": 0,
+    "w": 93,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 93,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1772,18 +1772,18 @@
   },
   "settler_pigbreeder_walk_W_player_05": {
    "frame": {
-    "x": 3264,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 244,
+    "y": 246,
+    "w": 36,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 84,
+    "w": 36,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1802,18 +1802,18 @@
   },
   "settler_pigbreeder_walk_W_06": {
    "frame": {
-    "x": 3456,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 717,
+    "y": 123,
+    "w": 98,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 67,
+    "y": 63,
+    "w": 98,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -1832,18 +1832,18 @@
   },
   "settler_pigbreeder_walk_W_player_06": {
    "frame": {
-    "x": 3648,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 739,
+    "y": 246,
+    "w": 39,
+    "h": 51
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 86,
+    "w": 39,
+    "h": 51
    },
    "sourceSize": {
     "w": 192,
@@ -1862,18 +1862,18 @@
   },
   "settler_pigbreeder_walk_W_07": {
    "frame": {
-    "x": 3840,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 528,
+    "y": 0,
+    "w": 93,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 72,
+    "y": 61,
+    "w": 93,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1892,18 +1892,18 @@
   },
   "settler_pigbreeder_walk_W_player_07": {
    "frame": {
-    "x": 0,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 244,
+    "y": 246,
+    "w": 36,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 84,
+    "w": 36,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1922,18 +1922,18 @@
   },
   "settler_pigbreeder_walk_NW_00": {
    "frame": {
-    "x": 192,
-    "y": 528,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 100,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 61,
+    "w": 100,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -1952,18 +1952,18 @@
   },
   "settler_pigbreeder_walk_NW_player_00": {
    "frame": {
-    "x": 384,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 199,
+    "y": 246,
+    "w": 37,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 83,
+    "w": 37,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -1982,18 +1982,18 @@
   },
   "settler_pigbreeder_walk_NW_01": {
    "frame": {
-    "x": 576,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 108,
+    "y": 0,
+    "w": 100,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 61,
+    "w": 100,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2012,18 +2012,18 @@
   },
   "settler_pigbreeder_walk_NW_player_01": {
    "frame": {
-    "x": 768,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 288,
+    "y": 246,
+    "w": 35,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 84,
+    "w": 35,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2042,18 +2042,18 @@
   },
   "settler_pigbreeder_walk_NW_02": {
    "frame": {
-    "x": 960,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 291,
+    "y": 123,
+    "w": 99,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 63,
+    "w": 99,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -2072,18 +2072,18 @@
   },
   "settler_pigbreeder_walk_NW_player_02": {
    "frame": {
-    "x": 1152,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 331,
+    "y": 246,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2102,18 +2102,18 @@
   },
   "settler_pigbreeder_walk_NW_03": {
    "frame": {
-    "x": 1344,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 108,
+    "y": 0,
+    "w": 100,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 61,
+    "w": 100,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2132,18 +2132,18 @@
   },
   "settler_pigbreeder_walk_NW_player_03": {
    "frame": {
-    "x": 1536,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 288,
+    "y": 246,
+    "w": 35,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 78,
+    "y": 84,
+    "w": 35,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2162,18 +2162,18 @@
   },
   "settler_pigbreeder_walk_NW_04": {
    "frame": {
-    "x": 1728,
-    "y": 528,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 100,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 61,
+    "w": 100,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2192,18 +2192,18 @@
   },
   "settler_pigbreeder_walk_NW_player_04": {
    "frame": {
-    "x": 1920,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 199,
+    "y": 246,
+    "w": 37,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 76,
+    "y": 83,
+    "w": 37,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2222,18 +2222,18 @@
   },
   "settler_pigbreeder_walk_NW_05": {
    "frame": {
-    "x": 2112,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 216,
+    "y": 0,
+    "w": 100,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 61,
+    "w": 100,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2252,18 +2252,18 @@
   },
   "settler_pigbreeder_walk_NW_player_05": {
    "frame": {
-    "x": 2304,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 54,
+    "y": 246,
+    "w": 43,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 84,
+    "w": 43,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2282,18 +2282,18 @@
   },
   "settler_pigbreeder_walk_NW_06": {
    "frame": {
-    "x": 2496,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 398,
+    "y": 123,
+    "w": 99,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 63,
+    "w": 99,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -2312,18 +2312,18 @@
   },
   "settler_pigbreeder_walk_NW_player_06": {
    "frame": {
-    "x": 2688,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 246,
+    "w": 46,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 73,
+    "y": 85,
+    "w": 46,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2342,18 +2342,18 @@
   },
   "settler_pigbreeder_walk_NW_07": {
    "frame": {
-    "x": 2880,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 216,
+    "y": 0,
+    "w": 100,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 66,
+    "y": 61,
+    "w": 100,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2372,18 +2372,18 @@
   },
   "settler_pigbreeder_walk_NW_player_07": {
    "frame": {
-    "x": 3072,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 54,
+    "y": 246,
+    "w": 43,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 84,
+    "w": 43,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2402,18 +2402,18 @@
   },
   "settler_pigbreeder_walk_NE_00": {
    "frame": {
-    "x": 3264,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 97,
+    "y": 123,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2432,18 +2432,18 @@
   },
   "settler_pigbreeder_walk_NE_player_00": {
    "frame": {
-    "x": 3456,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 373,
+    "y": 246,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2462,18 +2462,18 @@
   },
   "settler_pigbreeder_walk_NE_01": {
    "frame": {
-    "x": 3648,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 194,
+    "y": 123,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2492,18 +2492,18 @@
   },
   "settler_pigbreeder_walk_NE_player_01": {
    "frame": {
-    "x": 3840,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 153,
+    "y": 246,
+    "w": 38,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2522,18 +2522,18 @@
   },
   "settler_pigbreeder_walk_NE_02": {
    "frame": {
-    "x": 0,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1431,
+    "y": 123,
+    "w": 88,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 63,
+    "w": 88,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -2552,18 +2552,18 @@
   },
   "settler_pigbreeder_walk_NE_player_02": {
    "frame": {
-    "x": 192,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 105,
+    "y": 246,
+    "w": 40,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 40,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2582,18 +2582,18 @@
   },
   "settler_pigbreeder_walk_NE_03": {
    "frame": {
-    "x": 384,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 194,
+    "y": 123,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2612,18 +2612,18 @@
   },
   "settler_pigbreeder_walk_NE_player_03": {
    "frame": {
-    "x": 576,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 153,
+    "y": 246,
+    "w": 38,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2642,18 +2642,18 @@
   },
   "settler_pigbreeder_walk_NE_04": {
    "frame": {
-    "x": 768,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 97,
+    "y": 123,
+    "w": 89,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 77,
+    "y": 61,
+    "w": 89,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2672,18 +2672,18 @@
   },
   "settler_pigbreeder_walk_NE_player_04": {
    "frame": {
-    "x": 960,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 373,
+    "y": 246,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2702,18 +2702,18 @@
   },
   "settler_pigbreeder_walk_NE_05": {
    "frame": {
-    "x": 1152,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 829,
+    "y": 0,
+    "w": 92,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 61,
+    "w": 92,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2732,18 +2732,18 @@
   },
   "settler_pigbreeder_walk_NE_player_05": {
    "frame": {
-    "x": 1344,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 415,
+    "y": 246,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2762,18 +2762,18 @@
   },
   "settler_pigbreeder_walk_NE_06": {
    "frame": {
-    "x": 1536,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 926,
+    "y": 123,
+    "w": 95,
+    "h": 113
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 70,
+    "y": 63,
+    "w": 95,
+    "h": 113
    },
    "sourceSize": {
     "w": 192,
@@ -2792,18 +2792,18 @@
   },
   "settler_pigbreeder_walk_NE_player_06": {
    "frame": {
-    "x": 1728,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 457,
+    "y": 246,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -2822,18 +2822,18 @@
   },
   "settler_pigbreeder_walk_NE_07": {
    "frame": {
-    "x": 1920,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 829,
+    "y": 0,
+    "w": 92,
+    "h": 115
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 74,
+    "y": 61,
+    "w": 92,
+    "h": 115
    },
    "sourceSize": {
     "w": 192,
@@ -2852,18 +2852,18 @@
   },
   "settler_pigbreeder_walk_NE_player_07": {
    "frame": {
-    "x": 2112,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 415,
+    "y": 246,
+    "w": 34,
+    "h": 52
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
    },
    "sourceSize": {
     "w": 192,
@@ -3008,8 +3008,8 @@
   "image": "settler_pigbreeder.png",
   "format": "RGBA8888",
   "size": {
-   "w": 4032,
-   "h": 880
+   "w": 1519,
+   "h": 298
   },
   "scale": "4"
  }

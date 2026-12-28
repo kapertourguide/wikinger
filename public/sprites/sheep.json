@@ -2,18 +2,18 @@
  "frames": {
   "sheep_graze_E_00": {
    "frame": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 898,
+    "y": 169,
+    "w": 101,
+    "h": 69
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 107,
+    "w": 101,
+    "h": 69
    },
    "sourceSize": {
     "w": 192,
@@ -32,18 +32,18 @@
   },
   "sheep_graze_E_01": {
    "frame": {
-    "x": 192,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1335,
+    "y": 169,
+    "w": 99,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 99,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -62,18 +62,18 @@
   },
   "sheep_graze_E_02": {
    "frame": {
-    "x": 384,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1549,
+    "y": 169,
+    "w": 96,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 96,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -92,18 +92,18 @@
   },
   "sheep_graze_E_03": {
    "frame": {
-    "x": 576,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1653,
+    "y": 169,
+    "w": 93,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 93,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -122,18 +122,18 @@
   },
   "sheep_graze_E_04": {
    "frame": {
-    "x": 768,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1653,
+    "y": 169,
+    "w": 93,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 93,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -152,18 +152,18 @@
   },
   "sheep_graze_E_05": {
    "frame": {
-    "x": 960,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1653,
+    "y": 169,
+    "w": 93,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 93,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -182,18 +182,18 @@
   },
   "sheep_graze_E_06": {
    "frame": {
-    "x": 1152,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1549,
+    "y": 169,
+    "w": 96,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 96,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -212,18 +212,18 @@
   },
   "sheep_graze_E_07": {
    "frame": {
-    "x": 1344,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 1335,
+    "y": 169,
+    "w": 99,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 109,
+    "w": 99,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -242,18 +242,18 @@
   },
   "sheep_walk_E_00": {
    "frame": {
-    "x": 1536,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 393,
+    "y": 88,
+    "w": 102,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 104,
+    "w": 102,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -272,18 +272,18 @@
   },
   "sheep_walk_E_01": {
    "frame": {
-    "x": 1728,
+    "x": 1320,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 102,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 103,
+    "w": 102,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -302,18 +302,18 @@
   },
   "sheep_walk_E_02": {
    "frame": {
-    "x": 1920,
+    "x": 1098,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 103,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 103,
+    "w": 103,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -332,18 +332,18 @@
   },
   "sheep_walk_E_03": {
    "frame": {
-    "x": 2112,
+    "x": 1320,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 102,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 103,
+    "w": 102,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -362,18 +362,18 @@
   },
   "sheep_walk_E_04": {
    "frame": {
-    "x": 2304,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 393,
+    "y": 88,
+    "w": 102,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 104,
+    "w": 102,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -392,18 +392,18 @@
   },
   "sheep_walk_E_05": {
    "frame": {
-    "x": 2496,
+    "x": 1430,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 102,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 103,
+    "w": 102,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -422,18 +422,18 @@
   },
   "sheep_walk_E_06": {
    "frame": {
-    "x": 2688,
+    "x": 1209,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 103,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 103,
+    "w": 103,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -452,18 +452,18 @@
   },
   "sheep_walk_E_07": {
    "frame": {
-    "x": 2880,
+    "x": 1430,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 102,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 58,
+    "y": 103,
+    "w": 102,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -482,18 +482,18 @@
   },
   "sheep_graze_SE_00": {
    "frame": {
-    "x": 3072,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 186,
+    "y": 169,
+    "w": 84,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 84,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -512,18 +512,18 @@
   },
   "sheep_graze_SE_01": {
    "frame": {
-    "x": 3264,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 370,
+    "y": 169,
+    "w": 82,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 82,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -542,18 +542,18 @@
   },
   "sheep_graze_SE_02": {
    "frame": {
-    "x": 3456,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 727,
+    "y": 169,
+    "w": 78,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 78,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -572,18 +572,18 @@
   },
   "sheep_graze_SE_03": {
    "frame": {
-    "x": 3648,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 813,
+    "y": 169,
+    "w": 77,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 77,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -602,18 +602,18 @@
   },
   "sheep_graze_SE_04": {
    "frame": {
-    "x": 3840,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 813,
+    "y": 169,
+    "w": 77,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 77,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -632,18 +632,18 @@
   },
   "sheep_graze_SE_05": {
    "frame": {
-    "x": 0,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 813,
+    "y": 169,
+    "w": 77,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 77,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -662,18 +662,18 @@
   },
   "sheep_graze_SE_06": {
    "frame": {
-    "x": 192,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 727,
+    "y": 169,
+    "w": 78,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 78,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -692,18 +692,18 @@
   },
   "sheep_graze_SE_07": {
    "frame": {
-    "x": 384,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 370,
+    "y": 169,
+    "w": 82,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 82,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -722,18 +722,18 @@
   },
   "sheep_walk_SE_00": {
    "frame": {
-    "x": 576,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 169,
+    "w": 85,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 85,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -752,18 +752,18 @@
   },
   "sheep_walk_SE_01": {
    "frame": {
-    "x": 768,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 608,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -782,18 +782,18 @@
   },
   "sheep_walk_SE_02": {
    "frame": {
-    "x": 960,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 702,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -812,18 +812,18 @@
   },
   "sheep_walk_SE_03": {
    "frame": {
-    "x": 1152,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 608,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -842,18 +842,18 @@
   },
   "sheep_walk_SE_04": {
    "frame": {
-    "x": 1344,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 169,
+    "w": 85,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 85,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -872,18 +872,18 @@
   },
   "sheep_walk_SE_05": {
    "frame": {
-    "x": 1536,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 796,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -902,18 +902,18 @@
   },
   "sheep_walk_SE_06": {
    "frame": {
-    "x": 1728,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 890,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -932,18 +932,18 @@
   },
   "sheep_walk_SE_07": {
    "frame": {
-    "x": 1920,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 796,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -962,18 +962,18 @@
   },
   "sheep_graze_SW_00": {
    "frame": {
-    "x": 2112,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 550,
+    "y": 169,
+    "w": 81,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 106,
+    "w": 81,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -992,18 +992,18 @@
   },
   "sheep_graze_SW_01": {
    "frame": {
-    "x": 2304,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 460,
+    "y": 169,
+    "w": 82,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 63,
+    "y": 106,
+    "w": 82,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1022,18 +1022,18 @@
   },
   "sheep_graze_SW_02": {
    "frame": {
-    "x": 2496,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 278,
+    "y": 169,
+    "w": 84,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 61,
+    "y": 106,
+    "w": 84,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1052,18 +1052,18 @@
   },
   "sheep_graze_SW_03": {
    "frame": {
-    "x": 2688,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 93,
+    "y": 169,
+    "w": 85,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 106,
+    "w": 85,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1082,18 +1082,18 @@
   },
   "sheep_graze_SW_04": {
    "frame": {
-    "x": 2880,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 93,
+    "y": 169,
+    "w": 85,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 106,
+    "w": 85,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1112,18 +1112,18 @@
   },
   "sheep_graze_SW_05": {
    "frame": {
-    "x": 3072,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 93,
+    "y": 169,
+    "w": 85,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 60,
+    "y": 106,
+    "w": 85,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1142,18 +1142,18 @@
   },
   "sheep_graze_SW_06": {
    "frame": {
-    "x": 3264,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 278,
+    "y": 169,
+    "w": 84,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 61,
+    "y": 106,
+    "w": 84,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1172,18 +1172,18 @@
   },
   "sheep_graze_SW_07": {
    "frame": {
-    "x": 3456,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 460,
+    "y": 169,
+    "w": 82,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 63,
+    "y": 106,
+    "w": 82,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1202,18 +1202,18 @@
   },
   "sheep_walk_SW_00": {
    "frame": {
-    "x": 3648,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 639,
+    "y": 169,
+    "w": 80,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 80,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1232,18 +1232,18 @@
   },
   "sheep_walk_SW_01": {
    "frame": {
-    "x": 3840,
-    "y": 176,
-    "w": 192,
-    "h": 176
+    "x": 1348,
+    "y": 88,
+    "w": 80,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 80,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -1262,18 +1262,18 @@
   },
   "sheep_walk_SW_02": {
    "frame": {
-    "x": 0,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1170,
+    "y": 88,
+    "w": 81,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 81,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -1292,18 +1292,18 @@
   },
   "sheep_walk_SW_03": {
    "frame": {
-    "x": 192,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1348,
+    "y": 88,
+    "w": 80,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 80,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -1322,18 +1322,18 @@
   },
   "sheep_walk_SW_04": {
    "frame": {
-    "x": 384,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 639,
+    "y": 169,
+    "w": 80,
+    "h": 70
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 106,
+    "w": 80,
+    "h": 70
    },
    "sourceSize": {
     "w": 192,
@@ -1352,18 +1352,18 @@
   },
   "sheep_walk_SW_05": {
    "frame": {
-    "x": 576,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1436,
+    "y": 88,
+    "w": 80,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 80,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -1382,18 +1382,18 @@
   },
   "sheep_walk_SW_06": {
    "frame": {
-    "x": 768,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1259,
+    "y": 88,
+    "w": 81,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 81,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -1412,18 +1412,18 @@
   },
   "sheep_walk_SW_07": {
    "frame": {
-    "x": 960,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1436,
+    "y": 88,
+    "w": 80,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 80,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -1442,18 +1442,18 @@
   },
   "sheep_graze_W_00": {
    "frame": {
-    "x": 1152,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1007,
+    "y": 169,
+    "w": 98,
+    "h": 69
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 54,
+    "y": 107,
+    "w": 98,
+    "h": 69
    },
    "sourceSize": {
     "w": 192,
@@ -1472,18 +1472,18 @@
   },
   "sheep_graze_W_01": {
    "frame": {
-    "x": 1344,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1442,
+    "y": 169,
+    "w": 99,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 53,
+    "y": 109,
+    "w": 99,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1502,18 +1502,18 @@
   },
   "sheep_graze_W_02": {
    "frame": {
-    "x": 1536,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1225,
+    "y": 169,
+    "w": 102,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 50,
+    "y": 109,
+    "w": 102,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1532,18 +1532,18 @@
   },
   "sheep_graze_W_03": {
    "frame": {
-    "x": 1728,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1113,
+    "y": 169,
+    "w": 104,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 48,
+    "y": 109,
+    "w": 104,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1562,18 +1562,18 @@
   },
   "sheep_graze_W_04": {
    "frame": {
-    "x": 1920,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1113,
+    "y": 169,
+    "w": 104,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 48,
+    "y": 109,
+    "w": 104,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1592,18 +1592,18 @@
   },
   "sheep_graze_W_05": {
    "frame": {
-    "x": 2112,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1113,
+    "y": 169,
+    "w": 104,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 48,
+    "y": 109,
+    "w": 104,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1622,18 +1622,18 @@
   },
   "sheep_graze_W_06": {
    "frame": {
-    "x": 2304,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1225,
+    "y": 169,
+    "w": 102,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 50,
+    "y": 109,
+    "w": 102,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1652,18 +1652,18 @@
   },
   "sheep_graze_W_07": {
    "frame": {
-    "x": 2496,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1442,
+    "y": 169,
+    "w": 99,
+    "h": 67
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 53,
+    "y": 109,
+    "w": 99,
+    "h": 67
    },
    "sourceSize": {
     "w": 192,
@@ -1682,18 +1682,18 @@
   },
   "sheep_walk_W_00": {
    "frame": {
-    "x": 2688,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 503,
+    "y": 88,
+    "w": 97,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 104,
+    "w": 97,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -1712,18 +1712,18 @@
   },
   "sheep_walk_W_01": {
    "frame": {
-    "x": 2880,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1540,
+    "y": 0,
+    "w": 98,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 103,
+    "w": 98,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1742,18 +1742,18 @@
   },
   "sheep_walk_W_02": {
    "frame": {
-    "x": 3072,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1646,
+    "y": 0,
+    "w": 98,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 103,
+    "w": 98,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1772,18 +1772,18 @@
   },
   "sheep_walk_W_03": {
    "frame": {
-    "x": 3264,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 1540,
+    "y": 0,
+    "w": 98,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 103,
+    "w": 98,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1802,18 +1802,18 @@
   },
   "sheep_walk_W_04": {
    "frame": {
-    "x": 3456,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 503,
+    "y": 88,
+    "w": 97,
+    "h": 72
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 104,
+    "w": 97,
+    "h": 72
    },
    "sourceSize": {
     "w": 192,
@@ -1832,18 +1832,18 @@
   },
   "sheep_walk_W_05": {
    "frame": {
-    "x": 3648,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 0,
+    "y": 88,
+    "w": 98,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 103,
+    "w": 98,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1862,18 +1862,18 @@
   },
   "sheep_walk_W_06": {
    "frame": {
-    "x": 3840,
-    "y": 352,
-    "w": 192,
-    "h": 176
+    "x": 106,
+    "y": 88,
+    "w": 98,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 103,
+    "w": 98,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1893,17 +1893,17 @@
   "sheep_walk_W_07": {
    "frame": {
     "x": 0,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "y": 88,
+    "w": 98,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 55,
+    "y": 103,
+    "w": 98,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1922,18 +1922,18 @@
   },
   "sheep_graze_NW_00": {
    "frame": {
-    "x": 192,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1009,
+    "y": 0,
+    "w": 81,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 100,
+    "w": 81,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -1952,18 +1952,18 @@
   },
   "sheep_graze_NW_01": {
    "frame": {
-    "x": 384,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 303,
+    "y": 88,
+    "w": 82,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 63,
+    "y": 103,
+    "w": 82,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -1982,18 +1982,18 @@
   },
   "sheep_graze_NW_02": {
    "frame": {
-    "x": 576,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1078,
+    "y": 88,
+    "w": 84,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 61,
+    "y": 105,
+    "w": 84,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2012,18 +2012,18 @@
   },
   "sheep_graze_NW_03": {
    "frame": {
-    "x": 768,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 984,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 59,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2042,18 +2042,18 @@
   },
   "sheep_graze_NW_04": {
    "frame": {
-    "x": 960,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 984,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 59,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2072,18 +2072,18 @@
   },
   "sheep_graze_NW_05": {
    "frame": {
-    "x": 1152,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 984,
+    "y": 88,
+    "w": 86,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 59,
+    "y": 105,
+    "w": 86,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2102,18 +2102,18 @@
   },
   "sheep_graze_NW_06": {
    "frame": {
-    "x": 1344,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1078,
+    "y": 88,
+    "w": 84,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 61,
+    "y": 105,
+    "w": 84,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2132,18 +2132,18 @@
   },
   "sheep_graze_NW_07": {
    "frame": {
-    "x": 1536,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 303,
+    "y": 88,
+    "w": 82,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 63,
+    "y": 103,
+    "w": 82,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -2162,18 +2162,18 @@
   },
   "sheep_walk_NW_00": {
    "frame": {
-    "x": 1728,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 828,
+    "y": 0,
+    "w": 81,
+    "h": 79
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 97,
+    "w": 81,
+    "h": 79
    },
    "sourceSize": {
     "w": 192,
@@ -2192,18 +2192,18 @@
   },
   "sheep_walk_NW_01": {
    "frame": {
-    "x": 1920,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 556,
+    "y": 0,
+    "w": 81,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 96,
+    "w": 81,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2222,18 +2222,18 @@
   },
   "sheep_walk_NW_02": {
    "frame": {
-    "x": 2112,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 376,
+    "y": 0,
+    "w": 82,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 96,
+    "w": 82,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2252,18 +2252,18 @@
   },
   "sheep_walk_NW_03": {
    "frame": {
-    "x": 2304,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 556,
+    "y": 0,
+    "w": 81,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 96,
+    "w": 81,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2282,18 +2282,18 @@
   },
   "sheep_walk_NW_04": {
    "frame": {
-    "x": 2496,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 828,
+    "y": 0,
+    "w": 81,
+    "h": 79
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 97,
+    "w": 81,
+    "h": 79
    },
    "sourceSize": {
     "w": 192,
@@ -2312,18 +2312,18 @@
   },
   "sheep_walk_NW_05": {
    "frame": {
-    "x": 2688,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 645,
+    "y": 0,
+    "w": 81,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 96,
+    "w": 81,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2342,18 +2342,18 @@
   },
   "sheep_walk_NW_06": {
    "frame": {
-    "x": 2880,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 466,
+    "y": 0,
+    "w": 82,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 96,
+    "w": 82,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2372,18 +2372,18 @@
   },
   "sheep_walk_NW_07": {
    "frame": {
-    "x": 3072,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 645,
+    "y": 0,
+    "w": 81,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 64,
+    "y": 96,
+    "w": 81,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2402,18 +2402,18 @@
   },
   "sheep_graze_NE_00": {
    "frame": {
-    "x": 3264,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 917,
+    "y": 0,
+    "w": 84,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 100,
+    "w": 84,
+    "h": 76
    },
    "sourceSize": {
     "w": 192,
@@ -2432,18 +2432,18 @@
   },
   "sheep_graze_NE_01": {
    "frame": {
-    "x": 3456,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 212,
+    "y": 88,
+    "w": 83,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 103,
+    "w": 83,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -2462,18 +2462,18 @@
   },
   "sheep_graze_NE_02": {
    "frame": {
-    "x": 3648,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1524,
+    "y": 88,
+    "w": 78,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 78,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2492,18 +2492,18 @@
   },
   "sheep_graze_NE_03": {
    "frame": {
-    "x": 3840,
-    "y": 528,
-    "w": 192,
-    "h": 176
+    "x": 1610,
+    "y": 88,
+    "w": 76,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 76,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2522,18 +2522,18 @@
   },
   "sheep_graze_NE_04": {
    "frame": {
-    "x": 0,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1610,
+    "y": 88,
+    "w": 76,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 76,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2552,18 +2552,18 @@
   },
   "sheep_graze_NE_05": {
    "frame": {
-    "x": 192,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1610,
+    "y": 88,
+    "w": 76,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 76,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2582,18 +2582,18 @@
   },
   "sheep_graze_NE_06": {
    "frame": {
-    "x": 384,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 1524,
+    "y": 88,
+    "w": 78,
+    "h": 71
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 105,
+    "w": 78,
+    "h": 71
    },
    "sourceSize": {
     "w": 192,
@@ -2612,18 +2612,18 @@
   },
   "sheep_graze_NE_07": {
    "frame": {
-    "x": 576,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 212,
+    "y": 88,
+    "w": 83,
+    "h": 73
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 103,
+    "w": 83,
+    "h": 73
    },
    "sourceSize": {
     "w": 192,
@@ -2642,18 +2642,18 @@
   },
   "sheep_walk_NE_00": {
    "frame": {
-    "x": 768,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 734,
+    "y": 0,
+    "w": 86,
+    "h": 79
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 97,
+    "w": 86,
+    "h": 79
    },
    "sourceSize": {
     "w": 192,
@@ -2672,18 +2672,18 @@
   },
   "sheep_walk_NE_01": {
    "frame": {
-    "x": 960,
-    "y": 704,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 86,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 65,
+    "y": 96,
+    "w": 86,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2702,18 +2702,18 @@
   },
   "sheep_walk_NE_02": {
    "frame": {
-    "x": 1152,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 94,
+    "y": 0,
+    "w": 86,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 96,
+    "w": 86,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2732,18 +2732,18 @@
   },
   "sheep_walk_NE_03": {
    "frame": {
-    "x": 1344,
-    "y": 704,
-    "w": 192,
-    "h": 176
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 192,
-    "h": 176
+    "w": 86,
+    "h": 80
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 65,
+    "y": 96,
+    "w": 86,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2762,18 +2762,18 @@
   },
   "sheep_walk_NE_04": {
    "frame": {
-    "x": 1536,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 734,
+    "y": 0,
+    "w": 86,
+    "h": 79
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 97,
+    "w": 86,
+    "h": 79
    },
    "sourceSize": {
     "w": 192,
@@ -2792,18 +2792,18 @@
   },
   "sheep_walk_NE_05": {
    "frame": {
-    "x": 1728,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 188,
+    "y": 0,
+    "w": 86,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 96,
+    "w": 86,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2822,18 +2822,18 @@
   },
   "sheep_walk_NE_06": {
    "frame": {
-    "x": 1920,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 282,
+    "y": 0,
+    "w": 86,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 96,
+    "w": 86,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -2852,18 +2852,18 @@
   },
   "sheep_walk_NE_07": {
    "frame": {
-    "x": 2112,
-    "y": 704,
-    "w": 192,
-    "h": 176
+    "x": 188,
+    "y": 0,
+    "w": 86,
+    "h": 80
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 192,
-    "h": 176
+    "x": 65,
+    "y": 96,
+    "w": 86,
+    "h": 80
    },
    "sourceSize": {
     "w": 192,
@@ -3008,8 +3008,8 @@
   "image": "sheep.png",
   "format": "RGBA8888",
   "size": {
-   "w": 4032,
-   "h": 880
+   "w": 1746,
+   "h": 239
   },
   "scale": "4"
  }

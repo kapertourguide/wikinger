@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 512,
-    "h": 576
+    "w": 198,
+    "h": 172
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 576
+    "x": 178,
+    "y": 349,
+    "w": 198,
+    "h": 172
    },
    "sourceSize": {
     "w": 512,
@@ -36,8 +36,8 @@
   "image": "building_smelter.png",
   "format": "RGBA8888",
   "size": {
-   "w": 512,
-   "h": 576
+   "w": 198,
+   "h": 172
   },
   "scale": "4",
   "smoke": [

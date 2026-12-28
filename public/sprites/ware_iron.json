@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 64,
-    "h": 64
+    "w": 40,
+    "h": 29
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 64,
-    "h": 64
+    "x": 16,
+    "y": 35,
+    "w": 40,
+    "h": 29
    },
    "sourceSize": {
     "w": 64,
@@ -36,8 +36,8 @@
   "image": "ware_iron.png",
   "format": "RGBA8888",
   "size": {
-   "w": 64,
-   "h": 64
+   "w": 40,
+   "h": 29
   },
   "scale": "4"
  }

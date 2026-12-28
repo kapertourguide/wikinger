@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 207,
+    "h": 157
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 122,
+    "y": 249,
+    "w": 207,
+    "h": 157
    },
    "sourceSize": {
     "w": 384,
@@ -36,8 +36,8 @@
   "image": "building_hunter.png",
   "format": "RGBA8888",
   "size": {
-   "w": 384,
-   "h": 448
+   "w": 207,
+   "h": 157
   },
   "scale": "4"
  }

@@ -2,18 +2,18 @@
  "frames": {
   "construction_mine_stage_00": {
    "frame": {
-    "x": 0,
+    "x": 450,
     "y": 0,
-    "w": 512,
-    "h": 512
+    "w": 158,
+    "h": 121
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 512
+    "x": 184,
+    "y": 338,
+    "w": 158,
+    "h": 121
    },
    "sourceSize": {
     "w": 512,
@@ -32,18 +32,18 @@
   },
   "construction_mine_stage_01": {
    "frame": {
-    "x": 512,
+    "x": 300,
     "y": 0,
-    "w": 512,
-    "h": 512
+    "w": 142,
+    "h": 122
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 512
+    "x": 190,
+    "y": 336,
+    "w": 142,
+    "h": 122
    },
    "sourceSize": {
     "w": 512,
@@ -62,18 +62,18 @@
   },
   "construction_mine_stage_02": {
    "frame": {
-    "x": 1024,
+    "x": 150,
     "y": 0,
-    "w": 512,
-    "h": 512
+    "w": 142,
+    "h": 124
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 512,
-    "h": 512
+    "x": 190,
+    "y": 333,
+    "w": 142,
+    "h": 124
    },
    "sourceSize": {
     "w": 512,
@@ -92,18 +92,18 @@
   },
   "construction_mine_stage_03": {
    "frame": {
-    "x": 1536,
-    "y": 0,
-    "w": 512,
-    "h": 512
-   },
-   "rotated": false,
-   "trimmed": false,
-   "spriteSourceSize": {
     "x": 0,
     "y": 0,
-    "w": 512,
-    "h": 512
+    "w": 142,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 190,
+    "y": 330,
+    "w": 142,
+    "h": 126
    },
    "sourceSize": {
     "w": 512,
@@ -134,8 +134,8 @@
   "image": "construction_mine.png",
   "format": "RGBA8888",
   "size": {
-   "w": 2048,
-   "h": 512
+   "w": 608,
+   "h": 126
   },
   "scale": "4"
  }

@@ -4,16 +4,16 @@
    "frame": {
     "x": 0,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 160,
+    "h": 127
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 118,
+    "y": 283,
+    "w": 160,
+    "h": 127
    },
    "sourceSize": {
     "w": 384,
@@ -32,18 +32,18 @@
   },
   "rock_1_stage_01": {
    "frame": {
-    "x": 384,
+    "x": 168,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 120,
+    "h": 110
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 140,
+    "y": 300,
+    "w": 120,
+    "h": 110
    },
    "sourceSize": {
     "w": 384,
@@ -62,18 +62,18 @@
   },
   "rock_1_stage_02": {
    "frame": {
-    "x": 768,
+    "x": 296,
     "y": 0,
-    "w": 384,
-    "h": 448
+    "w": 110,
+    "h": 84
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 384,
-    "h": 448
+    "x": 132,
+    "y": 318,
+    "w": 110,
+    "h": 84
    },
    "sourceSize": {
     "w": 384,
@@ -103,8 +103,8 @@
   "image": "rock_1.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1152,
-   "h": 448
+   "w": 406,
+   "h": 127
   },
   "scale": "4"
  }

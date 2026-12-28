@@ -2,18 +2,18 @@
  "frames": {
   "building_pigfarm_pigs_idle_00": {
    "frame": {
-    "x": 0,
+    "x": 1986,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 89,
+    "h": 82
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 20,
+    "y": 8,
+    "w": 89,
+    "h": 82
    },
    "sourceSize": {
     "w": 124,
@@ -32,18 +32,18 @@
   },
   "building_pigfarm_pigs_idle_01": {
    "frame": {
-    "x": 124,
+    "x": 1644,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 86,
+    "h": 85
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 24,
+    "y": 5,
+    "w": 86,
+    "h": 85
    },
    "sourceSize": {
     "w": 124,
@@ -62,18 +62,18 @@
   },
   "building_pigfarm_pigs_idle_02": {
    "frame": {
-    "x": 248,
+    "x": 1550,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 86,
+    "h": 86
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 25,
+    "y": 4,
+    "w": 86,
+    "h": 86
    },
    "sourceSize": {
     "w": 124,
@@ -92,18 +92,18 @@
   },
   "building_pigfarm_pigs_idle_03": {
    "frame": {
-    "x": 372,
+    "x": 1455,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 87,
+    "h": 86
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 25,
+    "y": 3,
+    "w": 87,
+    "h": 86
    },
    "sourceSize": {
     "w": 124,
@@ -122,18 +122,18 @@
   },
   "building_pigfarm_pigs_idle_04": {
    "frame": {
-    "x": 496,
+    "x": 1105,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 88,
+    "h": 88
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 25,
+    "y": 1,
+    "w": 88,
+    "h": 88
    },
    "sourceSize": {
     "w": 124,
@@ -152,18 +152,18 @@
   },
   "building_pigfarm_pigs_idle_05": {
    "frame": {
-    "x": 620,
+    "x": 609,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 92,
+    "h": 89
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
+    "x": 22,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 92,
+    "h": 89
    },
    "sourceSize": {
     "w": 124,
@@ -182,17 +182,17 @@
   },
   "building_pigfarm_pigs_idle_06": {
    "frame": {
-    "x": 744,
+    "x": 369,
     "y": 0,
-    "w": 124,
+    "w": 101,
     "h": 90
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
+    "x": 16,
     "y": 0,
-    "w": 124,
+    "w": 101,
     "h": 90
    },
    "sourceSize": {
@@ -212,17 +212,17 @@
   },
   "building_pigfarm_pigs_idle_07": {
    "frame": {
-    "x": 868,
+    "x": 252,
     "y": 0,
-    "w": 124,
+    "w": 109,
     "h": 90
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
+    "x": 11,
     "y": 0,
-    "w": 124,
+    "w": 109,
     "h": 90
    },
    "sourceSize": {
@@ -242,17 +242,17 @@
   },
   "building_pigfarm_pigs_idle_08": {
    "frame": {
-    "x": 992,
+    "x": 129,
     "y": 0,
-    "w": 124,
+    "w": 115,
     "h": 90
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
+    "x": 7,
     "y": 0,
-    "w": 124,
+    "w": 115,
     "h": 90
    },
    "sourceSize": {
@@ -272,17 +272,17 @@
   },
   "building_pigfarm_pigs_idle_09": {
    "frame": {
-    "x": 1116,
+    "x": 0,
     "y": 0,
-    "w": 124,
+    "w": 121,
     "h": 90
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
+    "x": 3,
     "y": 0,
-    "w": 124,
+    "w": 121,
     "h": 90
    },
    "sourceSize": {
@@ -302,18 +302,18 @@
   },
   "building_pigfarm_pigs_idle_10": {
    "frame": {
-    "x": 1240,
+    "x": 709,
     "y": 0,
     "w": 124,
-    "h": 90
+    "h": 88
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
     "x": 0,
-    "y": 0,
+    "y": 2,
     "w": 124,
-    "h": 90
+    "h": 88
    },
    "sourceSize": {
     "w": 124,
@@ -332,18 +332,18 @@
   },
   "building_pigfarm_pigs_idle_11": {
    "frame": {
-    "x": 1364,
+    "x": 841,
     "y": 0,
     "w": 124,
-    "h": 90
+    "h": 88
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
     "x": 0,
-    "y": 0,
+    "y": 2,
     "w": 124,
-    "h": 90
+    "h": 88
    },
    "sourceSize": {
     "w": 124,
@@ -362,18 +362,18 @@
   },
   "building_pigfarm_pigs_idle_12": {
    "frame": {
-    "x": 1488,
+    "x": 973,
     "y": 0,
     "w": 124,
-    "h": 90
+    "h": 88
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
     "x": 0,
-    "y": 0,
+    "y": 2,
     "w": 124,
-    "h": 90
+    "h": 88
    },
    "sourceSize": {
     "w": 124,
@@ -392,18 +392,18 @@
   },
   "building_pigfarm_pigs_idle_13": {
    "frame": {
-    "x": 1612,
+    "x": 478,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 123,
+    "h": 89
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
     "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "y": 1,
+    "w": 123,
+    "h": 89
    },
    "sourceSize": {
     "w": 124,
@@ -422,18 +422,18 @@
   },
   "building_pigfarm_pigs_idle_14": {
    "frame": {
-    "x": 1736,
+    "x": 1201,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 120,
+    "h": 87
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 2,
+    "y": 3,
+    "w": 120,
+    "h": 87
    },
    "sourceSize": {
     "w": 124,
@@ -452,18 +452,18 @@
   },
   "building_pigfarm_pigs_idle_15": {
    "frame": {
-    "x": 1860,
+    "x": 1329,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 118,
+    "h": 87
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 2,
+    "y": 3,
+    "w": 118,
+    "h": 87
    },
    "sourceSize": {
     "w": 124,
@@ -482,18 +482,18 @@
   },
   "building_pigfarm_pigs_idle_16": {
    "frame": {
-    "x": 1984,
+    "x": 1738,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 117,
+    "h": 84
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 2,
+    "y": 6,
+    "w": 117,
+    "h": 84
    },
    "sourceSize": {
     "w": 124,
@@ -512,18 +512,18 @@
   },
   "building_pigfarm_pigs_idle_17": {
    "frame": {
-    "x": 2108,
+    "x": 1863,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 115,
+    "h": 83
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 2,
+    "y": 7,
+    "w": 115,
+    "h": 83
    },
    "sourceSize": {
     "w": 124,
@@ -542,18 +542,18 @@
   },
   "building_pigfarm_pigs_idle_18": {
    "frame": {
-    "x": 2232,
+    "x": 2184,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 113,
+    "h": 79
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 2,
+    "y": 11,
+    "w": 113,
+    "h": 79
    },
    "sourceSize": {
     "w": 124,
@@ -572,18 +572,18 @@
   },
   "building_pigfarm_pigs_idle_19": {
    "frame": {
-    "x": 2356,
+    "x": 2519,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 110,
+    "h": 77
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 2,
+    "y": 13,
+    "w": 110,
+    "h": 77
    },
    "sourceSize": {
     "w": 124,
@@ -602,18 +602,18 @@
   },
   "building_pigfarm_pigs_idle_20": {
    "frame": {
-    "x": 2480,
+    "x": 2637,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 106,
+    "h": 76
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 4,
+    "y": 14,
+    "w": 106,
+    "h": 76
    },
    "sourceSize": {
     "w": 124,
@@ -632,18 +632,18 @@
   },
   "building_pigfarm_pigs_idle_21": {
    "frame": {
-    "x": 2604,
+    "x": 2410,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 101,
+    "h": 78
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 7,
+    "y": 12,
+    "w": 101,
+    "h": 78
    },
    "sourceSize": {
     "w": 124,
@@ -662,18 +662,18 @@
   },
   "building_pigfarm_pigs_idle_22": {
    "frame": {
-    "x": 2728,
+    "x": 2305,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 97,
+    "h": 79
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 10,
+    "y": 11,
+    "w": 97,
+    "h": 79
    },
    "sourceSize": {
     "w": 124,
@@ -692,18 +692,18 @@
   },
   "building_pigfarm_pigs_idle_23": {
    "frame": {
-    "x": 2852,
+    "x": 2083,
     "y": 0,
-    "w": 124,
-    "h": 90
+    "w": 93,
+    "h": 81
    },
    "rotated": false,
-   "trimmed": false,
+   "trimmed": true,
    "spriteSourceSize": {
-    "x": 0,
-    "y": 0,
-    "w": 124,
-    "h": 90
+    "x": 15,
+    "y": 9,
+    "w": 93,
+    "h": 81
    },
    "sourceSize": {
     "w": 124,
@@ -754,7 +754,7 @@
   "image": "building_pigfarm_pigs.png",
   "format": "RGBA8888",
   "size": {
-   "w": 2976,
+   "w": 2743,
    "h": 90
   },
   "scale": "4"

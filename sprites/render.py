@@ -21,6 +21,7 @@ from werkstatt.iso import DIRECTIONS, PRESETS, Scene, facing_angle, render, scre
 import json  # noqa: E402
 from werkstatt.preview import make_preview, make_zoom  # noqa: E402
 from werkstatt.sheet import build_sheet, write_index  # noqa: E402
+from werkstatt.trim import trim_sheet  # noqa: E402
 
 OUT = os.path.join(HERE, "..", "public", "sprites")
 PREVIEW = os.path.join(HERE, "preview")
@@ -79,6 +80,7 @@ def render_model(name, out_dir, preview=True):
                 if pkeys:
                     animations["_".join(x for x in (label, "player") if x)] = pkeys
     W, H = build_sheet(name, frames, preset, animations, out_dir, trim=getattr(mod, "TRIM", False))
+    trim_sheet(out_dir, name)
     smoke = getattr(mod, "SMOKE", None)
     fx = getattr(mod, "FX", None)
     if smoke or fx:
