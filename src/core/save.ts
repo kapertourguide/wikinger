@@ -1,3 +1,4 @@
+import type { AiSave } from "./ai/AiPlayer";
 import { World, type WorldSave } from "./world/World";
 
 /**
@@ -12,15 +13,18 @@ export interface SaveFile {
   /** Kamera und andere Ansichtseinstellungen, damit man dort weiterspielt, wo man war. */
   view?: { x: number; y: number; zoom: number };
   world: WorldSave;
+  /** Gedächtnis der KI-Gegner (fehlt in älteren Spielständen: dann denkt die KI neu los). */
+  ai?: AiSave;
 }
 
-export function writeSave(world: World, view?: SaveFile["view"]): string {
+export function writeSave(world: World, view?: SaveFile["view"], ai?: AiSave): string {
   const file: SaveFile = {
     game: "wikinger-siedler",
     version: SAVE_VERSION,
     savedAt: new Date().toISOString(),
     view,
     world: world.toSave(),
+    ai,
   };
   return JSON.stringify(file);
 }

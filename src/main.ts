@@ -121,7 +121,7 @@ async function start() {
   });
   const autosave = () => {
     try {
-      saveSlot(slotInfo(AUTOSAVE_ID, "Letztes Spiel"), writeSave(world, viewState()));
+      saveSlot(slotInfo(AUTOSAVE_ID, "Letztes Spiel"), writeSave(world, viewState(), ai.toSave()));
     } catch (e) {
       console.warn("Autosave fehlgeschlagen:", e);
     }
@@ -129,7 +129,7 @@ async function start() {
   const loadGame = (json: string) => {
     const { world: loaded, file } = readSave(json); // wirft bei Fehlern, die alte Welt bleibt dann
     world = loaded;
-    ai = new AiController(world);
+    ai = new AiController(world, file.ai);
     announcedWinner = world.winner;
     showWorld(world, file.view);
     controller.setWorld(world);
@@ -137,7 +137,7 @@ async function start() {
   };
   let menuPaused = false;
   const menu = new SaveMenu({
-    save: (name) => saveSlot(slotInfo(newSlotId(), name), writeSave(world, viewState())),
+    save: (name) => saveSlot(slotInfo(newSlotId(), name), writeSave(world, viewState(), ai.toSave())),
     load: loadGame,
     setPaused: (p) => (menuPaused = p),
     toast: (t) => hud.toast(t),

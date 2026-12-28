@@ -55,13 +55,40 @@ interface Memory {
   plan: string;
 }
 
+/** Zustand der KI im Spielstand: Zufall und Gedächtnis je Reich. */
+export interface AiSave {
+  rng: number;
+  memory: { owner: number; timer: number; badTiles: [number, number][]; noSite: [BuildingType, number][]; plan: string }[];
+}
+
 export class AiController {
   private readonly memory = new Map<number, Memory>();
   private readonly lackCache = new Map<number, Lack[]>();
   private readonly rng: Random;
 
-  constructor(private readonly world: World) {
+  /** Mit `saved` (aus einem Spielstand) denkt die KI genau dort weiter, wo sie war. */
+  constructor(private readonly world: World, saved?: AiSave) {
     this.rng = new Random(world.map.seed ^ 0x41a1);
+    if (!saved) return;
+    this.rng.setState(saved.rng);
+    for (const { owner, timer, badTiles, noSite, plan } of saved.memory) {
+      this.memory.set(owner, { timer, badTiles: new Map(badTiles), noSite: new Map(noSite), plan });
+    }
+  }
+
+  toSave(): AiSave {
+    // Abgelaufene Sperren weglassen, sie haben keine Wirkung mehr
+    const active = <K>(m: Map<K, number>) => [...m].filter(([, until]) => until > this.world.time);
+    return {
+      rng: this.rng.getState(),
+      memory: [...this.memory].map(([owner, m]) => ({
+        owner,
+        timer: m.timer,
+        badTiles: active(m.badTiles),
+        noSite: active(m.noSite),
+        plan: m.plan,
+      })),
+    };
   }
 
   /** Wird von der Spielschleife mit der vergangenen Spielzeit aufgerufen. */

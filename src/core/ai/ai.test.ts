@@ -73,6 +73,27 @@ describe("KI-Gegner", () => {
     expect([...world.buildings.values()].filter((b) => b.owner === 0).length).toBe(1);
   });
 
+  it("ein geladenes Spiel mit KI läuft exakt wie das Original weiter", () => {
+    const world = createMatch({ size: 96, seed: 3, opponents: 2, level: "hard" });
+    const ai = new AiController(world);
+    play(world, ai, 12 * 60);
+    const { world: loaded, file } = readSave(writeSave(world, undefined, ai.toSave()));
+    const loadedAi = new AiController(loaded, file.ai);
+    play(world, ai, 8 * 60);
+    play(loaded, loadedAi, 8 * 60);
+    expect(JSON.stringify(loaded.toSave())).toBe(JSON.stringify(world.toSave()));
+    expect(loadedAi.toSave()).toEqual(ai.toSave());
+  }, 60_000);
+
+  it("Laden setzt die Zeit bis zum Stillstand nicht zurück", () => {
+    const world = createMatch({ size: 96, seed: 3, opponents: 1, level: "normal" });
+    play(world, new AiController(world), 1);
+    for (let i = 0; i < 20 * 60 * 5; i++) world.tick(); // 5 Minuten ohne KI: kein Gebiet ändert sich
+    const { world: loaded } = readSave(writeSave(world));
+    for (let i = 0; i < 20; i++) loaded.tick();
+    expect(loaded.stalemateFor).toBe(world.stalemateFor + 1000);
+  });
+
   it("ein Stillstand beendet das Spiel nur, wenn kaum noch Land frei ist", () => {
     const world = createMatch({ size: 96, seed: 3, opponents: 1, level: "normal" });
     // Lange nichts tun: viel Land frei, also kein Sieger

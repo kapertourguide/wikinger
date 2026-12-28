@@ -154,8 +154,8 @@ Button **„Menü“** (oder Taste `M`) öffnet die Spielstände; das Spiel ist 
 - **Datei laden …:** importiert eine exportierte Datei (auch von einem anderen Gerät).
 - **Automatisch:** alle 2 Minuten und beim Schließen oder Wechseln der Seite als „Letztes Spiel“. „Neue Partie“ speichert vorher automatisch.
 
-Gespeichert wird die komplette Spielwelt samt Kamera-Ansicht und Gebäude-Einstellungen. Ein geladenes Spiel läuft exakt so weiter wie das Original
-(Test in `src/core/save.test.ts`). Das Format hat eine Versionsnummer (`SAVE_VERSION` in `src/core/save.ts`), damit ältere Spielstände später umgewandelt werden können.
+Gespeichert wird die komplette Spielwelt samt Kamera-Ansicht, Gebäude-Einstellungen und dem Gedächtnis der KI-Gegner. Ein geladenes Spiel läuft exakt so weiter wie das Original
+(Tests in `src/core/save.test.ts` und `src/core/ai/ai.test.ts`). Das Format hat eine Versionsnummer (`SAVE_VERSION` in `src/core/save.ts`), damit ältere Spielstände später umgewandelt werden können.
 Die Spielstände liegen im Browser je Adresse getrennt: `localhost` und die Netzwerk-Adresse fürs Handy haben eigene Listen.
 
 ## Steuerung
@@ -260,7 +260,7 @@ Platzhalter-Grafik, bis die eigenen Sprites aus Blender da sind:
 
 ## Veröffentlichen (GitHub Pages)
 
-Bei jedem `git push` auf `master` baut GitHub das Spiel und stellt es online (`.github/workflows/deploy.yml`).
+Bei jedem `git push` auf `master` testet und baut GitHub das Spiel und stellt es online (`.github/workflows/deploy.yml`).
 
 Einmalig einrichten:
 1. Auf github.com ein neues, **öffentliches** Repository anlegen (z. B. `wikinger-siedler`), ohne README.

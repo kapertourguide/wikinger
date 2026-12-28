@@ -404,6 +404,11 @@ export class World {
     return this.landTotal ? this.players[owner].land / this.landTotal : 0;
   }
 
+  /** Prüfsumme der Gebietsgrößen: ändert sie sich, hat sich an einem Gebiet etwas getan. */
+  private landSum(): number {
+    return this.players.reduce((n, p) => n * 31 + p.land, 7);
+  }
+
   private checkWinner(): void {
     if (this.winner !== null) return;
     for (const p of this.players) {
@@ -414,7 +419,7 @@ export class World {
       }
     }
     // Stillstand: Hat sich lange an keinem Gebiet etwas geändert, gewinnt das größte Reich
-    const sum = this.players.reduce((n, p) => n * 31 + p.land, 7);
+    const sum = this.landSum();
     if (sum !== this.landSignature) {
       this.landSignature = sum;
       this.landChangedAt = this.time;
@@ -554,6 +559,8 @@ export class World {
       const o = world.territory[i];
       if (o >= 0 && world.map.terrain[i] !== Terrain.Water) world.players[o].land++;
     }
+    // Sonst sähe der erste Vergleich nach dem Laden wie eine Änderung aus, und der Stillstand zählte wieder von vorn
+    world.landSignature = world.landSum();
     for (const p of world.players) {
       if (!world.buildings.has(p.hqId)) throw new Error(`Spielstand beschädigt: Langhaus von ${p.name} fehlt`);
     }
