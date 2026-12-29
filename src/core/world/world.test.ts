@@ -3,7 +3,8 @@ import { GameMap } from "../GameMap";
 import { generateMap } from "../mapgen";
 import { BuildSize, MapObject, Resource, Terrain } from "../types";
 import { MATERIAL_TYPES, TERRITORY, type BuildingType } from "./defs";
-import { World } from "./World";
+import { walkPath } from "./walking";
+import { World, type Pos } from "./World";
 
 /** Flache Wiese mit einem Wäldchen rechts oben. */
 function testMap(): GameMap {
@@ -180,7 +181,7 @@ describe("Meilenstein Phase 2", () => {
 
   it("zu Fuß geht es auf den Kanten zwischen Bäumen auch mitten in den Wald", () => {
     const world = new World(testMap()); // Wäldchen x 26–31, y 4–9, alle Felder mit Baum
-    const walk = (world as unknown as { walkPath(a: { x: number; y: number }, b: { x: number; y: number }): { x: number; y: number }[] }).walkPath.bind(world);
+    const walk = (a: Pos, b: Pos) => walkPath(world, a, b);
     const goal = { x: 29.5, y: 7.95 }; // Arbeitsplatz am Baum (29,7), tief im Wald
     const path = walk({ x: 20.5, y: 6.5 }, goal);
     expect(path.length).toBeGreaterThan(3);

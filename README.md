@@ -67,7 +67,7 @@ Tipps:
 | Eisenschmelze | mittel | 2 Bretter, 2 Steine | Eisenerz + Kohle → Eisen |
 | Werkzeugmacher | mittel | 2 Bretter, 2 Steine | Eisen + Brett → Werkzeug (wählt selbst, welches) |
 
-**Bauplätze:** Die Größe hängt vom Feld selbst und von seiner Umgebung ab (`siteSize` in `World.ts`):
+**Bauplätze:** Die Größe hängt vom Feld selbst und von seiner Umgebung ab (`siteSize` in `placement.ts`):
 
 | Größe | Neigung des Felds höchstens | Umgebung | Planierer |
 | --- | --- | --- | --- |
@@ -195,7 +195,7 @@ Im Infofeld erscheint dann ein blauer Bereich „Debug“:
 Außerdem: Der Arbeitsradius des ausgewählten Gebäudes wird blau auf der Karte eingefärbt, die Geschwindigkeit geht bis 16×,
 und die obere Statuszeile zeigt Siedler, Waren und Simulationsschritte pro Bild.
 
-Die Einstellungen gehören zum Gebäude (`Building.settings` in `World.ts`) und wirken direkt auf die Simulation.
+Die Einstellungen gehören zum Gebäude (`Building.settings` in `model.ts`) und wirken direkt auf die Simulation.
 „Produktion anhalten“ gibt es auch ohne Debugmodus als normale Spielfunktion.
 Die Bau-Gründe kommen aus denselben Prüffunktionen wie das Spiel (`canPlaceFlag`, `canPlaceBuilding`), können also nicht abweichen.
 
@@ -206,7 +206,7 @@ Die Karte wird über einen Seed erzeugt, der in der Adresse steht (`?seed=12345`
 ```
 src/
   core/          Simulationskern ohne Grafik: Karte, Generator, Isometrie, Bauplätze
-  core/world/    Spielwelt: Flaggen, Straßen, Gebäude, Siedler, Waren (World.ts), Spielwerte (defs.ts)
+  core/world/    Spielwelt, Spielwerte in defs.ts (Aufteilung siehe unten)
   render/        PixiJS-Darstellung: Gelände-Chunks, Straßen, Gebäude, Figuren, Kamera
   game/          GameController: Eingaben → Spielaktionen, Infofeld
   input/         Maus, Touch und Tastatur
@@ -223,6 +223,24 @@ Wichtige Regeln:
 - Die Simulation läuft in festen Schritten von 50 ms (`World.tick()`); die Darstellung interpoliert dazwischen.
 - Alle Spielwerte (Laufgeschwindigkeit, Bauzeiten, Kosten, Startlager) stehen in `src/core/world/defs.ts`.
 
+Die Spielwelt (`src/core/world/`):
+
+| Datei | Inhalt |
+|---|---|
+| `World.ts` | Zustand der Welt, Bauen und Abreißen, Waren und Siedler anlegen, `tick()`. Einziger Zugang von außen. |
+| `model.ts` | Datentypen: Flagge, Abschnitt, Gebäude, Ware, Siedler, Reich, Spielstand |
+| `defs.ts` | alle Spielwerte |
+| `placement.ts` | Bauregeln für Flaggen, Straßen und Gebäude, samt Begründungen |
+| `territory.ts` | Gebiet, Außenposten, Sieg |
+| `economy.ts` | Bedarf und Waren zuordnen, Träger und Arbeiter anstellen |
+| `production.ts` | Werkzeugwahl, Rohstoffe der Minen |
+| `settlers.ts` | Siedler bewegen, dann je nach Beruf: `carriers.ts`, `leveling.ts` (Planierer), `workers.ts` (Bauarbeiter, Betriebe) |
+| `outdoor.ts`, `walking.ts` | Arbeit draußen, Wege zu Fuß |
+| `routes.ts`, `pathfinding.ts` | Wege im Straßennetz, Wegsuche für neue Straßen |
+| `worldSave.ts` | Welt sichern und wiederherstellen, auch aus alten Spielständen |
+
+Die Module bekommen die Welt als ersten Wert. Was in `World.ts` mit `@internal` markiert ist, dürfen nur sie benutzen.
+
 ## Wie die Logistik funktioniert
 
 - Jeder **Straßenabschnitt** verbindet zwei Flaggen und hat genau einen Träger.
@@ -231,7 +249,7 @@ Wichtige Regeln:
 - Träger nehmen zuerst Waren an ihrem Standort, dann Waren für Betriebe vor Waren fürs Lager, dann nach Vorrang (Baustoffe zuerst).
 - Ist die Zielflagge voll, **tauscht** der Träger seine Ware gegen eine, die in die Gegenrichtung will. Das verhindert Verklemmen.
 - **Arbeiter zu Fuß:** Wer zur Arbeit nach draußen geht (Holzfäller, Förster, Steinmetz, Fischer, Jäger, Bauer), verlässt das Haus über die Flagge
-  und läuft von dort um Gebäude, Bäume, Felsen und Wasser herum zum Ziel (`walkPath` in `World.ts`); zurück geht es ebenso über die Flagge ins Haus.
+  und läuft von dort um Gebäude, Bäume, Felsen und Wasser herum zum Ziel (`walkPath` in `walking.ts`); zurück geht es ebenso über die Flagge ins Haus.
   Wegpunkte sind freie Feldmitten und Feldecken: Bäume und Felsen stehen in der Feldmitte, auf den Kanten dazwischen ist Platz,
   so geht es auch durch dichten Wald. Kanten und Ecken an Gebäuden sind gesperrt.
 - Alle 0,5 Sekunden verteilt die **Wirtschaft** Arbeit: Träger und Arbeiter anstellen, Bedarf von Baustellen und Sägewerk erst aus freien Waren, dann aus dem Langhaus decken. Was niemand braucht, geht ins Langhaus.
