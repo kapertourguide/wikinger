@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_goldmine": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 190,
+    "y": 333,
+    "w": 160,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 512
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7812
+   },
+   "opaque": {
+    "x": 194,
+    "y": 337,
+    "w": 151,
+    "h": 115
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_goldmine.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 160,
+   "h": 124
+  },
+  "scale": "4"
+ }
+}

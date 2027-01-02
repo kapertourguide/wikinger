@@ -71,8 +71,8 @@ export function findMineTile(world: World, b: Building): number | null {
   return best;
 }
 
-/** Rohstoff-Einheiten, die eine Mine im Umkreis noch abbauen kann. */
-export function mineReserve(world: World, b: Building): number {
+/** Rohstoff-Einheiten, die eine Mine im Umkreis noch abbauen kann (auch für einen geplanten Platz). */
+export function mineReserve(world: World, b: Pick<Building, "type" | "x" | "y" | "owner">): number {
   const mine = BUILDINGS[b.type].mine;
   if (!mine) return 0;
   let sum = 0;

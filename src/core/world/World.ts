@@ -817,8 +817,8 @@ export class World {
     return findMineTile(this, b);
   }
 
-  /** Rohstoff-Einheiten, die eine Mine im Umkreis noch abbauen kann. */
-  mineReserve(b: Building): number {
+  /** Rohstoff-Einheiten, die eine Mine im Umkreis noch abbauen kann (auch für einen geplanten Platz). */
+  mineReserve(b: Pick<Building, "type" | "x" | "y" | "owner">): number {
     return mineReserve(this, b);
   }
 

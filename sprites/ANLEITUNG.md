@@ -252,7 +252,7 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
 ### 2026-12-07 – Minen als Loch im Boden
 - Neu in iso.py: `s.hole([(x, y), …])` legt eine Öffnung im Boden an (konvexes Vieleck bei z = 0). Geometrie unter z = 0 ist nur innerhalb dieser Öffnung sichtbar. Der Boden ringsum wirft Schatten hinein (nur Schatten, kein Bild), und mit der Tiefe wird es dunkler (Faktor 5 je Einheit, mindestens 12 %).
 - `models/_mine.py` enthält die gemeinsamen Teile: Schacht (Bretterverschalung, unten dunkle Sohle), Balkenkranz, Eckpflöcke, flacher Aushub, Seilwinde mit Eimer im Schacht, Schienen und Lore.
-- Kohle- und Eisenmine sind derselbe Schacht, nur mit anderer Ladung (Kohle oder Erz). Die Baustelle hat 4 Stufen: ausgehobene Erdgrube mit Pflöcken → halb verschalt mit Balkenkranz → Windenpfosten → Winde und Schienen.
+- Alle Minen sind derselbe Schacht, nur mit anderer Ladung (Kohle, Erz, heller Granit, dunkles Gestein mit Goldbrocken über `nuggets=GOLD`). Die Baustelle hat 4 Stufen: ausgehobene Erdgrube mit Pflöcken → halb verschalt mit Balkenkranz → Windenpfosten → Winde und Schienen.
 
 ### 2026-12-07 – Innenberufe und Schweine
 - **Innenberufe** (`settler_guard|sawyer|wellkeeper|miller|baker|pigbreeder|butcher|miner|smelter|toolsmith`): nur `walk` (8 Bilder × 6 Richtungen), Kittel in Berufsfarbe. `figure()` kann jetzt zusätzlich `apron=` (Schürze) und `carry_item="sack"|"bucket"`, neue Hüte (helmet, baker, cap_white, cap_blue, hood_dark, hood_brown, hat_brown) und neue Werkzeuge über der Schulter (spear, saw, cleaver, staff).

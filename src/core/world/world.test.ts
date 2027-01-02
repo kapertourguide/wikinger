@@ -801,6 +801,39 @@ describe("Metall-Kette und Werkzeug", () => {
     expect(world.mineReserve(mine)).toBe(0);
   });
 
+  it("Granitmine liefert Steine, Goldmine Golderz, beide nur mit Nahrung", () => {
+    const { map, world, hq, connect } = metalWorld();
+    for (let i = 0; i < map.resources.length; i++) {
+      if (map.resources[i] === Resource.Coal) map.resources[i] = Resource.Granite;
+      else if (map.resources[i] === Resource.Iron) map.resources[i] = Resource.Gold;
+    }
+    hq.stock.stone = 0;
+    expect(world.mineReserve({ type: "goldmine", x: 30, y: 7, owner: 0 })).toBe(0);
+    const granite = world.placeBuilding("granitemine", 30, 8)!;
+    const gold = world.placeBuilding("goldmine", 38, 8)!;
+    for (const b of [granite, gold]) {
+      connect(b);
+      world.debugFinish(b);
+    }
+    // Lange Straße mit Flaggen teilen, sonst bringt der einzige Träger nur Steine (die gehen vor Golderz)
+    for (const seg of [...world.segments.values()]) for (let k = 4; k < seg.path.length - 2; k += 4) world.placeFlag(seg.path[k].x, seg.path[k].y);
+    const before = { granite: world.mineReserve(granite), gold: world.mineReserve(gold) };
+    run(world, 8 * 60);
+    expect(world.produced.stone).toBeGreaterThan(5);
+    // Jede Einheit Granit gibt 2 Steine, jede Einheit Gold 1 Golderz (eine Einheit kann gerade in Arbeit sein)
+    expect(Math.abs((before.granite - world.mineReserve(granite)) * 2 - world.produced.stone)).toBeLessThanOrEqual(2);
+    expect(world.produced.goldore).toBeGreaterThan(2);
+    expect(hq.stock.goldore).toBeGreaterThan(0);
+
+    // Ohne Nahrung steht der Betrieb
+    hq.stock.fish = 0;
+    run(world, 10 * 60);
+    const { stone, goldore } = world.produced;
+    run(world, 2 * 60);
+    expect(world.produced.stone).toBe(stone);
+    expect(world.produced.goldore).toBe(goldore);
+  });
+
   it("der Werkzeugmacher pausiert, wenn von jedem Werkzeug genug da ist", () => {
     const { world, hq } = metalWorld();
     for (const t of ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"] as const) hq.stock[t] = 3;

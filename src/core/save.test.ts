@@ -120,7 +120,7 @@ describe("Speichern und Laden", () => {
   it("ergänzt in älteren Spielständen die Waren der Metall-Kette", () => {
     const original = busyWorld();
     const data = JSON.parse(writeSave(original));
-    const metal = ["coal", "ironore", "iron"];
+    const metal = ["coal", "ironore", "iron", "goldore"];
     const strip = (rec: Record<string, unknown>) => metal.forEach((t) => delete rec[t]);
     for (const b of data.world.buildings) {
       strip(b.stock);
@@ -137,6 +137,8 @@ describe("Speichern und Laden", () => {
     expect(world.produced.coal).toBe(0);
     expect(world.player(0).wanted.ironore).toBe(true);
     expect(world.transportOrder).toContain("iron");
+    expect(world.transportOrder).toContain("goldore");
+    expect(world.hq.stock.goldore).toBe(0);
     run(world, 30);
     expect(world.hq.stock.coal).toBe(0);
   });

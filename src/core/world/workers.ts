@@ -186,8 +186,9 @@ export function updateWorker(world: World, s: Settler, dt: number): void {
       if (s.timer > 0) return;
       const out = def.recipe!.out === "tool" ? b.making! : def.recipe!.out;
       b.making = undefined;
-      b.output.push(out);
-      world.players[b.owner].produced[out]++;
+      const count = def.recipe!.count ?? 1;
+      for (let i = 0; i < count; i++) b.output.push(out);
+      world.players[b.owner].produced[out] += count;
       s.state = "home";
       s.timer = 300;
       return;

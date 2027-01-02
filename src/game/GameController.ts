@@ -35,6 +35,8 @@ const BUILD_CATEGORY: Partial<Record<BuildingType, string>> = {
   slaughterhouse: "Nahrung",
   coalmine: "Metall",
   ironmine: "Metall",
+  granitemine: "Baustoffe",
+  goldmine: "Metall",
   smelter: "Metall",
   toolsmith: "Metall",
   outpost: "Land",
@@ -610,6 +612,8 @@ export class GameController {
     for (const type of PLAYER_BUILDINGS) {
       if (!w.canPlaceBuilding(type, t.x, t.y)) continue;
       const def = BUILDINGS[type];
+      // Minen nur anbieten, wo ihr Rohstoff in Reichweite liegt
+      if (def.mine && w.mineReserve({ type, x: t.x, y: t.y, owner: 0 }) === 0) continue;
       const cost = Object.entries(def.cost)
         .map(([k, n]) => `${n} ${STOCK_NAMES[k as StockType]}`)
         .join(", ");

@@ -96,6 +96,21 @@ def stone_heap(s, x, y, n=6, r=0.05, seed=1, mat=None):
                mat or STONE, seg=6, rings=4, jitter=0.18, seed=seed + i, smooth=False)
 
 
+def ore_heap(s, x, y, n, r, seed, mat, nuggets=None):
+    """Haufen Brocken, mit nuggets dazwischen kleinere Stücke aus einem zweiten Material (z. B. Gold)."""
+    import random
+    stone_heap(s, x, y, n=n, r=r, seed=seed, mat=mat)
+    if not nuggets:
+        return
+    rnd = random.Random(seed + 50)
+    for i in range(n):
+        a = 2 * math.pi * i / n + rnd.uniform(-0.3, 0.3)
+        d = r * rnd.uniform(0.5, 1.7)
+        rr = r * rnd.uniform(0.38, 0.55)
+        s.blob(x + math.cos(a) * d, y + math.sin(a) * d, r * (1.25 - 0.45 * d / r), rr, rr * 0.9, rr * 0.75, nuggets,
+               seg=6, rings=3, jitter=0.2, seed=seed + i, smooth=False)
+
+
 def block(s, x, y, sx=0.1, sy=0.08, sz=0.07, rot=0, mat=None):
     s.box(x, y, 0, sx, sy, sz, mat or ROCK, rot=rot)
 

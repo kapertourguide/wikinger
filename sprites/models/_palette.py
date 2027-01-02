@@ -28,6 +28,7 @@ WATER = Mat("#3f7fb0", "plain", var=0.08)
 SAIL = Mat("#e0d6bc", "plain", var=0.06)
 COAL = Mat("#2f2d2c", "plain", var=0.25)
 ORE = Mat("#8a5646", "plain", var=0.25)
+GOLD = Mat("#e0a82c", "plain", var=0.18, emit=0.12)  # Goldadern
 EMBER = Mat("#ff8a30", "plain", var=0.2, emit=1.2)
 BREAD = Mat("#c0843c", "plain", var=0.1)
 NET = Mat("#d6cba8", "net")

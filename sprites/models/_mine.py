@@ -1,6 +1,6 @@
 """Gemeinsame Teile der Minen: Schacht als Loch im Boden, Holzrahmen, Seilwinde, Lore."""
 from _palette import BEAM, IRON, PLANKS, ROCK_DARK, SOIL, WINDOW, DIRT, BARK
-from _parts import stone_heap
+from _parts import ore_heap, stone_heap
 
 SX, SY = -0.04, 0.06  # Schachtmitte
 HALF = 0.2           # halbe Kantenlänge der Öffnung
@@ -70,18 +70,22 @@ def rails(s, x1=0.55):
             s.box(x, SY, 0, 0.035, 0.15, 0.012, BEAM)
 
 
-def cart(s, load):
+def cart(s, load, nuggets=None):
     with s.at(0.4, SY, 0.02):
         s.box(0, 0, 0.03, 0.14, 0.1, 0.07, PLANKS)
         s.blob(0, 0, 0.1, 0.06, 0.045, 0.03, load, seg=7, rings=4)
+        if nuggets:
+            for i, (x, y) in enumerate([(-0.03, -0.02), (0.02, 0.015), (0.03, -0.025), (-0.01, 0.02)]):
+                s.blob(x, y, 0.125, 0.02, 0.018, 0.014, nuggets, seg=6, rings=3, jitter=0.2, seed=i, smooth=False)
 
 
-def finished(s, load):
+def finished(s, load, nuggets=None):
+    """Fertige Mine. nuggets = zweites Material zwischen den Brocken (Goldadern)."""
     spoil(s)
     shaft(s, depth=0.5)
     rim(s)
     windlass_posts(s)
     windlass(s)
     rails(s)
-    cart(s, load)
-    stone_heap(s, 0.3, -0.28, n=8, r=0.07, seed=5, mat=load)
+    cart(s, load, nuggets)
+    ore_heap(s, 0.3, -0.28, n=8, r=0.07, seed=5, mat=load, nuggets=nuggets)

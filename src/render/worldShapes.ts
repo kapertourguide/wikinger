@@ -1,6 +1,6 @@
 import type { GameMap } from "../core/GameMap";
 import { vertexToWorld, type Point } from "../core/iso";
-import { BuildSize } from "../core/types";
+import { BuildSize, Resource } from "../core/types";
 import { BUILDINGS, type BuildingType, type Job, type WareType } from "../core/world/defs";
 import type { Building, Flag, Segment, Settler, World } from "../core/world/World";
 import { animFrame, spriteInfo, type WorkFx } from "./spriteInfo";
@@ -56,6 +56,7 @@ export const WARE_COLORS: Record<WareType, number> = {
   coal: 0x2a2a2a,
   ironore: 0x8a5a4a,
   iron: 0x6a7a8c,
+  goldore: 0xd8a830,
   // Werkzeuge: Metallgrau mit leichtem Farbstich, damit man sie von Eisen unterscheidet
   axe: 0xb8c0c8,
   saw: 0xb8c0c8,
@@ -118,6 +119,8 @@ const HOUSES: Record<BuildingType, HouseStyle> = {
   slaughterhouse: { w: 21, wall: 14, roof: 14, walls: 0xb09a80, roofColor: 0x8a2a2a },
   coalmine: { w: 14, wall: 7, roof: 10, walls: 0x5a5048, roofColor: 0x2a2a2a },
   ironmine: { w: 14, wall: 7, roof: 10, walls: 0x5a5048, roofColor: 0x8a5a4a },
+  granitemine: { w: 14, wall: 7, roof: 10, walls: 0x5a5048, roofColor: 0xa29c92 },
+  goldmine: { w: 14, wall: 7, roof: 10, walls: 0x5a5048, roofColor: 0xd8a830 },
   smelter: { w: 19, wall: 15, roof: 13, walls: 0x8a8078, roofColor: 0x9a4a20 },
   toolsmith: { w: 19, wall: 14, roof: 14, walls: 0xa89070, roofColor: 0x5a6a7a },
 };
@@ -539,6 +542,31 @@ export function settlerShape(world: World, s: Settler, alpha: number): Drawable 
   return { depth: x + y + 0.02, cmds };
 }
 
+/** Farbe eines Minenplatzes nach dem Rohstoff, von dem dort am meisten liegt. */
+const ORE_COLORS: Record<Resource, number> = {
+  [Resource.None]: 0x6e675e,
+  [Resource.Coal]: 0x3a3836,
+  [Resource.Iron]: 0xb0583a,
+  [Resource.Gold]: 0xf0c030,
+  [Resource.Granite]: 0xc4c0b8,
+};
+
+/** Rohstoff, von dem eine Mine auf diesem Platz am meisten erreicht. */
+function mainResource(world: World, x: number, y: number): Resource {
+  let best = Resource.None;
+  let most = 0;
+  for (const def of Object.entries(BUILDINGS) as [BuildingType, (typeof BUILDINGS)[BuildingType]][]) {
+    const mine = def[1].mine;
+    if (!mine) continue;
+    const n = world.mineReserve({ type: def[0], x, y, owner: world.ownerAt(x, y) });
+    if (n > most) {
+      most = n;
+      best = mine.resource;
+    }
+  }
+  return best;
+}
+
 /** Markierungen für mögliche Bauplätze, wie das Häuschen-Raster im Original. */
 export function buildSpotShape(world: World, x: number, y: number, size: BuildSize): DrawCmd[] {
   const p = groundPoint(world.map, x + 0.5, y + 0.5);
@@ -550,10 +578,10 @@ export function buildSpotShape(world: World, x: number, y: number, size: BuildSi
     case BuildSize.Small:
       return [{ t: "poly", pts: [p.x - 3.5, p.y, p.x, p.y + 1.75, p.x + 3.5, p.y, p.x, p.y - 1.75], fill: 0xd9cf9a, alpha: 0.9 }, { t: "poly", pts: [p.x - 3, p.y - 1, p.x, p.y - 5, p.x + 3, p.y - 1], fill: 0xd9cf9a, alpha: 0.9 }];
     case BuildSize.Mine:
-      // Stolleneingang: graues Dreieck mit dunkler Öffnung
+      // Stolleneingang: Dreieck in der Farbe des Rohstoffs mit dunkler Öffnung
       return [
-        { t: "poly", pts: [p.x - 6, p.y + 1, p.x, p.y - 8, p.x + 6, p.y + 1], fill: 0x9a948a, alpha: 0.95 },
-        { t: "poly", pts: [p.x - 2.5, p.y + 1, p.x, p.y - 3, p.x + 2.5, p.y + 1], fill: 0x1e1a16, alpha: 0.95 },
+        { t: "poly", pts: [p.x - 6, p.y + 1, p.x, p.y - 8, p.x + 6, p.y + 1], fill: ORE_COLORS[mainResource(world, x, y)], alpha: 0.95 },
+        { t: "poly", pts: [p.x - 2.5, p.y + 1, p.x, p.y - 3, p.x + 2.5, p.y + 1], fill: 0x141210, alpha: 0.95 },
       ];
     case BuildSize.Flag:
       return [{ t: "line", pts: [p.x, p.y, p.x, p.y - 7], width: 1.2, color: 0xffffff, alpha: 0.7 }];

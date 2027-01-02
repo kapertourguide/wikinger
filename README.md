@@ -64,6 +64,8 @@ Tipps:
 | Schlachter | mittel | 2 Bretter, 2 Steine | Schwein → Fleisch |
 | Kohlemine | Mine (Berg) | 4 Bretter | 1 Nahrung (Fisch, Fleisch oder Brot) → Kohle, aus dem Berg im Umkreis von 2 Feldern |
 | Eisenmine | Mine (Berg) | 4 Bretter | 1 Nahrung → Eisenerz, aus dem Berg im Umkreis von 2 Feldern |
+| Granitmine | Mine (Berg) | 4 Bretter | 1 Nahrung → 2 Steine, aus dem Berg im Umkreis von 2 Feldern |
+| Goldmine | Mine (Berg) | 4 Bretter, 2 Steine | 1 Nahrung → Golderz, aus dem Berg im Umkreis von 2 Feldern (Golderz wird bisher nur gelagert) |
 | Eisenschmelze | mittel | 2 Bretter, 2 Steine | Eisenerz + Kohle → Eisen |
 | Werkzeugmacher | mittel | 2 Bretter, 2 Steine | Eisen + Brett → Werkzeug (wählt selbst, welches) |
 
@@ -74,7 +76,7 @@ Tipps:
 | groß | 2 | alle 8 Nachbarfelder frei (außer der eigenen Flagge vorne rechts), kein Nachbarfeld steiler als 3, auf den 3 Feldern dahinter keine Straße oder Flagge | ja, wenn nicht eben |
 | mittel | 3 | die 3 Felder dahinter (im Bild oben links, oben, oben rechts) frei | ja, wenn nicht eben |
 | klein | 4 | – | nein |
-| Mine | 2 | nur auf Berg (grauer Stolleneingang auf der Karte) | nein |
+| Mine | 2 | nur auf Berg (Stolleneingang auf der Karte, Farbe je Rohstoff) | nein |
 
 „Frei“ heißt: kein Wasser, Sumpf, Baum, Felsen, Setzling, Feld, Gebäude oder Platz eines großen Gebäudes.
 **Große Gebäude belegen zusätzlich die 3 Felder dahinter**: Dort sind keine Gebäude, Flaggen, Straßen, Felder oder Setzlinge möglich.
@@ -90,8 +92,9 @@ Erst wenn er fertig ist, kommt der Bauarbeiter aus dem Lager; Baumaterial wird s
 Jeder Arbeiter braucht sein Werkzeug aus einem Lager (Axt, Schaufel, Spitzhacke, Säge, Hammer, Angel, Bogen, Sense, Nudelholz, Beil).
 
 **Metall-Kette und Werkzeug:** Kohlemine und Eisenmine → Eisenschmelze → Werkzeugmacher.
-- Jedes Bergfeld mit Kohle oder Eisen hat 8 Einheiten (`resourcePerTile`). Ist es leer, verschwindet der Rohstoff; gibt es im Umkreis nichts mehr, steht im Infofeld „erschöpft“.
-  Tippst du ein Bergfeld an, siehst du, wie viel Kohle und Eisen eine Mine dort im Umkreis abbauen könnte.
+- Jedes Bergfeld mit Kohle, Eisen, Granit oder Gold hat 8 Einheiten (`resourcePerTile`). Ist es leer, verschwindet der Rohstoff; gibt es im Umkreis nichts mehr, steht im Infofeld „erschöpft“.
+  Tippst du ein Bergfeld an, siehst du, was eine Mine dort im Umkreis abbauen könnte; im Baumenü stehen nur Minen, die dort etwas finden.
+  „Bauplätze“ färbt Minenplätze nach dem häufigsten Rohstoff: dunkel = Kohle, rotbraun = Eisen, hell = Granit, gelb = Gold.
 - Minen halten 2 Nahrung vorrätig und brauchen pro Arbeitsgang 1 davon.
 - Der Werkzeugmacher baut zuerst ein Werkzeug, auf das ein Gebäude oder eine Baustelle gerade wartet,
   sonst das seltenste unter dem Ziel von 3 je Werkzeug (`TOOL_TARGET`). Liegen von jedem 3, pausiert er.
@@ -125,7 +128,8 @@ Nahrung brauchen Außenposten und Minen.
 - **KI** (`src/core/ai/AiPlayer.ts`): Sie nutzt dieselben Befehle wie du (Gebäude setzen, Straßen bauen, Flaggen setzen), mit denselben Startwaren
   und Regeln. Sie schummelt nicht. Ablauf: Holz, Steine, Bretter → Nahrung → Außenposten (nur so viele, wie die Nahrung trägt) →
   Metall-Kette, sobald Werkzeug fehlt → Brot- und Fleischkette → Lagerhaus, wenn das Reich groß wird. Fehlt im Gebiet ein Rohstoff
-  (Kohle, Eisen, Felsen, Bäume, Ufer), setzt sie Außenposten in diese Richtung. Lange Straßen teilt sie mit Flaggen.
+  (Kohle, Eisen, Felsen, Bäume, Ufer), setzt sie Außenposten in diese Richtung. Reichen die Steinbrüche nicht,
+  baut sie eine Granitmine und hält sie an, sobald genug Steine da sind. Gold baut sie noch nicht ab. Lange Straßen teilt sie mit Flaggen.
 - **Stufen:** leicht (denkt alle 8 s, 1 Baustelle, teilt keine Straßen, baut vorsichtig), mittel (4 s, 2 Baustellen), schwer (2,5 s, 2 Baustellen,
   sucht gründlicher nach Bauplätzen und rechnet knapper mit Nahrung). In Probepartien gewinnt mittel deutlich gegen leicht und schwer knapp gegen mittel;
   der Startplatz macht oft mehr aus als die Stufe.

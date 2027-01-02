@@ -93,12 +93,12 @@ DIRECTIONS = {"1": [("", None)], "6": DIRS6, "8": DIRS8}
 SMALL = ["outpost", "woodcutter", "forester", "quarry", "fisher", "hunter", "well"]
 MEDIUM = ["storehouse", "sawmill", "mill", "bakery", "slaughterhouse", "smelter", "toolsmith"]
 LARGE = ["hq", "farm", "pigfarm"]
-MINES = ["coalmine", "ironmine"]
+MINES = ["coalmine", "ironmine", "granitemine", "goldmine"]
 WORKERS_OUTSIDE = ["builder", "leveler", "woodcutter", "forester", "stonemason", "fisher", "hunter", "farmer"]
 WORKERS_INSIDE = ["carrier", "guard", "sawyer", "wellkeeper", "miller", "baker", "pigbreeder", "butcher",
                   "miner", "smelter", "toolsmith"]
 WARES = ["log", "board", "stone", "fish", "meat", "grain", "flour", "water", "bread", "pig", "coal", "ironore",
-         "iron", "axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"]
+         "iron", "goldore", "axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"]
 TERRAIN = ["water", "sand", "meadow", "forest", "swamp", "mountain", "snow"]
 
 

@@ -14,7 +14,8 @@ export type MaterialType =
   | "pig"
   | "coal"
   | "ironore"
-  | "iron";
+  | "iron"
+  | "goldore";
 /** Werkzeuge: vom Werkzeugmacher hergestellt, ins Lager getragen und beim Anstellen eines Arbeiters verbraucht. */
 export type ToolType =
   | "axe"
@@ -45,6 +46,7 @@ export const MATERIAL_TYPES: MaterialType[] = [
   "coal",
   "ironore",
   "iron",
+  "goldore",
 ];
 export const TOOL_TYPES: ToolType[] = ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"];
 export const WARE_TYPES: WareType[] = [...MATERIAL_TYPES, ...TOOL_TYPES];
@@ -69,6 +71,7 @@ export const WARE_PRIORITY: Record<MaterialType, number> = {
   bread: 10,
   coal: 11,
   ironore: 12,
+  goldore: 13,
 };
 
 /** Nahrung für Außenposten, in dieser Reihenfolge bevorzugt, wenn gleich viel da ist. */
@@ -136,6 +139,7 @@ export const STOCK_TARGET: Record<MaterialType, number> = {
   coal: 10,
   ironore: 10,
   iron: 8,
+  goldore: 10,
 };
 
 /** Lagerziel je Werkzeug: Der Werkzeugmacher pausiert, wenn von jedem Werkzeug so viele da sind und keiner wartet. */
@@ -160,6 +164,7 @@ export const STOCK_NAMES: Record<StockType, string> = {
   coal: "Kohle",
   ironore: "Eisenerz",
   iron: "Eisen",
+  goldore: "Golderz",
   axe: "Äxte",
   saw: "Sägen",
   hammer: "Hämmer",
@@ -248,6 +253,8 @@ export interface Recipe {
   in: Partial<Record<WareType, number>>;
   /** "tool" = der Werkzeugmacher wählt selbst, welches Werkzeug gebraucht wird. */
   out: MaterialType | "tool";
+  /** Stück je Arbeitsgang (Standard: 1). */
+  count?: number;
   time: number;
 }
 
@@ -285,6 +292,8 @@ export type BuildingType =
   | "slaughterhouse"
   | "coalmine"
   | "ironmine"
+  | "granitemine"
+  | "goldmine"
   | "smelter"
   | "toolsmith";
 
@@ -465,6 +474,28 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
     inputs: {},
     info: "Nahrung → Eisenerz (nur am Berg mit Eisen)",
   },
+  granitemine: {
+    name: "Granitmine",
+    size: BuildSize.Mine,
+    cost: { board: 4 },
+    job: "miner",
+    recipe: { in: {}, out: "stone", count: 2, time: 9000 },
+    food: 2,
+    mine: { resource: Resource.Granite, radius: 2 },
+    inputs: {},
+    info: "Nahrung → 2 Steine (nur am Berg mit Granit)",
+  },
+  goldmine: {
+    name: "Goldmine",
+    size: BuildSize.Mine,
+    cost: { board: 4, stone: 2 },
+    job: "miner",
+    recipe: { in: {}, out: "goldore", time: 9000 },
+    food: 2,
+    mine: { resource: Resource.Gold, radius: 2 },
+    inputs: {},
+    info: "Nahrung → Golderz (nur am Berg mit Gold)",
+  },
   smelter: {
     name: "Eisenschmelze",
     size: BuildSize.Medium,
@@ -503,6 +534,8 @@ export const PLAYER_BUILDINGS: BuildingType[] = [
   "slaughterhouse",
   "coalmine",
   "ironmine",
+  "granitemine",
+  "goldmine",
   "smelter",
   "toolsmith",
 ];
@@ -521,6 +554,7 @@ export const START_STOCK: Record<StockType, number> = {
   coal: 0,
   ironore: 0,
   iron: 0,
+  goldore: 0,
   axe: 3,
   saw: 2,
   hammer: 4,

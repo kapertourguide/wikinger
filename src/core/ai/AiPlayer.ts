@@ -275,6 +275,8 @@ export class AiController {
     // Kaum noch Bretter: nur noch Holz-Betriebe, sonst verhungern alle Baustellen
     if (stock.board < 6) return out.filter(([t]) => t === "woodcutter" || t === "forester" || t === "sawmill");
     if (stock.stone < 8) want("quarry", 1 + Math.floor(size / 4), "Steine werden knapp");
+    // Reichen die Steinbrüche nicht: Steine aus dem Berg (kostet Nahrung, daher erst mit etwas Gebiet)
+    if (stock.stone < 8 && outposts >= 3) want("granitemine", 1, "Steine aus dem Berg");
 
     // Fehlt ein Rohstoff im eigenen Gebiet (Kohle, Eisen, Felsen, Bäume, Ufer), Land dorthin erschließen
     const lacking = this.lacking(owner, mine, stock);
@@ -342,8 +344,10 @@ export class AiController {
 
   private cleanUp(owner: number, mine: Building[], level: LevelSettings): void {
     const w = this.world;
-    const shovels = w.totalStock(owner).shovel;
+    const { shovel: shovels, stone } = w.totalStock(owner);
     for (const b of mine) {
+      // Granitmine nur laufen lassen, wenn Steine knapp sind: Sie isst sonst den Außenposten die Nahrung weg
+      if (b.type === "granitemine") b.settings.stopped = stone >= (b.settings.stopped ? 10 : 20);
       // Erschöpfte Minen abreißen (die Bretter sind verbaut, der Platz wird frei)
       if (b.done && BUILDINGS[b.type].mine && b.exhausted) w.removeBuilding(b.id);
       // Baustelle wartet aufs Planieren, aber es gibt keine Schaufel: aufgeben und auf ebenem Grund neu bauen
@@ -541,8 +545,9 @@ export class AiController {
         return free < 8 ? -Infinity : free * 2 - roadCost - fromHq * 0.2;
       }
       case "coalmine":
-      case "ironmine": {
-        const res = type === "coalmine" ? Resource.Coal : Resource.Iron;
+      case "ironmine":
+      case "granitemine": {
+        const res = BUILDINGS[type].mine!.resource;
         const veins = around(2, (i) => ownTile(i) && map.resources[i] === res);
         return veins < 1 ? -Infinity : veins * 5 - roadCost;
       }
