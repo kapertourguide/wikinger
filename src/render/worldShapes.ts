@@ -57,6 +57,11 @@ export const WARE_COLORS: Record<WareType, number> = {
   ironore: 0x8a5a4a,
   iron: 0x6a7a8c,
   goldore: 0xd8a830,
+  goldbar: 0xf0c030,
+  coin: 0xf0d060,
+  jewelry: 0xe8b8d0,
+  honey: 0xd99a2b,
+  mead: 0xc88a3a,
   // Werkzeuge: Metallgrau mit leichtem Farbstich, damit man sie von Eisen unterscheidet
   axe: 0xb8c0c8,
   saw: 0xb8c0c8,
@@ -68,6 +73,7 @@ export const WARE_COLORS: Record<WareType, number> = {
   scythe: 0xb8c0c8,
   cleaver: 0xb8c0c8,
   rollingpin: 0xb8c0c8,
+  tongs: 0xb8c0c8,
 };
 
 const JOB_COLORS: Record<Job, number> = {
@@ -90,6 +96,10 @@ const JOB_COLORS: Record<Job, number> = {
   miner: 0x4a4038,
   smelter: 0x9a4a20,
   toolsmith: 0x5a6a7a,
+  beekeeper: 0xd8b040,
+  brewer: 0x7a5a2a,
+  minter: 0x8a7a3a,
+  goldsmith: 0x7a3a6a,
 };
 
 interface HouseStyle {
@@ -123,6 +133,11 @@ const HOUSES: Record<BuildingType, HouseStyle> = {
   goldmine: { w: 14, wall: 7, roof: 10, walls: 0x5a5048, roofColor: 0xd8a830 },
   smelter: { w: 19, wall: 15, roof: 13, walls: 0x8a8078, roofColor: 0x9a4a20 },
   toolsmith: { w: 19, wall: 14, roof: 14, walls: 0xa89070, roofColor: 0x5a6a7a },
+  beekeeper: { w: 16, wall: 11, roof: 12, walls: 0x9c7a50, roofColor: 0xd8b040 },
+  brewery: { w: 21, wall: 14, roof: 15, walls: 0xa88a5e, roofColor: 0x8a6a2a },
+  goldsmelter: { w: 19, wall: 15, roof: 13, walls: 0x8a8078, roofColor: 0xd8a830 },
+  mint: { w: 20, wall: 15, roof: 14, walls: 0x9a948a, roofColor: 0x8a7a3a },
+  goldsmith: { w: 20, wall: 14, roof: 14, walls: 0xb09a80, roofColor: 0x7a3a6a },
 };
 
 function shade(color: number, f: number): number {

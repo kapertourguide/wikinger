@@ -36,7 +36,12 @@ const BUILD_CATEGORY: Partial<Record<BuildingType, string>> = {
   coalmine: "Metall",
   ironmine: "Metall",
   granitemine: "Baustoffe",
-  goldmine: "Metall",
+  goldmine: "Luxus",
+  beekeeper: "Luxus",
+  brewery: "Luxus",
+  goldsmelter: "Luxus",
+  mint: "Luxus",
+  goldsmith: "Luxus",
   smelter: "Metall",
   toolsmith: "Metall",
   outpost: "Land",
@@ -53,6 +58,7 @@ const GATHER_TEXT: Record<OutdoorKind, string> = {
   fisher: "angelt",
   hunter: "jagt",
   farmer: "arbeitet auf dem Feld",
+  beekeeper: "sammelt Honig",
 };
 
 const WORKER_TEXT: Partial<Record<SettlerState, string>> = {
@@ -443,6 +449,7 @@ export class GameController {
         rows.push(["Nahrung", `${food} / ${def.food ?? 0} (Fisch, Fleisch oder Brot)`]);
         rows.push([`${RESOURCE_NAMES[def.mine.resource]} im Berg`, `noch ${w.mineReserve(b)}`]);
       }
+      if (b.type === "beekeeper") rows.push(["Blüten im Umkreis", `${Math.round(w.honeyChance(b) * 100)} % Ertrag`]);
       for (const [type, n] of Object.entries(def.inputs)) {
         rows.push([STOCK_NAMES[type as StockType], `${b.stock[type as StockType]} / ${n}`]);
       }

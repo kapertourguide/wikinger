@@ -1,0 +1,57 @@
+{
+ "frames": {
+  "building_brewery": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 219,
+    "h": 189
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 169,
+    "y": 329,
+    "w": 219,
+    "h": 189
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 173,
+    "y": 333,
+    "w": 210,
+    "h": 180
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_brewery.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 219,
+   "h": 189
+  },
+  "scale": "4",
+  "smoke": [
+   [
+    4.5,
+    -31.2
+   ]
+  ],
+  "fx": [
+   {
+    "t": "glow",
+    "x": -16.6,
+    "y": 0.6
+   }
+  ]
+ }
+}

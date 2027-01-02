@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "building_beekeeper": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 198,
+    "h": 164
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 98,
+    "y": 247,
+    "w": 198,
+    "h": 164
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 448
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.7857
+   },
+   "opaque": {
+    "x": 102,
+    "y": 251,
+    "w": 190,
+    "h": 156
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_beekeeper.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 198,
+   "h": 164
+  },
+  "scale": "4"
+ }
+}

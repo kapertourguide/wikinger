@@ -285,3 +285,10 @@ Flächen sind zweiseitig, auf die Reihenfolge der Ecken muss ich nicht achten.
   - **Hochkant (≤ 700 px):** Reiche-Leiste oben, darunter das eingeklappte Lager. Die Werkzeugleiste geht unten über die ganze Breite, das Infofeld liegt als Blatt darüber (max. 46 dvh). Beim Straßenbau tritt die Hinweisleiste an die Stelle des Infofelds. Dialoge sind fast bildschirmfüllend, mit fester Fußleiste und dem Hauptknopf vorn.
   - **Quer (Höhe ≤ 500 px):** Infofeld links (320 px), Werkzeugleiste unten rechts, Lager oben rechts eingeklappt.
 - **Test:** `ui-test.html?v=portrait,landscape,desktop,small&s=0.6` zeigt das Spiel in festen Größen. Im Entwicklungsmodus steht `window.__game` bereit (controller, camera, getWorld).
+
+### 2027-01-02 – Met und Gold
+- Neue Gebäude `building_beekeeper|brewery|goldsmelter|mint|goldsmith`, Waren `ware_goldore|goldbar|coin|jewelry|honey|mead`, Figuren `settler_beekeeper|brewer|minter|goldsmith`.
+- Merkmale: Imker = drei Bienenkörbe · Brauerei = Kupferkessel und Fässer · Goldschmelze = runder Lehmofen · Prägerei = Steinhaus mit Münzschild · Goldschmied = rotes Tuchdach und Ringschild.
+- Neu in `_parts.py`: `ring()` (auch stehend, mit Lücke), `coins()` (Münzstapel), `ore_heap()` (Haufen mit Goldbrocken). Neues Werkzeug `smoker` (Rauchkännchen) in `_figure.py`.
+- Schilder am Giebel müssen vor den Dachüberstand (x ≈ Wand + 0,09), sonst verdeckt sie das Dach.
+- Zange: `ware_tongs`, Werkzeug `tongs` in `_figure.py`; der Schmelzer trägt sie statt der Schaufel.

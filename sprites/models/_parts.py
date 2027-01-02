@@ -81,6 +81,23 @@ def sack(s, x, y, r=0.045):
     s.blob(x, y, r * 0.9, r, r * 0.9, r * 1.0, SACK, seg=8, rings=5)
 
 
+def ring(s, x, y, z, r, thick, mat, seg=12, tilt=0, rot=0, gap=0.0):
+    """Ring aus kurzen Stücken; tilt = 90 stellt ihn auf. gap = offener Anteil (Armreif)."""
+    with s.at(x, y, z, rot=rot, tilt_x=tilt):
+        n = int(seg * (1 - gap))
+        for i in range(n):
+            a0, a1 = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
+            s.cylinder((math.cos(a0) * r, math.sin(a0) * r, 0), (math.cos(a1) * r, math.sin(a1) * r, 0), thick, mat, seg=6)
+
+
+def coins(s, x, y, n, r=0.03, h=0.012, mat=None, z=0.0):
+    """Münzstapel, leicht versetzt."""
+    from _palette import GOLD
+    for i in range(n):
+        dx, dy = ((i * 7) % 3 - 1) * 0.003, ((i * 5) % 3 - 1) * 0.003
+        s.cylinder((x + dx, y + dy, z + i * h), (x + dx, y + dy, z + (i + 0.82) * h), r, mat or GOLD, seg=10)
+
+
 def crate(s, x, y, size=0.08, rot=0):
     s.box(x, y, 0, size, size, size, PLANKS, rot=rot)
 

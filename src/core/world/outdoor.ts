@@ -82,7 +82,39 @@ export function findOutdoorTarget(world: World, b: Building, kind: OutdoorKind, 
         const t = m.getTerrain(x, y);
         return (t === Terrain.Meadow || t === Terrain.Forest) && world.buildingIdAt(x, y) < 0;
       });
+    case "beekeeper":
+      return random((x, y) => {
+        const t = m.getTerrain(x, y);
+        const i = world.idx(x, y);
+        return (t === Terrain.Meadow || t === Terrain.Forest) && obj(x, y) === MapObject.None && world.buildingAt[i] < 0 && world.footprintAt[i] < 0 && world.roadAt[i] < 0;
+      });
   }
+}
+
+/**
+ * Chance auf Honig je Gang: wie viel im Umkreis eines Imkers blüht. Getreidefelder zählen am meisten, dann Bäume, dann
+ * freie Wiese. Gebäude, Straßen, Berg, Sand und Wasser bringen nichts.
+ */
+export function honeyChance(world: World, b: Pick<Building, "x" | "y">, R: number): number {
+  const m = world.map;
+  let sum = 0;
+  let n = 0;
+  for (let dy = -R; dy <= R; dy++) {
+    for (let dx = -R; dx <= R; dx++) {
+      if (dx * dx + dy * dy > R * R || (dx === 0 && dy === 0)) continue;
+      n++;
+      const x = b.x + dx;
+      const y = b.y + dy;
+      if (!m.inBounds(x, y)) continue;
+      const i = world.idx(x, y);
+      if (world.buildingAt[i] >= 0 || world.footprintAt[i] >= 0 || world.roadAt[i] >= 0) continue;
+      const o = m.objects[i];
+      if (o === MapObject.Field || o === MapObject.FieldRipe) sum += BALANCE.bloomField;
+      else if (o === MapObject.Tree) sum += BALANCE.bloomTree;
+      else if (o === MapObject.None && m.getTerrain(x, y) === Terrain.Meadow) sum += BALANCE.bloomMeadow;
+    }
+  }
+  return Math.max(BALANCE.honeyMin, Math.min(BALANCE.honeyMax, sum / n));
 }
 
 /** Wo der Arbeiter steht: vor Bäumen, Felsen und Feldern, sonst mitten auf dem Feld. */
@@ -92,7 +124,7 @@ export function approachPoint(kind: OutdoorKind, t: Tile): Pos {
 }
 
 /** Ergebnis der Arbeit am Ziel. Gibt die gewonnene Ware zurück (oder null). */
-export function finishOutdoor(world: World, kind: OutdoorKind, t: Tile): WareType | null {
+export function finishOutdoor(world: World, b: Building, kind: OutdoorKind, t: Tile): WareType | null {
   const i = world.idx(t.x, t.y);
   const objects = world.map.objects;
   const set = (o: MapObject) => {
@@ -134,6 +166,8 @@ export function finishOutdoor(world: World, kind: OutdoorKind, t: Tile): WareTyp
       return world.rng.chance(BALANCE.fishChance) ? "fish" : null;
     case "hunter":
       return world.rng.chance(BALANCE.huntChance) ? "meat" : null;
+    case "beekeeper":
+      return world.rng.chance(world.honeyChance(b)) ? "honey" : null;
   }
 }
 

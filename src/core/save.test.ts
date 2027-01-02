@@ -61,12 +61,12 @@ describe("Speichern und Laden", () => {
   it("speichert Prioritäten und Gebäude-Einstellungen mit", () => {
     const original = busyWorld();
     original.setTransportOrder(["bread", "fish"]);
-    original.distribution.grain = ["pigfarm", "mill"];
+    original.distribution.grain = ["pigfarm", "mill", "brewery"];
     const b = [...original.buildings.values()].find((x) => x.type !== "hq")!;
     b.settings.timeFactor = 0.5;
     const { world: loaded } = readSave(writeSave(original));
     expect(loaded.transportOrder.slice(0, 2)).toEqual(["bread", "fish"]);
-    expect(loaded.distribution.grain).toEqual(["pigfarm", "mill"]);
+    expect(loaded.distribution.grain).toEqual(["pigfarm", "mill", "brewery"]);
     expect(loaded.buildings.get(b.id)!.settings.timeFactor).toBe(0.5);
   });
 
@@ -120,7 +120,7 @@ describe("Speichern und Laden", () => {
   it("ergänzt in älteren Spielständen die Waren der Metall-Kette", () => {
     const original = busyWorld();
     const data = JSON.parse(writeSave(original));
-    const metal = ["coal", "ironore", "iron", "goldore"];
+    const metal = ["coal", "ironore", "iron", "goldore", "goldbar", "coin", "jewelry", "honey", "mead", "tongs"];
     const strip = (rec: Record<string, unknown>) => metal.forEach((t) => delete rec[t]);
     for (const b of data.world.buildings) {
       strip(b.stock);
@@ -130,6 +130,8 @@ describe("Speichern und Laden", () => {
       strip(p.produced);
       strip(p.wanted);
       p.transportOrder = p.transportOrder.filter((t: string) => !metal.includes(t));
+      // Eigene Reihenfolge von damals, ohne die später dazugekommene Brauerei
+      p.distribution = { grain: ["pigfarm", "mill"], water: ["bakery", "pigfarm"] };
     }
     delete data.world.resourceAmount;
     const { world } = readSave(JSON.stringify(data));
@@ -139,6 +141,9 @@ describe("Speichern und Laden", () => {
     expect(world.transportOrder).toContain("iron");
     expect(world.transportOrder).toContain("goldore");
     expect(world.hq.stock.goldore).toBe(0);
+    expect(world.hq.stock.tongs).toBe(2); // sonst käme das Reich nie wieder an Eisen
+    expect(world.distribution.grain).toEqual(["pigfarm", "mill", "brewery"]);
+    expect(world.distribution.coal).toEqual(["smelter", "goldsmelter", "mint", "goldsmith"]);
     run(world, 30);
     expect(world.hq.stock.coal).toBe(0);
   });

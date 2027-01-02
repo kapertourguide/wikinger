@@ -1,0 +1,62 @@
+{
+ "frames": {
+  "building_goldsmelter": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 191,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 165,
+    "y": 346,
+    "w": 191,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 169,
+    "y": 350,
+    "w": 182,
+    "h": 164
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_goldsmelter.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 191,
+   "h": 172
+  },
+  "scale": "4",
+  "smoke": [
+   [
+    0.0,
+    -21.6
+   ]
+  ],
+  "fx": [
+   {
+    "t": "glow",
+    "x": -2.6,
+    "y": 1.0
+   },
+   {
+    "t": "embers",
+    "x": -2.6,
+    "y": -0.6
+   }
+  ]
+ }
+}

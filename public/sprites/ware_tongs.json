@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_tongs": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 23
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 7,
+    "y": 39,
+    "w": 54,
+    "h": 23
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 11,
+    "y": 43,
+    "w": 46,
+    "h": 15
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_tongs.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 54,
+   "h": 23
+  },
+  "scale": "4"
+ }
+}

@@ -160,7 +160,7 @@ export function updateWorker(world: World, s: Settler, dt: number): void {
       s.timer -= dt;
       if (s.timer > 0) return;
       const t = s.target!;
-      const ware = finishOutdoor(world, def.outdoor!.kind, t);
+      const ware = finishOutdoor(world, b, def.outdoor!.kind, t);
       world.reservedTiles.delete(world.idx(t.x, t.y));
       s.target = null;
       if (ware) {

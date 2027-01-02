@@ -21,7 +21,7 @@ export interface PanelAction {
 }
 
 /** Reihenfolge der Reiter im Baumenü. */
-const CATEGORY_ORDER = ["Baustoffe", "Nahrung", "Metall", "Land"];
+const CATEGORY_ORDER = ["Baustoffe", "Nahrung", "Metall", "Luxus", "Land"];
 
 /** Eine Ware in der Lageranzeige. */
 export interface StockItem {

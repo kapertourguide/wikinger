@@ -1,0 +1,57 @@
+{
+ "frames": {
+  "building_mint": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 214,
+    "h": 190
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 172,
+    "y": 326,
+    "w": 214,
+    "h": 190
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 176,
+    "y": 330,
+    "w": 205,
+    "h": 181
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_mint.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 214,
+   "h": 190
+  },
+  "scale": "4",
+  "smoke": [
+   [
+    3.2,
+    -31.9
+   ]
+  ],
+  "fx": [
+   {
+    "t": "sparks",
+    "x": -14.4,
+    "y": -6.4
+   }
+  ]
+ }
+}

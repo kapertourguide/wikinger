@@ -15,7 +15,12 @@ export type MaterialType =
   | "coal"
   | "ironore"
   | "iron"
-  | "goldore";
+  | "goldore"
+  | "goldbar"
+  | "coin"
+  | "jewelry"
+  | "honey"
+  | "mead";
 /** Werkzeuge: vom Werkzeugmacher hergestellt, ins Lager getragen und beim Anstellen eines Arbeiters verbraucht. */
 export type ToolType =
   | "axe"
@@ -27,7 +32,8 @@ export type ToolType =
   | "bow"
   | "scythe"
   | "cleaver"
-  | "rollingpin";
+  | "rollingpin"
+  | "tongs";
 /** Alles, was über Straßen getragen wird und im Lager liegt. */
 export type WareType = MaterialType | ToolType;
 export type StockType = WareType;
@@ -47,8 +53,13 @@ export const MATERIAL_TYPES: MaterialType[] = [
   "ironore",
   "iron",
   "goldore",
+  "goldbar",
+  "coin",
+  "jewelry",
+  "honey",
+  "mead",
 ];
-export const TOOL_TYPES: ToolType[] = ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"];
+export const TOOL_TYPES: ToolType[] = ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin", "tongs"];
 export const WARE_TYPES: WareType[] = [...MATERIAL_TYPES, ...TOOL_TYPES];
 
 export const isTool = (t: WareType): t is ToolType => (TOOL_TYPES as string[]).includes(t);
@@ -72,6 +83,11 @@ export const WARE_PRIORITY: Record<MaterialType, number> = {
   coal: 11,
   ironore: 12,
   goldore: 13,
+  honey: 14,
+  goldbar: 15,
+  mead: 16,
+  coin: 17,
+  jewelry: 18,
 };
 
 /** Nahrung für Außenposten, in dieser Reihenfolge bevorzugt, wenn gleich viel da ist. */
@@ -117,8 +133,10 @@ export const WAREHOUSE_TYPES: BuildingType[] = ["hq", "storehouse"];
  * Nur Waren mit mehreren Verbrauchern; Baustellen werden immer vor Betrieben beliefert.
  */
 export const DEFAULT_DISTRIBUTION: Partial<Record<WareType, BuildingType[]>> = {
-  grain: ["mill", "pigfarm"],
-  water: ["bakery", "pigfarm"],
+  grain: ["mill", "pigfarm", "brewery"],
+  water: ["bakery", "pigfarm", "brewery"],
+  coal: ["smelter", "goldsmelter", "mint", "goldsmith"],
+  goldbar: ["mint", "goldsmith"],
 };
 
 /**
@@ -140,6 +158,11 @@ export const STOCK_TARGET: Record<MaterialType, number> = {
   ironore: 10,
   iron: 8,
   goldore: 10,
+  goldbar: 6,
+  coin: 20,
+  jewelry: 10,
+  honey: 10,
+  mead: 20,
 };
 
 /** Lagerziel je Werkzeug: Der Werkzeugmacher pausiert, wenn von jedem Werkzeug so viele da sind und keiner wartet. */
@@ -165,6 +188,11 @@ export const STOCK_NAMES: Record<StockType, string> = {
   ironore: "Eisenerz",
   iron: "Eisen",
   goldore: "Golderz",
+  goldbar: "Goldbarren",
+  coin: "Münzen",
+  jewelry: "Schmuck",
+  honey: "Honig",
+  mead: "Met",
   axe: "Äxte",
   saw: "Sägen",
   hammer: "Hämmer",
@@ -175,6 +203,7 @@ export const STOCK_NAMES: Record<StockType, string> = {
   scythe: "Sensen",
   cleaver: "Beile",
   rollingpin: "Nudelhölzer",
+  tongs: "Zangen",
 };
 
 export type Job =
@@ -196,7 +225,11 @@ export type Job =
   | "butcher"
   | "miner"
   | "smelter"
-  | "toolsmith";
+  | "toolsmith"
+  | "beekeeper"
+  | "brewer"
+  | "minter"
+  | "goldsmith";
 
 export const JOB_NAMES: Record<Job, string> = {
   carrier: "Träger",
@@ -218,6 +251,10 @@ export const JOB_NAMES: Record<Job, string> = {
   miner: "Bergmann",
   smelter: "Schmelzer",
   toolsmith: "Werkzeugmacher",
+  beekeeper: "Imker",
+  brewer: "Brauer",
+  minter: "Münzer",
+  goldsmith: "Goldschmied",
 };
 
 export const JOB_TOOLS: Partial<Record<Job, ToolType>> = {
@@ -233,11 +270,14 @@ export const JOB_TOOLS: Partial<Record<Job, ToolType>> = {
   baker: "rollingpin",
   butcher: "cleaver",
   miner: "pickaxe",
+  smelter: "tongs",
   toolsmith: "hammer",
+  minter: "hammer",
+  goldsmith: "hammer",
 };
 
 /** Arbeit draußen in der Umgebung des Gebäudes. */
-export type OutdoorKind = "woodcutter" | "forester" | "quarry" | "fisher" | "hunter" | "farmer";
+export type OutdoorKind = "woodcutter" | "forester" | "quarry" | "fisher" | "hunter" | "farmer" | "beekeeper";
 
 /** Was die Arbeit draußen einbringt (der Förster pflanzt nur, Bauern säen auch ohne Bedarf). */
 export const OUTDOOR_OUTPUT: Record<OutdoorKind, WareType | null> = {
@@ -247,6 +287,7 @@ export const OUTDOOR_OUTPUT: Record<OutdoorKind, WareType | null> = {
   fisher: "fish",
   hunter: "meat",
   farmer: null,
+  beekeeper: "honey",
 };
 
 export interface Recipe {
@@ -295,7 +336,12 @@ export type BuildingType =
   | "granitemine"
   | "goldmine"
   | "smelter"
-  | "toolsmith";
+  | "toolsmith"
+  | "beekeeper"
+  | "brewery"
+  | "goldsmelter"
+  | "mint"
+  | "goldsmith";
 
 export interface BuildingDef {
   name: string;
@@ -514,6 +560,55 @@ export const BUILDINGS: Record<BuildingType, BuildingDef> = {
     inputs: { iron: 2, board: 2 },
     info: "Eisen + Brett → Werkzeug (das am dringendsten gebraucht wird)",
   },
+
+  // Met-Kette
+  beekeeper: {
+    name: "Imker",
+    size: BuildSize.Small,
+    cost: { board: 2 },
+    job: "beekeeper",
+    outdoor: { kind: "beekeeper", radius: 6, time: 5000, rest: 4000 },
+    inputs: {},
+    info: "Sammelt Honig, am meisten bei Wiesen, Bäumen und Getreidefeldern",
+  },
+  brewery: {
+    name: "Met-Brauerei",
+    size: BuildSize.Medium,
+    cost: { board: 3, stone: 2 },
+    job: "brewer",
+    recipe: { in: { honey: 1, water: 1, grain: 1 }, out: "mead", time: 8000 },
+    inputs: { honey: 2, water: 2, grain: 2 },
+    info: "Honig + Wasser + Getreide → Met",
+  },
+
+  // Gold-Kette
+  goldsmelter: {
+    name: "Goldschmelze",
+    size: BuildSize.Medium,
+    cost: { board: 2, stone: 3 },
+    job: "smelter",
+    recipe: { in: { goldore: 1, coal: 1 }, out: "goldbar", time: 8000 },
+    inputs: { goldore: 2, coal: 2 },
+    info: "Golderz + Kohle → Goldbarren",
+  },
+  mint: {
+    name: "Münzprägerei",
+    size: BuildSize.Medium,
+    cost: { board: 3, stone: 3 },
+    job: "minter",
+    recipe: { in: { goldbar: 1, coal: 1 }, out: "coin", count: 2, time: 7000 },
+    inputs: { goldbar: 2, coal: 2 },
+    info: "Goldbarren + Kohle → 2 Münzen",
+  },
+  goldsmith: {
+    name: "Goldschmied",
+    size: BuildSize.Medium,
+    cost: { board: 3, stone: 2 },
+    job: "goldsmith",
+    recipe: { in: { goldbar: 1, coal: 1 }, out: "jewelry", time: 10000 },
+    inputs: { goldbar: 2, coal: 2 },
+    info: "Goldbarren + Kohle → Schmuck",
+  },
 };
 
 /** Was der Spieler über das Baumenü setzen darf, in Menü-Reihenfolge (das Langhaus steht von Anfang an). */
@@ -538,6 +633,11 @@ export const PLAYER_BUILDINGS: BuildingType[] = [
   "goldmine",
   "smelter",
   "toolsmith",
+  "beekeeper",
+  "brewery",
+  "goldsmelter",
+  "mint",
+  "goldsmith",
 ];
 
 export const START_STOCK: Record<StockType, number> = {
@@ -555,6 +655,11 @@ export const START_STOCK: Record<StockType, number> = {
   ironore: 0,
   iron: 0,
   goldore: 0,
+  goldbar: 0,
+  coin: 0,
+  jewelry: 0,
+  honey: 0,
+  mead: 0,
   axe: 3,
   saw: 2,
   hammer: 4,
@@ -565,6 +670,8 @@ export const START_STOCK: Record<StockType, number> = {
   scythe: 2,
   cleaver: 1,
   rollingpin: 1,
+  // Ohne Zange kein Eisen und ohne Eisen keine Zange: nie mit 0 anfangen
+  tongs: 2,
 };
 
 /** Spielwerte in Millisekunden bzw. Feldern pro Sekunde. Zum Balancieren hier ändern. */
@@ -589,6 +696,12 @@ export const BALANCE = {
   maxFieldsPerFarm: 6,
   fishChance: 0.7,
   huntChance: 0.55,
+  /** Imker: Ertrag je Feld im Umkreis (Honig-Chance = Durchschnitt, begrenzt auf honeyMin bis honeyMax). */
+  bloomMeadow: 0.5,
+  bloomTree: 0.9,
+  bloomField: 1.5,
+  honeyMin: 0.05,
+  honeyMax: 0.95,
   /** Einheiten Rohstoff je Bergfeld (Kohle, Eisen …), bevor es erschöpft ist. */
   resourcePerTile: 8,
 };

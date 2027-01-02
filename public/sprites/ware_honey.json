@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_honey": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 41,
+    "h": 48
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 17,
+    "y": 16,
+    "w": 41,
+    "h": 48
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 21,
+    "y": 20,
+    "w": 33,
+    "h": 43
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_honey.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 41,
+   "h": 48
+  },
+  "scale": "4"
+ }
+}

@@ -834,11 +834,134 @@ describe("Metall-Kette und Werkzeug", () => {
     expect(world.produced.goldore).toBe(goldore);
   });
 
+  it("Eisen- und Goldschmelze brauchen je eine Zange", () => {
+    const { world, hq, connect } = metalWorld();
+    hq.stock.tongs = 1;
+    const iron = world.placeBuilding("smelter", 20, 14)!;
+    const gold = world.placeBuilding("goldsmelter", 24, 18)!;
+    for (const b of [iron, gold]) {
+      connect(b);
+      world.debugFinish(b);
+    }
+    run(world, 60);
+    expect([iron, gold].filter((b) => b.worker !== null).length).toBe(1);
+    expect(hq.stock.tongs).toBe(0);
+    expect(world.chooseTool(0)).toBe("tongs");
+    hq.stock.tongs = 1;
+    run(world, 60);
+    expect([iron, gold].every((b) => b.worker !== null)).toBe(true);
+  });
+
   it("der Werkzeugmacher pausiert, wenn von jedem Werkzeug genug da ist", () => {
     const { world, hq } = metalWorld();
-    for (const t of ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"] as const) hq.stock[t] = 3;
+    for (const t of ["axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin", "tongs"] as const) hq.stock[t] = 3;
     expect(world.chooseTool(0)).toBeNull();
     hq.stock.bow = 1;
     expect(world.chooseTool(0)).toBe("bow");
+  });
+});
+
+describe("Met und Gold", () => {
+  /** Wiese mit einer Straße vom Langhaus nach rechts; `place` baut fertig angeschlossene Gebäude daran. */
+  function luxuryWorld() {
+    const map = new GameMap(50, 30, 5);
+    map.terrain.fill(Terrain.Meadow);
+    const world = new World(map);
+    const hq = world.placeHQ(8, 14);
+    world.debugClaimAll();
+    let prev = hq.flag;
+    for (let x = 13; x <= 37; x += 4) {
+      expect(world.buildRoad(prev, x, 14)).not.toBeNull();
+      prev = world.flagIdAt(x, 14);
+    }
+    const place = (type: BuildingType, x: number, north: boolean) => {
+      const b = world.placeBuilding(type, x - 1, north ? 11 : 17)!;
+      expect(b).not.toBeNull();
+      expect(world.buildRoad(b.flag, x, 14)).not.toBeNull();
+      world.debugFinish(b);
+      return b;
+    };
+    return { map, world, hq, place };
+  }
+
+  it("Honig, Wasser und Getreide werden zu Met", () => {
+    const { world, hq, place } = luxuryWorld();
+    hq.stock.grain = 12;
+    place("beekeeper", 25, true);
+    place("well", 21, true);
+    place("brewery", 17, false);
+    run(world, 12 * 60);
+    expect(world.produced.honey).toBeGreaterThan(3);
+    expect(world.produced.mead).toBeGreaterThan(3);
+    expect(hq.stock.mead).toBeGreaterThan(0);
+    // Jeder Met verbraucht ein Getreide
+    expect(12 - hq.stock.grain).toBeGreaterThanOrEqual(world.produced.mead);
+  });
+
+  it("ohne Getreide gibt es keinen Met", () => {
+    const { world, hq, place } = luxuryWorld();
+    hq.stock.honey = 5;
+    hq.stock.water = 5;
+    place("brewery", 17, false);
+    run(world, 4 * 60);
+    expect(world.produced.mead).toBe(0);
+  });
+
+  it("Golderz und Kohle werden zu Barren, daraus Münzen und Schmuck", () => {
+    const { world, hq, place } = luxuryWorld();
+    hq.stock.goldore = 30;
+    hq.stock.coal = 60;
+    const hammers = hq.stock.hammer;
+    place("goldsmelter", 17, true);
+    place("mint", 21, false);
+    place("goldsmith", 25, true);
+    run(world, 15 * 60);
+    expect(world.produced.goldbar).toBeGreaterThan(8);
+    // Münzer und Goldschmied haben je einen Hammer mitgenommen; jeder Arbeitsgang kostet eine Kohle
+    expect(hq.stock.hammer).toBe(hammers - 2);
+    expect(60 - hq.stock.coal).toBeGreaterThanOrEqual(world.produced.goldbar + world.produced.coin / 2 + world.produced.jewelry);
+    // Ein Barren ergibt 2 Münzen; bei 20 Münzen pausiert die Prägerei und der Goldschmied bekommt genug ab
+    expect(world.produced.coin % 2).toBe(0);
+    expect(world.produced.coin).toBeGreaterThanOrEqual(10);
+    expect(world.produced.jewelry).toBeGreaterThan(2);
+    expect(world.produced.coin / 2 + world.produced.jewelry).toBeLessThanOrEqual(world.produced.goldbar);
+    expect(hq.stock.coin).toBeGreaterThan(0);
+    expect(hq.stock.jewelry).toBeGreaterThan(0);
+  });
+
+  it("ohne Kohle oder Hammer entstehen keine Münzen", () => {
+    const a = luxuryWorld();
+    a.hq.stock.goldbar = 5;
+    a.place("mint", 21, false);
+    run(a.world, 4 * 60);
+    expect(a.world.produced.coin).toBe(0);
+
+    const b = luxuryWorld();
+    Object.assign(b.hq.stock, { goldbar: 5, coal: 5, hammer: 0 });
+    const mint = b.place("mint", 21, false);
+    run(b.world, 4 * 60);
+    expect(mint.worker).toBeNull();
+    expect(b.world.chooseTool(0)).toBe("hammer");
+  });
+
+  it("der Imker findet mehr Honig bei Bäumen und Feldern, weniger auf verbautem Grund", () => {
+    const { map, world, place } = luxuryWorld();
+    const b = place("beekeeper", 25, true);
+    const meadow = world.honeyChance(b);
+    const around = (fill: (i: number) => void) => {
+      for (let y = b.y - 6; y <= b.y - 1; y++) for (let x = b.x - 6; x <= b.x + 6; x++) fill(map.index(x, y));
+    };
+    around((i) => (map.objects[i] = MapObject.Tree));
+    const trees = world.honeyChance(b);
+    around((i) => (map.objects[i] = MapObject.Field));
+    const fields = world.honeyChance(b);
+    around((i) => {
+      map.objects[i] = MapObject.None;
+      map.terrain[i] = Terrain.Mountain;
+    });
+    const rock = world.honeyChance(b);
+    expect(trees).toBeGreaterThan(meadow);
+    expect(fields).toBeGreaterThan(trees);
+    expect(rock).toBeLessThan(meadow);
   });
 });

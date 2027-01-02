@@ -1,8 +1,8 @@
 /** Spielwelt sichern und wiederherstellen, auch aus älteren Spielständen. */
 import { base64ToBytes, bytesToBase64 } from "../GameMap";
 import { BuildSize, Terrain } from "../types";
-import { BUILDINGS, DEFAULT_DISTRIBUTION, TERRITORY, WARE_TYPES } from "./defs";
-import { type WorldSave, DEFAULT_SETTINGS } from "./model";
+import { BUILDINGS, DEFAULT_DISTRIBUTION, START_STOCK, TERRITORY, WARE_TYPES, type BuildingType, type WareType } from "./defs";
+import { type Player, type WorldSave, DEFAULT_SETTINGS } from "./model";
 import { backTiles } from "./placement";
 import { landSum } from "./territory";
 import type { World } from "./World";
@@ -31,6 +31,16 @@ export function saveWorld(world: World): WorldSave {
   };
 }
 
+/** Verteilung aus einem Spielstand: Reihenfolge behalten, seither neue Waren und Betriebe hinten anhängen. */
+function fillDistribution(saved: Player["distribution"]): Player["distribution"] {
+  const out: Player["distribution"] = { ...saved };
+  for (const [ware, types] of Object.entries(DEFAULT_DISTRIBUTION) as [WareType, BuildingType[]][]) {
+    const order = saved[ware] ?? [];
+    out[ware] = [...order, ...types.filter((t) => !order.includes(t))];
+  }
+  return out;
+}
+
 /** Spielstand in eine frisch angelegte Welt mit derselben Karte einlesen. Reihenfolgen bleiben erhalten, damit das Spiel identisch weiterläuft. */
 export function restoreWorld(world: World, s: WorldSave): World {
   world.time = s.time;
@@ -42,7 +52,7 @@ export function restoreWorld(world: World, s: WorldSave): World {
   world.landChangedAt = s.landChangedAt ?? s.time;
   if (s.players) {
     for (const p of s.players) {
-      world.players.push({ ...p, distribution: { ...DEFAULT_DISTRIBUTION, ...p.distribution } });
+      world.players.push({ ...p, distribution: fillDistribution(p.distribution) });
       world.setTransportOrder(p.transportOrder, p.id);
     }
   } else {
@@ -52,7 +62,7 @@ export function restoreWorld(world: World, s: WorldSave): World {
     if (s.produced) Object.assign(p.produced, s.produced);
     if (s.wanted) Object.assign(p.wanted, s.wanted);
     if (s.transportOrder) world.setTransportOrder(s.transportOrder, 0);
-    if (s.distribution) p.distribution = { ...DEFAULT_DISTRIBUTION, ...s.distribution };
+    if (s.distribution) p.distribution = fillDistribution(s.distribution);
   }
   const idx = (x: number, y: number) => y * world.map.width + x;
 
@@ -86,6 +96,8 @@ export function restoreWorld(world: World, s: WorldSave): World {
     for (const t of WARE_TYPES) rec[t] ??= 0;
   };
   for (const b of s.buildings) {
+    // Zangen kamen später dazu: ohne welche ließe sich dort nie wieder eine Schmelze besetzen
+    if (b.type === "hq") b.stock.tongs ??= START_STOCK.tongs;
     fill(b.stock);
     fill(b.delivered);
   }

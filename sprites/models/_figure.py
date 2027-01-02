@@ -3,11 +3,11 @@ Siedler-Figur (Wikinger), schaut nach −Y. Kittel in Material PLAYER: das Spiel
 
 figure(s, t, pose, tool, hat)
   pose: "walk" | "carry" | "work"
-  tool: None | "axe" | "pickaxe" | "hammer" | "shovel" | "scythe" | "rod" | "bow"
+  tool: None | "axe" | "pickaxe" | "hammer" | "shovel" | "scythe" | "rod" | "bow" | "smoker"
   hat:  None | "hood_red" | "hood_green" | "hood_blue" | "hood_dark" | "hood_brown" | "cap_grey" | "cap_leather"
         | "cap_blue" | "cap_white" | "baker" | "straw" | "hat_green" | "hat_brown" | "helmet"
   Innenberufe (nur Laufen): zusätzlich apron = Material der Schürze, carry_item = "sack" (Schulter) | "bucket"
-  (linke Hand), Werkzeuge über der Schulter auch "spear" | "saw" | "cleaver" | "staff".
+  (linke Hand), Werkzeuge über der Schulter auch "spear" | "saw" | "cleaver" | "staff" | "tongs".
 Arbeitsbewegung je Werkzeug: Axt/Spitzhacke beidhändig von oben, Hammer einhändig, Schaufel graben (vorgebeugt),
 Sense mähen (Schwung zur Seite), Angel (Rute wippt), Bogen (spannen).
 """
@@ -21,7 +21,7 @@ HIP = 0.2
 LEG = 0.2
 SHOULDER = 0.155  # Schulterhöhe über der Hüfte
 ARM = 0.155
-WALK_TOOLS = {"axe", "pickaxe", "hammer", "shovel", "scythe", "rod", "bow", "spear", "saw", "cleaver", "staff"}
+WALK_TOOLS = {"axe", "pickaxe", "hammer", "shovel", "scythe", "rod", "bow", "spear", "saw", "cleaver", "staff", "smoker", "tongs"}
 
 
 def _pulse(t, down=0.35):
@@ -49,6 +49,16 @@ def _tool_geom(s, tool, length_base):
         s.beam((0, 0, z), (0, 0, z - 0.03), 0.005, IRON)
         s.cylinder((0, 0, z - 0.11), (0, 0, z - 0.03), 0.042, PLANKS, r1=0.05, seg=10)
         s.cylinder((0, 0, z - 0.04), (0, 0, z - 0.03), 0.051, IRON, seg=10)
+    elif tool == "tongs":
+        # Lange Schmiedezange: zwei Griffe, Gelenk, Maul nach unten
+        for sg in (-1, 1):
+            s.beam((0, sg * 0.022, z + 0.05), (0, 0, z - 0.1), 0.012, IRON)
+            s.beam((0, 0, z - 0.1), (0, -sg * 0.026, z - 0.15), 0.014, STEEL)
+            s.beam((0, -sg * 0.026, z - 0.15), (0, -sg * 0.006, z - 0.2), 0.014, STEEL)
+    elif tool == "smoker":
+        # Rauchkännchen des Imkers
+        s.cylinder((0, 0, z - 0.075), (0, 0, z - 0.01), 0.032, STEEL, seg=8)
+        s.cylinder((0, 0, z - 0.01), (0, -0.045, z + 0.02), 0.022, STEEL, r1=0.01, seg=7)
     elif tool == "cleaver":
         s.cylinder((0, 0, z + 0.02), (0, 0, z - 0.06), 0.011, PLANKS, seg=6)
         s.box(0, -0.03, z - 0.13, 0.01, 0.07, 0.075, STEEL)
@@ -167,6 +177,10 @@ def _arms(s, t, ph, pose, tool, swing, carry_item=None):
                 s.poly([(0, -0.005, -0.02), (0, 0.035, -0.02), (0, 0.022, -0.26), (0, -0.005, -0.26)], STEEL)
         elif tool == "cleaver":
             _arm(s, 1, swing * 0.6, 8, "cleaver")
+        elif tool == "tongs":
+            _arm(s, 1, swing * 0.5, 10, "tongs")
+        elif tool == "smoker":
+            _arm(s, 1, swing * 0.5, 10, "smoker")
         elif tool in WALK_TOOLS:
             _arm(s, 1, -35, 8)
             with s.at(0.075, 0.02, SHOULDER + 0.02, tilt_x=135):
@@ -227,6 +241,10 @@ def _arms(s, t, ph, pose, tool, swing, carry_item=None):
         sx = (bx, by + 0.02 + 0.07 * pull, bz)
         s.beam(pts[0], sx, 0.003, NET)
         s.beam(sx, pts[-1], 0.003, NET)
+    elif tool == "smoker":
+        # Rauch geben: rechter Arm schwenkt das Kännchen, linker greift zu den Blüten
+        _arm(s, 1, -60 + 18 * math.sin(ph), 4, "smoker")
+        _arm(s, -1, -50 - 18 * math.sin(ph), 2)
     else:
         _arm(s, -1, -30, 8)
         _arm(s, 1, -30, 8)

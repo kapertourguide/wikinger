@@ -90,15 +90,16 @@ DIRS8 = [("E", (1, 1)), ("SE", (1, 0)), ("S", (1, -1)), ("SW", (0, -1)),
 DIRECTIONS = {"1": [("", None)], "6": DIRS6, "8": DIRS8}
 
 # ---------------------------------------------------------------- Vorlagen aus der Grafik-Liste
-SMALL = ["outpost", "woodcutter", "forester", "quarry", "fisher", "hunter", "well"]
-MEDIUM = ["storehouse", "sawmill", "mill", "bakery", "slaughterhouse", "smelter", "toolsmith"]
+SMALL = ["outpost", "woodcutter", "forester", "quarry", "fisher", "hunter", "well", "beekeeper"]
+MEDIUM = ["storehouse", "sawmill", "mill", "bakery", "slaughterhouse", "smelter", "toolsmith",
+          "brewery", "goldsmelter", "mint", "goldsmith"]
 LARGE = ["hq", "farm", "pigfarm"]
 MINES = ["coalmine", "ironmine", "granitemine", "goldmine"]
-WORKERS_OUTSIDE = ["builder", "leveler", "woodcutter", "forester", "stonemason", "fisher", "hunter", "farmer"]
+WORKERS_OUTSIDE = ["builder", "leveler", "woodcutter", "forester", "stonemason", "fisher", "hunter", "farmer", "beekeeper"]
 WORKERS_INSIDE = ["carrier", "guard", "sawyer", "wellkeeper", "miller", "baker", "pigbreeder", "butcher",
-                  "miner", "smelter", "toolsmith"]
+                  "miner", "smelter", "toolsmith", "brewer", "minter", "goldsmith"]
 WARES = ["log", "board", "stone", "fish", "meat", "grain", "flour", "water", "bread", "pig", "coal", "ironore",
-         "iron", "goldore", "axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin"]
+         "iron", "goldore", "goldbar", "coin", "jewelry", "honey", "mead", "axe", "saw", "hammer", "pickaxe", "shovel", "rod", "bow", "scythe", "cleaver", "rollingpin", "tongs"]
 TERRAIN = ["water", "sand", "meadow", "forest", "swamp", "mountain", "snow"]
 
 

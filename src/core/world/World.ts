@@ -38,7 +38,7 @@ import {
   emptyStock,
   emptyWares,
 } from "./model";
-import { grow } from "./outdoor";
+import { grow, honeyChance } from "./outdoor";
 import type { Tile } from "./pathfinding";
 import { backTiles, buildSpot, canPlaceFlag, canPlaceBuilding, siteSize, previewRoad } from "./placement";
 import { chooseTool, findMineTile, mineReserve, resourceLeft } from "./production";
@@ -313,6 +313,11 @@ export class World {
   workRadius(b: Building): number {
     const o = BUILDINGS[b.type].outdoor;
     return o ? Math.max(1, o.radius + b.settings.radiusBonus) : 0;
+  }
+
+  /** Imker: Chance auf Honig je Gang (0 bis 1), je nachdem wie viel im Umkreis blüht. */
+  honeyChance(b: Building): number {
+    return honeyChance(this, b, this.workRadius(b));
   }
 
   /** Wird diese Ware gerade gebraucht (von einem Betrieb oder fürs Lagerziel)? */

@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_mead": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 44,
+    "h": 39
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 18,
+    "y": 25,
+    "w": 44,
+    "h": 39
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 22,
+    "y": 29,
+    "w": 36,
+    "h": 34
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_mead.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 44,
+   "h": 39
+  },
+  "scale": "4"
+ }
+}

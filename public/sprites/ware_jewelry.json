@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_jewelry": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 43,
+    "h": 41
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 15,
+    "y": 23,
+    "w": 43,
+    "h": 41
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 19,
+    "y": 27,
+    "w": 35,
+    "h": 35
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_jewelry.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 43,
+   "h": 41
+  },
+  "scale": "4"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "frames": {
+  "ware_goldbar": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 45,
+    "h": 34
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 10,
+    "y": 30,
+    "w": 45,
+    "h": 34
+   },
+   "sourceSize": {
+    "w": 64,
+    "h": 64
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8125
+   },
+   "opaque": {
+    "x": 14,
+    "y": 34,
+    "w": 37,
+    "h": 28
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "ware_goldbar.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 45,
+   "h": 34
+  },
+  "scale": "4"
+ }
+}

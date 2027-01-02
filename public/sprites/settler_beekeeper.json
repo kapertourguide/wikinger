@@ -1,0 +1,9016 @@
+{
+ "frames": {
+  "settler_beekeeper_walk_E_00": {
+   "frame": {
+    "x": 105,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_E_player_00": {
+   "frame": {
+    "x": 1340,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_01": {
+   "frame": {
+    "x": 1873,
+    "y": 125,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_E_player_01": {
+   "frame": {
+    "x": 1382,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_02": {
+   "frame": {
+    "x": 1646,
+    "y": 369,
+    "w": 97,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 64,
+    "w": 97,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_E_player_02": {
+   "frame": {
+    "x": 1166,
+    "y": 688,
+    "w": 36,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 36,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 28,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_03": {
+   "frame": {
+    "x": 1873,
+    "y": 125,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_E_player_03": {
+   "frame": {
+    "x": 1382,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_04": {
+   "frame": {
+    "x": 105,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_E_player_04": {
+   "frame": {
+    "x": 1340,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_05": {
+   "frame": {
+    "x": 0,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_E_player_05": {
+   "frame": {
+    "x": 1424,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_06": {
+   "frame": {
+    "x": 1751,
+    "y": 369,
+    "w": 97,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 64,
+    "w": 97,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_E_player_06": {
+   "frame": {
+    "x": 1210,
+    "y": 688,
+    "w": 36,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 86,
+    "w": 36,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 90,
+    "w": 28,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_E_07": {
+   "frame": {
+    "x": 0,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_E_player_07": {
+   "frame": {
+    "x": 1424,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_carry_E_00": {
+   "frame": {
+    "x": 1048,
+    "y": 0,
+    "w": 96,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 61,
+    "w": 96,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 65,
+    "w": 87,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_E_player_00": {
+   "frame": {
+    "x": 0,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 68,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_E_01": {
+   "frame": {
+    "x": 103,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_E_player_01": {
+   "frame": {
+    "x": 1930,
+    "y": 489,
+    "w": 34,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 68,
+    "w": 26,
+    "h": 64
+   }
+  },
+  "settler_beekeeper_carry_E_02": {
+   "frame": {
+    "x": 412,
+    "y": 247,
+    "w": 97,
+    "h": 113
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 63,
+    "w": 97,
+    "h": 113
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 67,
+    "w": 88,
+    "h": 109
+   }
+  },
+  "settler_beekeeper_carry_E_player_02": {
+   "frame": {
+    "x": 42,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 66,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 70,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_E_03": {
+   "frame": {
+    "x": 103,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_E_player_03": {
+   "frame": {
+    "x": 1930,
+    "y": 489,
+    "w": 34,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 68,
+    "w": 26,
+    "h": 64
+   }
+  },
+  "settler_beekeeper_carry_E_04": {
+   "frame": {
+    "x": 1048,
+    "y": 0,
+    "w": 96,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 61,
+    "w": 96,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 65,
+    "w": 87,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_E_player_04": {
+   "frame": {
+    "x": 0,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 68,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_E_05": {
+   "frame": {
+    "x": 206,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_E_player_05": {
+   "frame": {
+    "x": 1972,
+    "y": 489,
+    "w": 34,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 68,
+    "w": 26,
+    "h": 64
+   }
+  },
+  "settler_beekeeper_carry_E_06": {
+   "frame": {
+    "x": 517,
+    "y": 247,
+    "w": 97,
+    "h": 113
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 63,
+    "w": 97,
+    "h": 113
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 67,
+    "w": 88,
+    "h": 109
+   }
+  },
+  "settler_beekeeper_carry_E_player_06": {
+   "frame": {
+    "x": 84,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 66,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 70,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_E_07": {
+   "frame": {
+    "x": 206,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_E_player_07": {
+   "frame": {
+    "x": 1972,
+    "y": 489,
+    "w": 34,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 64,
+    "w": 34,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 68,
+    "w": 26,
+    "h": 64
+   }
+  },
+  "settler_beekeeper_work_E_00": {
+   "frame": {
+    "x": 312,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 86,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_00": {
+   "frame": {
+    "x": 663,
+    "y": 688,
+    "w": 45,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 45,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 37,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_01": {
+   "frame": {
+    "x": 415,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 86,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_01": {
+   "frame": {
+    "x": 280,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_02": {
+   "frame": {
+    "x": 518,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 86,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_02": {
+   "frame": {
+    "x": 0,
+    "y": 688,
+    "w": 48,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 48,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 40,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_03": {
+   "frame": {
+    "x": 415,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 86,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_03": {
+   "frame": {
+    "x": 280,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_04": {
+   "frame": {
+    "x": 312,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 86,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_04": {
+   "frame": {
+    "x": 663,
+    "y": 688,
+    "w": 45,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 45,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 37,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_05": {
+   "frame": {
+    "x": 1110,
+    "y": 369,
+    "w": 101,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 101,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 92,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_05": {
+   "frame": {
+    "x": 335,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_06": {
+   "frame": {
+    "x": 229,
+    "y": 369,
+    "w": 103,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 103,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 95,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_06": {
+   "frame": {
+    "x": 56,
+    "y": 688,
+    "w": 48,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 48,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 40,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_E_07": {
+   "frame": {
+    "x": 1110,
+    "y": 369,
+    "w": 101,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 101,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 92,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_E_player_07": {
+   "frame": {
+    "x": 335,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_00": {
+   "frame": {
+    "x": 209,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SE_player_00": {
+   "frame": {
+    "x": 1466,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_01": {
+   "frame": {
+    "x": 313,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SE_player_01": {
+   "frame": {
+    "x": 1508,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_02": {
+   "frame": {
+    "x": 1219,
+    "y": 369,
+    "w": 99,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 70,
+    "y": 64,
+    "w": 99,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 74,
+    "y": 68,
+    "w": 91,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_SE_player_02": {
+   "frame": {
+    "x": 1550,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_03": {
+   "frame": {
+    "x": 313,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SE_player_03": {
+   "frame": {
+    "x": 1508,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_04": {
+   "frame": {
+    "x": 209,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SE_player_04": {
+   "frame": {
+    "x": 1466,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_05": {
+   "frame": {
+    "x": 417,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SE_player_05": {
+   "frame": {
+    "x": 1074,
+    "y": 688,
+    "w": 38,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 79,
+    "y": 89,
+    "w": 30,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_06": {
+   "frame": {
+    "x": 0,
+    "y": 489,
+    "w": 96,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 73,
+    "y": 64,
+    "w": 96,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 77,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_SE_player_06": {
+   "frame": {
+    "x": 924,
+    "y": 688,
+    "w": 42,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 73,
+    "y": 86,
+    "w": 42,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 77,
+    "y": 90,
+    "w": 34,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SE_07": {
+   "frame": {
+    "x": 417,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SE_player_07": {
+   "frame": {
+    "x": 1074,
+    "y": 688,
+    "w": 38,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 79,
+    "y": 89,
+    "w": 30,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_carry_SE_00": {
+   "frame": {
+    "x": 521,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SE_player_00": {
+   "frame": {
+    "x": 548,
+    "y": 609,
+    "w": 36,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 28,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_SE_01": {
+   "frame": {
+    "x": 625,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SE_player_01": {
+   "frame": {
+    "x": 504,
+    "y": 609,
+    "w": 36,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 28,
+    "h": 59
+   }
+  },
+  "settler_beekeeper_carry_SE_02": {
+   "frame": {
+    "x": 1326,
+    "y": 369,
+    "w": 99,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 70,
+    "y": 64,
+    "w": 99,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 74,
+    "y": 68,
+    "w": 91,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_carry_SE_player_02": {
+   "frame": {
+    "x": 592,
+    "y": 609,
+    "w": 36,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 71,
+    "w": 36,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 75,
+    "w": 28,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_SE_03": {
+   "frame": {
+    "x": 625,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SE_player_03": {
+   "frame": {
+    "x": 504,
+    "y": 609,
+    "w": 36,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 28,
+    "h": 59
+   }
+  },
+  "settler_beekeeper_carry_SE_04": {
+   "frame": {
+    "x": 521,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SE_player_04": {
+   "frame": {
+    "x": 548,
+    "y": 609,
+    "w": 36,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 28,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_SE_05": {
+   "frame": {
+    "x": 729,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SE_player_05": {
+   "frame": {
+    "x": 504,
+    "y": 609,
+    "w": 36,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 28,
+    "h": 59
+   }
+  },
+  "settler_beekeeper_carry_SE_06": {
+   "frame": {
+    "x": 621,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_carry_SE_player_06": {
+   "frame": {
+    "x": 636,
+    "y": 609,
+    "w": 36,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 71,
+    "w": 36,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 75,
+    "w": 28,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_SE_07": {
+   "frame": {
+    "x": 729,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SE_player_07": {
+   "frame": {
+    "x": 504,
+    "y": 609,
+    "w": 36,
+    "h": 67
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 36,
+    "h": 67
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 28,
+    "h": 59
+   }
+  },
+  "settler_beekeeper_work_SE_00": {
+   "frame": {
+    "x": 724,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_00": {
+   "frame": {
+    "x": 555,
+    "y": 688,
+    "w": 46,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 46,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 38,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_01": {
+   "frame": {
+    "x": 827,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_01": {
+   "frame": {
+    "x": 769,
+    "y": 688,
+    "w": 44,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 44,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 36,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_02": {
+   "frame": {
+    "x": 930,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_02": {
+   "frame": {
+    "x": 873,
+    "y": 688,
+    "w": 43,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 80,
+    "y": 86,
+    "w": 43,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 84,
+    "y": 90,
+    "w": 35,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_03": {
+   "frame": {
+    "x": 827,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_03": {
+   "frame": {
+    "x": 769,
+    "y": 688,
+    "w": 44,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 44,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 36,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_04": {
+   "frame": {
+    "x": 724,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_04": {
+   "frame": {
+    "x": 555,
+    "y": 688,
+    "w": 46,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 46,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 38,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_05": {
+   "frame": {
+    "x": 1856,
+    "y": 369,
+    "w": 97,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 97,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_05": {
+   "frame": {
+    "x": 609,
+    "y": 688,
+    "w": 46,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 46,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 38,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_06": {
+   "frame": {
+    "x": 1540,
+    "y": 369,
+    "w": 98,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 98,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 89,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_06": {
+   "frame": {
+    "x": 390,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SE_07": {
+   "frame": {
+    "x": 1856,
+    "y": 369,
+    "w": 97,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 97,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SE_player_07": {
+   "frame": {
+    "x": 609,
+    "y": 688,
+    "w": 46,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 46,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 38,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_00": {
+   "frame": {
+    "x": 833,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SW_player_00": {
+   "frame": {
+    "x": 1592,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_01": {
+   "frame": {
+    "x": 937,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SW_player_01": {
+   "frame": {
+    "x": 1120,
+    "y": 688,
+    "w": 38,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 79,
+    "y": 89,
+    "w": 30,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_02": {
+   "frame": {
+    "x": 104,
+    "y": 489,
+    "w": 96,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 73,
+    "y": 64,
+    "w": 96,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 77,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_SW_player_02": {
+   "frame": {
+    "x": 974,
+    "y": 688,
+    "w": 42,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 73,
+    "y": 86,
+    "w": 42,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 77,
+    "y": 90,
+    "w": 34,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_03": {
+   "frame": {
+    "x": 937,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SW_player_03": {
+   "frame": {
+    "x": 1120,
+    "y": 688,
+    "w": 38,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 75,
+    "y": 85,
+    "w": 38,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 79,
+    "y": 89,
+    "w": 30,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_04": {
+   "frame": {
+    "x": 833,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SW_player_04": {
+   "frame": {
+    "x": 1592,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_05": {
+   "frame": {
+    "x": 1585,
+    "y": 0,
+    "w": 99,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 62,
+    "w": 99,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 66,
+    "w": 90,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SW_player_05": {
+   "frame": {
+    "x": 1760,
+    "y": 688,
+    "w": 34,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 42
+   }
+  },
+  "settler_beekeeper_walk_SW_06": {
+   "frame": {
+    "x": 340,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 94,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_SW_player_06": {
+   "frame": {
+    "x": 1634,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 86,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 90,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_SW_07": {
+   "frame": {
+    "x": 1585,
+    "y": 0,
+    "w": 99,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 62,
+    "w": 99,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 66,
+    "w": 90,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_SW_player_07": {
+   "frame": {
+    "x": 1760,
+    "y": 688,
+    "w": 34,
+    "h": 50
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 50
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 42
+   }
+  },
+  "settler_beekeeper_carry_SW_00": {
+   "frame": {
+    "x": 1041,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SW_player_00": {
+   "frame": {
+    "x": 336,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 67,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 71,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_01": {
+   "frame": {
+    "x": 1145,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SW_player_01": {
+   "frame": {
+    "x": 378,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 72,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_02": {
+   "frame": {
+    "x": 1033,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_carry_SW_player_02": {
+   "frame": {
+    "x": 420,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_03": {
+   "frame": {
+    "x": 1145,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SW_player_03": {
+   "frame": {
+    "x": 378,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 72,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_04": {
+   "frame": {
+    "x": 1041,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SW_player_04": {
+   "frame": {
+    "x": 336,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 67,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 71,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_05": {
+   "frame": {
+    "x": 1692,
+    "y": 0,
+    "w": 99,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 62,
+    "w": 99,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 66,
+    "w": 90,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SW_player_05": {
+   "frame": {
+    "x": 378,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 72,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_06": {
+   "frame": {
+    "x": 450,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 94,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_carry_SW_player_06": {
+   "frame": {
+    "x": 462,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_carry_SW_07": {
+   "frame": {
+    "x": 1692,
+    "y": 0,
+    "w": 99,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 62,
+    "w": 99,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 66,
+    "w": 90,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_SW_player_07": {
+   "frame": {
+    "x": 378,
+    "y": 609,
+    "w": 34,
+    "h": 68
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 68,
+    "w": 34,
+    "h": 68
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 72,
+    "w": 26,
+    "h": 60
+   }
+  },
+  "settler_beekeeper_work_SW_00": {
+   "frame": {
+    "x": 116,
+    "y": 369,
+    "w": 105,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 64,
+    "y": 64,
+    "w": 105,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 68,
+    "y": 68,
+    "w": 97,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_00": {
+   "frame": {
+    "x": 112,
+    "y": 688,
+    "w": 48,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 65,
+    "y": 86,
+    "w": 48,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 69,
+    "y": 90,
+    "w": 40,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_01": {
+   "frame": {
+    "x": 0,
+    "y": 369,
+    "w": 108,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 61,
+    "y": 64,
+    "w": 108,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 65,
+    "y": 68,
+    "w": 100,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_01": {
+   "frame": {
+    "x": 1950,
+    "y": 609,
+    "w": 50,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 63,
+    "y": 86,
+    "w": 50,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 67,
+    "y": 90,
+    "w": 42,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_02": {
+   "frame": {
+    "x": 1733,
+    "y": 247,
+    "w": 109,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 60,
+    "y": 64,
+    "w": 109,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 64,
+    "y": 68,
+    "w": 101,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_02": {
+   "frame": {
+    "x": 1891,
+    "y": 609,
+    "w": 51,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 62,
+    "y": 86,
+    "w": 51,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 66,
+    "y": 90,
+    "w": 43,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_03": {
+   "frame": {
+    "x": 0,
+    "y": 369,
+    "w": 108,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 61,
+    "y": 64,
+    "w": 108,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 65,
+    "y": 68,
+    "w": 100,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_03": {
+   "frame": {
+    "x": 1950,
+    "y": 609,
+    "w": 50,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 63,
+    "y": 86,
+    "w": 50,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 67,
+    "y": 90,
+    "w": 42,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_04": {
+   "frame": {
+    "x": 116,
+    "y": 369,
+    "w": 105,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 64,
+    "y": 64,
+    "w": 105,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 68,
+    "y": 68,
+    "w": 97,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_04": {
+   "frame": {
+    "x": 112,
+    "y": 688,
+    "w": 48,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 65,
+    "y": 86,
+    "w": 48,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 69,
+    "y": 90,
+    "w": 40,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_05": {
+   "frame": {
+    "x": 560,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 94,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_05": {
+   "frame": {
+    "x": 821,
+    "y": 688,
+    "w": 44,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 68,
+    "y": 86,
+    "w": 44,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 72,
+    "y": 90,
+    "w": 36,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_06": {
+   "frame": {
+    "x": 670,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 94,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_06": {
+   "frame": {
+    "x": 1024,
+    "y": 688,
+    "w": 42,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 70,
+    "y": 86,
+    "w": 42,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 74,
+    "y": 90,
+    "w": 34,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_SW_07": {
+   "frame": {
+    "x": 560,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 94,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_SW_player_07": {
+   "frame": {
+    "x": 821,
+    "y": 688,
+    "w": 44,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 68,
+    "y": 86,
+    "w": 44,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 72,
+    "y": 90,
+    "w": 36,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_W_00": {
+   "frame": {
+    "x": 1249,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_W_player_00": {
+   "frame": {
+    "x": 1676,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_W_01": {
+   "frame": {
+    "x": 1906,
+    "y": 0,
+    "w": 97,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 62,
+    "w": 97,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 66,
+    "w": 89,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_W_player_01": {
+   "frame": {
+    "x": 1597,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_W_02": {
+   "frame": {
+    "x": 780,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 93,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_W_player_02": {
+   "frame": {
+    "x": 1254,
+    "y": 688,
+    "w": 35,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 86,
+    "w": 35,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 90,
+    "w": 27,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_W_03": {
+   "frame": {
+    "x": 1906,
+    "y": 0,
+    "w": 97,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 62,
+    "w": 97,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 66,
+    "w": 89,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_W_player_03": {
+   "frame": {
+    "x": 1597,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_W_04": {
+   "frame": {
+    "x": 1249,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_W_player_04": {
+   "frame": {
+    "x": 1676,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_W_05": {
+   "frame": {
+    "x": 0,
+    "y": 125,
+    "w": 97,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 62,
+    "w": 97,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 66,
+    "w": 89,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_W_player_05": {
+   "frame": {
+    "x": 1639,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_W_06": {
+   "frame": {
+    "x": 890,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 93,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_W_player_06": {
+   "frame": {
+    "x": 1297,
+    "y": 688,
+    "w": 35,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 80,
+    "y": 86,
+    "w": 35,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 84,
+    "y": 90,
+    "w": 27,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_W_07": {
+   "frame": {
+    "x": 0,
+    "y": 125,
+    "w": 97,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 62,
+    "w": 97,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 66,
+    "w": 89,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_W_player_07": {
+   "frame": {
+    "x": 1639,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_carry_W_00": {
+   "frame": {
+    "x": 211,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_W_player_00": {
+   "frame": {
+    "x": 210,
+    "y": 609,
+    "w": 34,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 69,
+    "w": 26,
+    "h": 62
+   }
+  },
+  "settler_beekeeper_carry_W_01": {
+   "frame": {
+    "x": 838,
+    "y": 0,
+    "w": 97,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 61,
+    "w": 97,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 65,
+    "w": 89,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_W_player_01": {
+   "frame": {
+    "x": 126,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 69,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_W_02": {
+   "frame": {
+    "x": 1255,
+    "y": 0,
+    "w": 102,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 62,
+    "w": 102,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 66,
+    "w": 93,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_W_player_02": {
+   "frame": {
+    "x": 252,
+    "y": 609,
+    "w": 34,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 67,
+    "w": 34,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 71,
+    "w": 26,
+    "h": 62
+   }
+  },
+  "settler_beekeeper_carry_W_03": {
+   "frame": {
+    "x": 838,
+    "y": 0,
+    "w": 97,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 61,
+    "w": 97,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 65,
+    "w": 89,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_W_player_03": {
+   "frame": {
+    "x": 126,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 69,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_W_04": {
+   "frame": {
+    "x": 211,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_W_player_04": {
+   "frame": {
+    "x": 210,
+    "y": 609,
+    "w": 34,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 69,
+    "w": 26,
+    "h": 62
+   }
+  },
+  "settler_beekeeper_carry_W_05": {
+   "frame": {
+    "x": 943,
+    "y": 0,
+    "w": 97,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 61,
+    "w": 97,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 65,
+    "w": 89,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_W_player_05": {
+   "frame": {
+    "x": 168,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 69,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_carry_W_06": {
+   "frame": {
+    "x": 1365,
+    "y": 0,
+    "w": 102,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 62,
+    "w": 102,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 66,
+    "w": 93,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_W_player_06": {
+   "frame": {
+    "x": 294,
+    "y": 609,
+    "w": 34,
+    "h": 70
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 67,
+    "w": 34,
+    "h": 70
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 71,
+    "w": 26,
+    "h": 62
+   }
+  },
+  "settler_beekeeper_carry_W_07": {
+   "frame": {
+    "x": 943,
+    "y": 0,
+    "w": 97,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 61,
+    "w": 97,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 76,
+    "y": 65,
+    "w": 89,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_W_player_07": {
+   "frame": {
+    "x": 168,
+    "y": 609,
+    "w": 34,
+    "h": 71
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 65,
+    "w": 34,
+    "h": 71
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 69,
+    "w": 26,
+    "h": 63
+   }
+  },
+  "settler_beekeeper_work_W_00": {
+   "frame": {
+    "x": 1128,
+    "y": 247,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 53,
+    "y": 64,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 57,
+    "y": 68,
+    "w": 107,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_00": {
+   "frame": {
+    "x": 716,
+    "y": 688,
+    "w": 45,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 68,
+    "y": 86,
+    "w": 45,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 72,
+    "y": 90,
+    "w": 37,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_01": {
+   "frame": {
+    "x": 1375,
+    "y": 247,
+    "w": 112,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 57,
+    "y": 64,
+    "w": 112,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 61,
+    "y": 68,
+    "w": 103,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_01": {
+   "frame": {
+    "x": 445,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 70,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_02": {
+   "frame": {
+    "x": 1850,
+    "y": 247,
+    "w": 109,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 60,
+    "y": 64,
+    "w": 109,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 64,
+    "y": 68,
+    "w": 100,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_02": {
+   "frame": {
+    "x": 168,
+    "y": 688,
+    "w": 48,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 65,
+    "y": 86,
+    "w": 48,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 69,
+    "y": 90,
+    "w": 40,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_03": {
+   "frame": {
+    "x": 1375,
+    "y": 247,
+    "w": 112,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 57,
+    "y": 64,
+    "w": 112,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 61,
+    "y": 68,
+    "w": 103,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_03": {
+   "frame": {
+    "x": 445,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 70,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_04": {
+   "frame": {
+    "x": 1128,
+    "y": 247,
+    "w": 116,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 53,
+    "y": 64,
+    "w": 116,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 57,
+    "y": 68,
+    "w": 107,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_04": {
+   "frame": {
+    "x": 716,
+    "y": 688,
+    "w": 45,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 68,
+    "y": 86,
+    "w": 45,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 72,
+    "y": 90,
+    "w": 37,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_05": {
+   "frame": {
+    "x": 622,
+    "y": 247,
+    "w": 119,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 50,
+    "y": 64,
+    "w": 119,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 54,
+    "y": 68,
+    "w": 110,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_05": {
+   "frame": {
+    "x": 500,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 70,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_06": {
+   "frame": {
+    "x": 749,
+    "y": 247,
+    "w": 119,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 50,
+    "y": 64,
+    "w": 119,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 54,
+    "y": 68,
+    "w": 110,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_06": {
+   "frame": {
+    "x": 224,
+    "y": 688,
+    "w": 48,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 65,
+    "y": 86,
+    "w": 48,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 69,
+    "y": 90,
+    "w": 40,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_work_W_07": {
+   "frame": {
+    "x": 622,
+    "y": 247,
+    "w": 119,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 50,
+    "y": 64,
+    "w": 119,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 54,
+    "y": 68,
+    "w": 110,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_W_player_07": {
+   "frame": {
+    "x": 500,
+    "y": 688,
+    "w": 47,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 86,
+    "w": 47,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 70,
+    "y": 90,
+    "w": 39,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_NW_00": {
+   "frame": {
+    "x": 1353,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NW_player_00": {
+   "frame": {
+    "x": 1681,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 87,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NW_01": {
+   "frame": {
+    "x": 1799,
+    "y": 0,
+    "w": 99,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 62,
+    "w": 99,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 66,
+    "w": 90,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NW_player_01": {
+   "frame": {
+    "x": 1718,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_NW_02": {
+   "frame": {
+    "x": 1000,
+    "y": 369,
+    "w": 102,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 64,
+    "w": 102,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 68,
+    "w": 94,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_NW_player_02": {
+   "frame": {
+    "x": 1723,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NW_03": {
+   "frame": {
+    "x": 1799,
+    "y": 0,
+    "w": 99,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 62,
+    "w": 99,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 66,
+    "w": 90,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NW_player_03": {
+   "frame": {
+    "x": 1718,
+    "y": 688,
+    "w": 34,
+    "h": 51
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 51
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 43
+   }
+  },
+  "settler_beekeeper_walk_NW_04": {
+   "frame": {
+    "x": 1353,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NW_player_04": {
+   "frame": {
+    "x": 1681,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 87,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NW_05": {
+   "frame": {
+    "x": 1457,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NW_player_05": {
+   "frame": {
+    "x": 1505,
+    "y": 609,
+    "w": 38,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 30,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NW_06": {
+   "frame": {
+    "x": 208,
+    "y": 489,
+    "w": 96,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 73,
+    "y": 64,
+    "w": 96,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 77,
+    "y": 68,
+    "w": 88,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_NW_player_06": {
+   "frame": {
+    "x": 1405,
+    "y": 609,
+    "w": 42,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 85,
+    "w": 42,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 89,
+    "w": 34,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NW_07": {
+   "frame": {
+    "x": 1457,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NW_player_07": {
+   "frame": {
+    "x": 1505,
+    "y": 609,
+    "w": 38,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 30,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_carry_NW_00": {
+   "frame": {
+    "x": 315,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 88,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NW_player_00": {
+   "frame": {
+    "x": 1886,
+    "y": 489,
+    "w": 36,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 67,
+    "w": 28,
+    "h": 64
+   }
+  },
+  "settler_beekeeper_carry_NW_01": {
+   "frame": {
+    "x": 104,
+    "y": 0,
+    "w": 99,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 60,
+    "w": 99,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 64,
+    "w": 90,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NW_player_01": {
+   "frame": {
+    "x": 1754,
+    "y": 489,
+    "w": 36,
+    "h": 73
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 67,
+    "w": 28,
+    "h": 65
+   }
+  },
+  "settler_beekeeper_carry_NW_02": {
+   "frame": {
+    "x": 1475,
+    "y": 0,
+    "w": 102,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 62,
+    "w": 102,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 66,
+    "w": 94,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_NW_player_02": {
+   "frame": {
+    "x": 1798,
+    "y": 489,
+    "w": 36,
+    "h": 73
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 64,
+    "w": 36,
+    "h": 73
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 68,
+    "w": 28,
+    "h": 65
+   }
+  },
+  "settler_beekeeper_carry_NW_03": {
+   "frame": {
+    "x": 104,
+    "y": 0,
+    "w": 99,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 71,
+    "y": 60,
+    "w": 99,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 75,
+    "y": 64,
+    "w": 90,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NW_player_03": {
+   "frame": {
+    "x": 1754,
+    "y": 489,
+    "w": 36,
+    "h": 73
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 67,
+    "w": 28,
+    "h": 65
+   }
+  },
+  "settler_beekeeper_carry_NW_04": {
+   "frame": {
+    "x": 315,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 88,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NW_player_04": {
+   "frame": {
+    "x": 1886,
+    "y": 489,
+    "w": 36,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 67,
+    "w": 28,
+    "h": 64
+   }
+  },
+  "settler_beekeeper_carry_NW_05": {
+   "frame": {
+    "x": 419,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NW_player_05": {
+   "frame": {
+    "x": 1754,
+    "y": 489,
+    "w": 36,
+    "h": 73
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 67,
+    "w": 28,
+    "h": 65
+   }
+  },
+  "settler_beekeeper_carry_NW_06": {
+   "frame": {
+    "x": 309,
+    "y": 247,
+    "w": 95,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 95,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_carry_NW_player_06": {
+   "frame": {
+    "x": 1842,
+    "y": 489,
+    "w": 36,
+    "h": 73
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 64,
+    "w": 36,
+    "h": 73
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 68,
+    "w": 28,
+    "h": 65
+   }
+  },
+  "settler_beekeeper_carry_NW_07": {
+   "frame": {
+    "x": 419,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NW_player_07": {
+   "frame": {
+    "x": 1754,
+    "y": 489,
+    "w": 36,
+    "h": 73
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 63,
+    "w": 36,
+    "h": 73
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 67,
+    "w": 28,
+    "h": 65
+   }
+  },
+  "settler_beekeeper_work_NW_00": {
+   "frame": {
+    "x": 1252,
+    "y": 247,
+    "w": 115,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 54,
+    "y": 64,
+    "w": 115,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 58,
+    "y": 68,
+    "w": 107,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_00": {
+   "frame": {
+    "x": 1133,
+    "y": 609,
+    "w": 49,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 64,
+    "y": 85,
+    "w": 49,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 68,
+    "y": 89,
+    "w": 41,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_01": {
+   "frame": {
+    "x": 1495,
+    "y": 247,
+    "w": 112,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 57,
+    "y": 64,
+    "w": 112,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 61,
+    "y": 68,
+    "w": 104,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_01": {
+   "frame": {
+    "x": 1246,
+    "y": 609,
+    "w": 46,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 85,
+    "w": 46,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 89,
+    "w": 38,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_02": {
+   "frame": {
+    "x": 1615,
+    "y": 247,
+    "w": 110,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 59,
+    "y": 64,
+    "w": 110,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 63,
+    "y": 68,
+    "w": 102,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_02": {
+   "frame": {
+    "x": 1300,
+    "y": 609,
+    "w": 45,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 68,
+    "y": 85,
+    "w": 45,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 72,
+    "y": 89,
+    "w": 37,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_03": {
+   "frame": {
+    "x": 1495,
+    "y": 247,
+    "w": 112,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 57,
+    "y": 64,
+    "w": 112,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 61,
+    "y": 68,
+    "w": 104,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_03": {
+   "frame": {
+    "x": 1246,
+    "y": 609,
+    "w": 46,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 67,
+    "y": 85,
+    "w": 46,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 71,
+    "y": 89,
+    "w": 38,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_04": {
+   "frame": {
+    "x": 1252,
+    "y": 247,
+    "w": 115,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 54,
+    "y": 64,
+    "w": 115,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 58,
+    "y": 68,
+    "w": 107,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_04": {
+   "frame": {
+    "x": 1133,
+    "y": 609,
+    "w": 49,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 64,
+    "y": 85,
+    "w": 49,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 68,
+    "y": 89,
+    "w": 41,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_05": {
+   "frame": {
+    "x": 876,
+    "y": 247,
+    "w": 118,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 51,
+    "y": 64,
+    "w": 118,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 55,
+    "y": 68,
+    "w": 110,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_05": {
+   "frame": {
+    "x": 1017,
+    "y": 609,
+    "w": 50,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 63,
+    "y": 85,
+    "w": 50,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 67,
+    "y": 89,
+    "w": 42,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_06": {
+   "frame": {
+    "x": 1002,
+    "y": 247,
+    "w": 118,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 51,
+    "y": 64,
+    "w": 118,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 55,
+    "y": 68,
+    "w": 110,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_06": {
+   "frame": {
+    "x": 899,
+    "y": 609,
+    "w": 51,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 62,
+    "y": 85,
+    "w": 51,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 66,
+    "y": 89,
+    "w": 43,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NW_07": {
+   "frame": {
+    "x": 876,
+    "y": 247,
+    "w": 118,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 51,
+    "y": 64,
+    "w": 118,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 55,
+    "y": 68,
+    "w": 110,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NW_player_07": {
+   "frame": {
+    "x": 1017,
+    "y": 609,
+    "w": 50,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 63,
+    "y": 85,
+    "w": 50,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 67,
+    "y": 89,
+    "w": 42,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_00": {
+   "frame": {
+    "x": 1561,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NE_player_00": {
+   "frame": {
+    "x": 1765,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 87,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_01": {
+   "frame": {
+    "x": 1665,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NE_player_01": {
+   "frame": {
+    "x": 1551,
+    "y": 609,
+    "w": 38,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 30,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_02": {
+   "frame": {
+    "x": 1136,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_NE_player_02": {
+   "frame": {
+    "x": 1455,
+    "y": 609,
+    "w": 42,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 77,
+    "y": 85,
+    "w": 42,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 81,
+    "y": 89,
+    "w": 34,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_03": {
+   "frame": {
+    "x": 1665,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NE_player_03": {
+   "frame": {
+    "x": 1551,
+    "y": 609,
+    "w": 38,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 38,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 30,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_04": {
+   "frame": {
+    "x": 1561,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 88,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NE_player_04": {
+   "frame": {
+    "x": 1765,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 83,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 87,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_05": {
+   "frame": {
+    "x": 1769,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NE_player_05": {
+   "frame": {
+    "x": 1807,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_06": {
+   "frame": {
+    "x": 1433,
+    "y": 369,
+    "w": 99,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 70,
+    "y": 64,
+    "w": 99,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 74,
+    "y": 68,
+    "w": 91,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_walk_NE_player_06": {
+   "frame": {
+    "x": 1849,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_walk_NE_07": {
+   "frame": {
+    "x": 1769,
+    "y": 125,
+    "w": 96,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 62,
+    "w": 96,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 66,
+    "w": 87,
+    "h": 110
+   }
+  },
+  "settler_beekeeper_walk_NE_player_07": {
+   "frame": {
+    "x": 1807,
+    "y": 609,
+    "w": 34,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 84,
+    "w": 34,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 88,
+    "w": 26,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_carry_NE_00": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 117
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 59,
+    "w": 96,
+    "h": 117
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 63,
+    "w": 88,
+    "h": 113
+   }
+  },
+  "settler_beekeeper_carry_NE_player_00": {
+   "frame": {
+    "x": 680,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_01": {
+   "frame": {
+    "x": 523,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NE_player_01": {
+   "frame": {
+    "x": 722,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 70,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 74,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_02": {
+   "frame": {
+    "x": 1152,
+    "y": 0,
+    "w": 95,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 61,
+    "w": 95,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 65,
+    "w": 87,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_NE_player_02": {
+   "frame": {
+    "x": 764,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 71,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 75,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_03": {
+   "frame": {
+    "x": 523,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NE_player_03": {
+   "frame": {
+    "x": 722,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 70,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 74,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_04": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 117
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 59,
+    "w": 96,
+    "h": 117
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 63,
+    "w": 88,
+    "h": 113
+   }
+  },
+  "settler_beekeeper_carry_NE_player_04": {
+   "frame": {
+    "x": 680,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 69,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 73,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_05": {
+   "frame": {
+    "x": 627,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NE_player_05": {
+   "frame": {
+    "x": 722,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 70,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 74,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_06": {
+   "frame": {
+    "x": 731,
+    "y": 0,
+    "w": 99,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 70,
+    "y": 61,
+    "w": 99,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 74,
+    "y": 65,
+    "w": 91,
+    "h": 111
+   }
+  },
+  "settler_beekeeper_carry_NE_player_06": {
+   "frame": {
+    "x": 806,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 71,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 75,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_carry_NE_07": {
+   "frame": {
+    "x": 627,
+    "y": 0,
+    "w": 96,
+    "h": 116
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 60,
+    "w": 96,
+    "h": 116
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 64,
+    "w": 87,
+    "h": 112
+   }
+  },
+  "settler_beekeeper_carry_NE_player_07": {
+   "frame": {
+    "x": 722,
+    "y": 609,
+    "w": 34,
+    "h": 66
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 70,
+    "w": 34,
+    "h": 66
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 74,
+    "w": 26,
+    "h": 58
+   }
+  },
+  "settler_beekeeper_work_NE_00": {
+   "frame": {
+    "x": 1239,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_00": {
+   "frame": {
+    "x": 1190,
+    "y": 609,
+    "w": 48,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 48,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 40,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NE_01": {
+   "frame": {
+    "x": 1342,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_01": {
+   "frame": {
+    "x": 1075,
+    "y": 609,
+    "w": 50,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 50,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 42,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NE_02": {
+   "frame": {
+    "x": 1445,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_02": {
+   "frame": {
+    "x": 958,
+    "y": 609,
+    "w": 51,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 51,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 43,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NE_03": {
+   "frame": {
+    "x": 1342,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_03": {
+   "frame": {
+    "x": 1075,
+    "y": 609,
+    "w": 50,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 50,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 42,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NE_04": {
+   "frame": {
+    "x": 1239,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_04": {
+   "frame": {
+    "x": 1190,
+    "y": 609,
+    "w": 48,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 85,
+    "w": 48,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 83,
+    "y": 89,
+    "w": 40,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NE_05": {
+   "frame": {
+    "x": 1548,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_05": {
+   "frame": {
+    "x": 1353,
+    "y": 609,
+    "w": 44,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 80,
+    "y": 85,
+    "w": 44,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 84,
+    "y": 89,
+    "w": 36,
+    "h": 44
+   }
+  },
+  "settler_beekeeper_work_NE_06": {
+   "frame": {
+    "x": 1651,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_06": {
+   "frame": {
+    "x": 848,
+    "y": 609,
+    "w": 43,
+    "h": 54
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 80,
+    "y": 83,
+    "w": 43,
+    "h": 54
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 84,
+    "y": 87,
+    "w": 35,
+    "h": 46
+   }
+  },
+  "settler_beekeeper_work_NE_07": {
+   "frame": {
+    "x": 1548,
+    "y": 489,
+    "w": 95,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 64,
+    "w": 95,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 78,
+    "y": 68,
+    "w": 87,
+    "h": 108
+   }
+  },
+  "settler_beekeeper_work_NE_player_07": {
+   "frame": {
+    "x": 1353,
+    "y": 609,
+    "w": 44,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 80,
+    "y": 85,
+    "w": 44,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 192,
+    "h": 176
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8636
+   },
+   "opaque": {
+    "x": 84,
+    "y": 89,
+    "w": 36,
+    "h": 44
+   }
+  }
+ },
+ "animations": {
+  "walk_E": [
+   "settler_beekeeper_walk_E_00",
+   "settler_beekeeper_walk_E_01",
+   "settler_beekeeper_walk_E_02",
+   "settler_beekeeper_walk_E_03",
+   "settler_beekeeper_walk_E_04",
+   "settler_beekeeper_walk_E_05",
+   "settler_beekeeper_walk_E_06",
+   "settler_beekeeper_walk_E_07"
+  ],
+  "walk_E_player": [
+   "settler_beekeeper_walk_E_player_00",
+   "settler_beekeeper_walk_E_player_01",
+   "settler_beekeeper_walk_E_player_02",
+   "settler_beekeeper_walk_E_player_03",
+   "settler_beekeeper_walk_E_player_04",
+   "settler_beekeeper_walk_E_player_05",
+   "settler_beekeeper_walk_E_player_06",
+   "settler_beekeeper_walk_E_player_07"
+  ],
+  "carry_E": [
+   "settler_beekeeper_carry_E_00",
+   "settler_beekeeper_carry_E_01",
+   "settler_beekeeper_carry_E_02",
+   "settler_beekeeper_carry_E_03",
+   "settler_beekeeper_carry_E_04",
+   "settler_beekeeper_carry_E_05",
+   "settler_beekeeper_carry_E_06",
+   "settler_beekeeper_carry_E_07"
+  ],
+  "carry_E_player": [
+   "settler_beekeeper_carry_E_player_00",
+   "settler_beekeeper_carry_E_player_01",
+   "settler_beekeeper_carry_E_player_02",
+   "settler_beekeeper_carry_E_player_03",
+   "settler_beekeeper_carry_E_player_04",
+   "settler_beekeeper_carry_E_player_05",
+   "settler_beekeeper_carry_E_player_06",
+   "settler_beekeeper_carry_E_player_07"
+  ],
+  "work_E": [
+   "settler_beekeeper_work_E_00",
+   "settler_beekeeper_work_E_01",
+   "settler_beekeeper_work_E_02",
+   "settler_beekeeper_work_E_03",
+   "settler_beekeeper_work_E_04",
+   "settler_beekeeper_work_E_05",
+   "settler_beekeeper_work_E_06",
+   "settler_beekeeper_work_E_07"
+  ],
+  "work_E_player": [
+   "settler_beekeeper_work_E_player_00",
+   "settler_beekeeper_work_E_player_01",
+   "settler_beekeeper_work_E_player_02",
+   "settler_beekeeper_work_E_player_03",
+   "settler_beekeeper_work_E_player_04",
+   "settler_beekeeper_work_E_player_05",
+   "settler_beekeeper_work_E_player_06",
+   "settler_beekeeper_work_E_player_07"
+  ],
+  "walk_SE": [
+   "settler_beekeeper_walk_SE_00",
+   "settler_beekeeper_walk_SE_01",
+   "settler_beekeeper_walk_SE_02",
+   "settler_beekeeper_walk_SE_03",
+   "settler_beekeeper_walk_SE_04",
+   "settler_beekeeper_walk_SE_05",
+   "settler_beekeeper_walk_SE_06",
+   "settler_beekeeper_walk_SE_07"
+  ],
+  "walk_SE_player": [
+   "settler_beekeeper_walk_SE_player_00",
+   "settler_beekeeper_walk_SE_player_01",
+   "settler_beekeeper_walk_SE_player_02",
+   "settler_beekeeper_walk_SE_player_03",
+   "settler_beekeeper_walk_SE_player_04",
+   "settler_beekeeper_walk_SE_player_05",
+   "settler_beekeeper_walk_SE_player_06",
+   "settler_beekeeper_walk_SE_player_07"
+  ],
+  "carry_SE": [
+   "settler_beekeeper_carry_SE_00",
+   "settler_beekeeper_carry_SE_01",
+   "settler_beekeeper_carry_SE_02",
+   "settler_beekeeper_carry_SE_03",
+   "settler_beekeeper_carry_SE_04",
+   "settler_beekeeper_carry_SE_05",
+   "settler_beekeeper_carry_SE_06",
+   "settler_beekeeper_carry_SE_07"
+  ],
+  "carry_SE_player": [
+   "settler_beekeeper_carry_SE_player_00",
+   "settler_beekeeper_carry_SE_player_01",
+   "settler_beekeeper_carry_SE_player_02",
+   "settler_beekeeper_carry_SE_player_03",
+   "settler_beekeeper_carry_SE_player_04",
+   "settler_beekeeper_carry_SE_player_05",
+   "settler_beekeeper_carry_SE_player_06",
+   "settler_beekeeper_carry_SE_player_07"
+  ],
+  "work_SE": [
+   "settler_beekeeper_work_SE_00",
+   "settler_beekeeper_work_SE_01",
+   "settler_beekeeper_work_SE_02",
+   "settler_beekeeper_work_SE_03",
+   "settler_beekeeper_work_SE_04",
+   "settler_beekeeper_work_SE_05",
+   "settler_beekeeper_work_SE_06",
+   "settler_beekeeper_work_SE_07"
+  ],
+  "work_SE_player": [
+   "settler_beekeeper_work_SE_player_00",
+   "settler_beekeeper_work_SE_player_01",
+   "settler_beekeeper_work_SE_player_02",
+   "settler_beekeeper_work_SE_player_03",
+   "settler_beekeeper_work_SE_player_04",
+   "settler_beekeeper_work_SE_player_05",
+   "settler_beekeeper_work_SE_player_06",
+   "settler_beekeeper_work_SE_player_07"
+  ],
+  "walk_SW": [
+   "settler_beekeeper_walk_SW_00",
+   "settler_beekeeper_walk_SW_01",
+   "settler_beekeeper_walk_SW_02",
+   "settler_beekeeper_walk_SW_03",
+   "settler_beekeeper_walk_SW_04",
+   "settler_beekeeper_walk_SW_05",
+   "settler_beekeeper_walk_SW_06",
+   "settler_beekeeper_walk_SW_07"
+  ],
+  "walk_SW_player": [
+   "settler_beekeeper_walk_SW_player_00",
+   "settler_beekeeper_walk_SW_player_01",
+   "settler_beekeeper_walk_SW_player_02",
+   "settler_beekeeper_walk_SW_player_03",
+   "settler_beekeeper_walk_SW_player_04",
+   "settler_beekeeper_walk_SW_player_05",
+   "settler_beekeeper_walk_SW_player_06",
+   "settler_beekeeper_walk_SW_player_07"
+  ],
+  "carry_SW": [
+   "settler_beekeeper_carry_SW_00",
+   "settler_beekeeper_carry_SW_01",
+   "settler_beekeeper_carry_SW_02",
+   "settler_beekeeper_carry_SW_03",
+   "settler_beekeeper_carry_SW_04",
+   "settler_beekeeper_carry_SW_05",
+   "settler_beekeeper_carry_SW_06",
+   "settler_beekeeper_carry_SW_07"
+  ],
+  "carry_SW_player": [
+   "settler_beekeeper_carry_SW_player_00",
+   "settler_beekeeper_carry_SW_player_01",
+   "settler_beekeeper_carry_SW_player_02",
+   "settler_beekeeper_carry_SW_player_03",
+   "settler_beekeeper_carry_SW_player_04",
+   "settler_beekeeper_carry_SW_player_05",
+   "settler_beekeeper_carry_SW_player_06",
+   "settler_beekeeper_carry_SW_player_07"
+  ],
+  "work_SW": [
+   "settler_beekeeper_work_SW_00",
+   "settler_beekeeper_work_SW_01",
+   "settler_beekeeper_work_SW_02",
+   "settler_beekeeper_work_SW_03",
+   "settler_beekeeper_work_SW_04",
+   "settler_beekeeper_work_SW_05",
+   "settler_beekeeper_work_SW_06",
+   "settler_beekeeper_work_SW_07"
+  ],
+  "work_SW_player": [
+   "settler_beekeeper_work_SW_player_00",
+   "settler_beekeeper_work_SW_player_01",
+   "settler_beekeeper_work_SW_player_02",
+   "settler_beekeeper_work_SW_player_03",
+   "settler_beekeeper_work_SW_player_04",
+   "settler_beekeeper_work_SW_player_05",
+   "settler_beekeeper_work_SW_player_06",
+   "settler_beekeeper_work_SW_player_07"
+  ],
+  "walk_W": [
+   "settler_beekeeper_walk_W_00",
+   "settler_beekeeper_walk_W_01",
+   "settler_beekeeper_walk_W_02",
+   "settler_beekeeper_walk_W_03",
+   "settler_beekeeper_walk_W_04",
+   "settler_beekeeper_walk_W_05",
+   "settler_beekeeper_walk_W_06",
+   "settler_beekeeper_walk_W_07"
+  ],
+  "walk_W_player": [
+   "settler_beekeeper_walk_W_player_00",
+   "settler_beekeeper_walk_W_player_01",
+   "settler_beekeeper_walk_W_player_02",
+   "settler_beekeeper_walk_W_player_03",
+   "settler_beekeeper_walk_W_player_04",
+   "settler_beekeeper_walk_W_player_05",
+   "settler_beekeeper_walk_W_player_06",
+   "settler_beekeeper_walk_W_player_07"
+  ],
+  "carry_W": [
+   "settler_beekeeper_carry_W_00",
+   "settler_beekeeper_carry_W_01",
+   "settler_beekeeper_carry_W_02",
+   "settler_beekeeper_carry_W_03",
+   "settler_beekeeper_carry_W_04",
+   "settler_beekeeper_carry_W_05",
+   "settler_beekeeper_carry_W_06",
+   "settler_beekeeper_carry_W_07"
+  ],
+  "carry_W_player": [
+   "settler_beekeeper_carry_W_player_00",
+   "settler_beekeeper_carry_W_player_01",
+   "settler_beekeeper_carry_W_player_02",
+   "settler_beekeeper_carry_W_player_03",
+   "settler_beekeeper_carry_W_player_04",
+   "settler_beekeeper_carry_W_player_05",
+   "settler_beekeeper_carry_W_player_06",
+   "settler_beekeeper_carry_W_player_07"
+  ],
+  "work_W": [
+   "settler_beekeeper_work_W_00",
+   "settler_beekeeper_work_W_01",
+   "settler_beekeeper_work_W_02",
+   "settler_beekeeper_work_W_03",
+   "settler_beekeeper_work_W_04",
+   "settler_beekeeper_work_W_05",
+   "settler_beekeeper_work_W_06",
+   "settler_beekeeper_work_W_07"
+  ],
+  "work_W_player": [
+   "settler_beekeeper_work_W_player_00",
+   "settler_beekeeper_work_W_player_01",
+   "settler_beekeeper_work_W_player_02",
+   "settler_beekeeper_work_W_player_03",
+   "settler_beekeeper_work_W_player_04",
+   "settler_beekeeper_work_W_player_05",
+   "settler_beekeeper_work_W_player_06",
+   "settler_beekeeper_work_W_player_07"
+  ],
+  "walk_NW": [
+   "settler_beekeeper_walk_NW_00",
+   "settler_beekeeper_walk_NW_01",
+   "settler_beekeeper_walk_NW_02",
+   "settler_beekeeper_walk_NW_03",
+   "settler_beekeeper_walk_NW_04",
+   "settler_beekeeper_walk_NW_05",
+   "settler_beekeeper_walk_NW_06",
+   "settler_beekeeper_walk_NW_07"
+  ],
+  "walk_NW_player": [
+   "settler_beekeeper_walk_NW_player_00",
+   "settler_beekeeper_walk_NW_player_01",
+   "settler_beekeeper_walk_NW_player_02",
+   "settler_beekeeper_walk_NW_player_03",
+   "settler_beekeeper_walk_NW_player_04",
+   "settler_beekeeper_walk_NW_player_05",
+   "settler_beekeeper_walk_NW_player_06",
+   "settler_beekeeper_walk_NW_player_07"
+  ],
+  "carry_NW": [
+   "settler_beekeeper_carry_NW_00",
+   "settler_beekeeper_carry_NW_01",
+   "settler_beekeeper_carry_NW_02",
+   "settler_beekeeper_carry_NW_03",
+   "settler_beekeeper_carry_NW_04",
+   "settler_beekeeper_carry_NW_05",
+   "settler_beekeeper_carry_NW_06",
+   "settler_beekeeper_carry_NW_07"
+  ],
+  "carry_NW_player": [
+   "settler_beekeeper_carry_NW_player_00",
+   "settler_beekeeper_carry_NW_player_01",
+   "settler_beekeeper_carry_NW_player_02",
+   "settler_beekeeper_carry_NW_player_03",
+   "settler_beekeeper_carry_NW_player_04",
+   "settler_beekeeper_carry_NW_player_05",
+   "settler_beekeeper_carry_NW_player_06",
+   "settler_beekeeper_carry_NW_player_07"
+  ],
+  "work_NW": [
+   "settler_beekeeper_work_NW_00",
+   "settler_beekeeper_work_NW_01",
+   "settler_beekeeper_work_NW_02",
+   "settler_beekeeper_work_NW_03",
+   "settler_beekeeper_work_NW_04",
+   "settler_beekeeper_work_NW_05",
+   "settler_beekeeper_work_NW_06",
+   "settler_beekeeper_work_NW_07"
+  ],
+  "work_NW_player": [
+   "settler_beekeeper_work_NW_player_00",
+   "settler_beekeeper_work_NW_player_01",
+   "settler_beekeeper_work_NW_player_02",
+   "settler_beekeeper_work_NW_player_03",
+   "settler_beekeeper_work_NW_player_04",
+   "settler_beekeeper_work_NW_player_05",
+   "settler_beekeeper_work_NW_player_06",
+   "settler_beekeeper_work_NW_player_07"
+  ],
+  "walk_NE": [
+   "settler_beekeeper_walk_NE_00",
+   "settler_beekeeper_walk_NE_01",
+   "settler_beekeeper_walk_NE_02",
+   "settler_beekeeper_walk_NE_03",
+   "settler_beekeeper_walk_NE_04",
+   "settler_beekeeper_walk_NE_05",
+   "settler_beekeeper_walk_NE_06",
+   "settler_beekeeper_walk_NE_07"
+  ],
+  "walk_NE_player": [
+   "settler_beekeeper_walk_NE_player_00",
+   "settler_beekeeper_walk_NE_player_01",
+   "settler_beekeeper_walk_NE_player_02",
+   "settler_beekeeper_walk_NE_player_03",
+   "settler_beekeeper_walk_NE_player_04",
+   "settler_beekeeper_walk_NE_player_05",
+   "settler_beekeeper_walk_NE_player_06",
+   "settler_beekeeper_walk_NE_player_07"
+  ],
+  "carry_NE": [
+   "settler_beekeeper_carry_NE_00",
+   "settler_beekeeper_carry_NE_01",
+   "settler_beekeeper_carry_NE_02",
+   "settler_beekeeper_carry_NE_03",
+   "settler_beekeeper_carry_NE_04",
+   "settler_beekeeper_carry_NE_05",
+   "settler_beekeeper_carry_NE_06",
+   "settler_beekeeper_carry_NE_07"
+  ],
+  "carry_NE_player": [
+   "settler_beekeeper_carry_NE_player_00",
+   "settler_beekeeper_carry_NE_player_01",
+   "settler_beekeeper_carry_NE_player_02",
+   "settler_beekeeper_carry_NE_player_03",
+   "settler_beekeeper_carry_NE_player_04",
+   "settler_beekeeper_carry_NE_player_05",
+   "settler_beekeeper_carry_NE_player_06",
+   "settler_beekeeper_carry_NE_player_07"
+  ],
+  "work_NE": [
+   "settler_beekeeper_work_NE_00",
+   "settler_beekeeper_work_NE_01",
+   "settler_beekeeper_work_NE_02",
+   "settler_beekeeper_work_NE_03",
+   "settler_beekeeper_work_NE_04",
+   "settler_beekeeper_work_NE_05",
+   "settler_beekeeper_work_NE_06",
+   "settler_beekeeper_work_NE_07"
+  ],
+  "work_NE_player": [
+   "settler_beekeeper_work_NE_player_00",
+   "settler_beekeeper_work_NE_player_01",
+   "settler_beekeeper_work_NE_player_02",
+   "settler_beekeeper_work_NE_player_03",
+   "settler_beekeeper_work_NE_player_04",
+   "settler_beekeeper_work_NE_player_05",
+   "settler_beekeeper_work_NE_player_06",
+   "settler_beekeeper_work_NE_player_07"
+  ]
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "settler_beekeeper.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2006,
+   "h": 739
+  },
+  "scale": "4"
+ }
+}

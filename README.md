@@ -65,7 +65,12 @@ Tipps:
 | Kohlemine | Mine (Berg) | 4 Bretter | 1 Nahrung (Fisch, Fleisch oder Brot) → Kohle, aus dem Berg im Umkreis von 2 Feldern |
 | Eisenmine | Mine (Berg) | 4 Bretter | 1 Nahrung → Eisenerz, aus dem Berg im Umkreis von 2 Feldern |
 | Granitmine | Mine (Berg) | 4 Bretter | 1 Nahrung → 2 Steine, aus dem Berg im Umkreis von 2 Feldern |
-| Goldmine | Mine (Berg) | 4 Bretter, 2 Steine | 1 Nahrung → Golderz, aus dem Berg im Umkreis von 2 Feldern (Golderz wird bisher nur gelagert) |
+| Goldmine | Mine (Berg) | 4 Bretter, 2 Steine | 1 Nahrung → Golderz, aus dem Berg im Umkreis von 2 Feldern |
+| Imker | klein | 2 Bretter | sammelt Honig im Umkreis von 6 Feldern (siehe unten) |
+| Met-Brauerei | mittel | 3 Bretter, 2 Steine | Honig + Wasser + Getreide → Met |
+| Goldschmelze | mittel | 2 Bretter, 3 Steine | Golderz + Kohle → Goldbarren |
+| Münzprägerei | mittel | 3 Bretter, 3 Steine | Goldbarren + Kohle → 2 Münzen |
+| Goldschmied | mittel | 3 Bretter, 2 Steine | Goldbarren + Kohle → Schmuck |
 | Eisenschmelze | mittel | 2 Bretter, 2 Steine | Eisenerz + Kohle → Eisen |
 | Werkzeugmacher | mittel | 2 Bretter, 2 Steine | Eisen + Brett → Werkzeug (wählt selbst, welches) |
 
@@ -89,7 +94,8 @@ Bei mittleren und großen Gebäuden auf unebenem Boden kommt zuerst ein **Planie
 Er gleicht die vier Ecken Schritt für Schritt an (3 s pro Höhenstufe, `levelStepTime` in `defs.ts`), das Gelände verändert sich sichtbar.
 Erst wenn er fertig ist, kommt der Bauarbeiter aus dem Lager; Baumaterial wird schon vorher angeliefert. Ecken, die Wasser berühren, bleiben fest.
 
-Jeder Arbeiter braucht sein Werkzeug aus einem Lager (Axt, Schaufel, Spitzhacke, Säge, Hammer, Angel, Bogen, Sense, Nudelholz, Beil).
+Jeder Arbeiter braucht sein Werkzeug aus einem Lager (Axt, Schaufel, Spitzhacke, Säge, Hammer, Angel, Bogen, Sense, Nudelholz, Beil, Zange).
+Für Eisen- und Goldschmelze braucht es je eine Zange; 2 liegen am Anfang im Langhaus (auch ältere Spielstände bekommen sie beim Laden).
 
 **Metall-Kette und Werkzeug:** Kohlemine und Eisenmine → Eisenschmelze → Werkzeugmacher.
 - Jedes Bergfeld mit Kohle, Eisen, Granit oder Gold hat 8 Einheiten (`resourcePerTile`). Ist es leer, verschwindet der Rohstoff; gibt es im Umkreis nichts mehr, steht im Infofeld „erschöpft“.
@@ -99,6 +105,11 @@ Jeder Arbeiter braucht sein Werkzeug aus einem Lager (Axt, Schaufel, Spitzhacke,
 - Der Werkzeugmacher baut zuerst ein Werkzeug, auf das ein Gebäude oder eine Baustelle gerade wartet,
   sonst das seltenste unter dem Ziel von 3 je Werkzeug (`TOOL_TARGET`). Liegen von jedem 3, pausiert er.
 - Werkzeuge werden von Trägern ins Lager gebracht, und zwar vor allen anderen Waren.
+
+**Met und Gold** (Reiter „Luxus“): Die Waren werden bisher nur gelagert; Verwendung bekommen sie mit der geplanten Festhalle. Die KI baut sie noch nicht.
+- Der **Imker** findet umso öfter Honig, je mehr im Umkreis blüht: Getreidefelder zählen am meisten, dann Bäume, dann freie Wiese
+  (`honeyChance` in `outdoor.ts`). Verbauter Grund, Berg und Wasser bringen nichts. Das Infofeld zeigt den Ertrag in Prozent.
+- Münzer und Goldschmied brauchen einen Hammer; Schmelzer eine Zange; Imker und Brauer arbeiten ohne Werkzeug.
 
 **Lagerziel:** Braucht kein Betrieb eine Ware und liegt im Langhaus schon genug davon, pausiert der Erzeuger
 (Pausenzeichen über dem Dach, „pausiert: Lager voll“ im Infofeld). Die Ziele stehen in `STOCK_TARGET` in `src/core/world/defs.ts`.
@@ -145,7 +156,8 @@ Nahrung brauchen Außenposten und Minen.
 - **Fenster „Wirtschaft“** (Button oder Taste `P`):
   - Bestand je Ware, bei mehreren Lagern auch je Lager, mit Lagerziel (✓ = erreicht)
   - **Transport-Reihenfolge:** Träger nehmen Waren weiter oben zuerst mit (Waren für Betriebe gehen immer vor Waren fürs Lager)
-  - **Verteilung knapper Waren:** Getreide (Mühle / Schweinezucht) und Wasser (Bäckerei / Schweinezucht). Ist zu wenig da, wird der Betrieb weiter oben zuerst beliefert; Baustellen haben immer Vorrang
+  - **Verteilung knapper Waren:** Getreide (Mühle / Schweinezucht / Met-Brauerei), Wasser (Bäckerei / Schweinezucht / Met-Brauerei),
+    Kohle (Eisenschmelze / Goldschmelze / Münzprägerei / Goldschmied) und Goldbarren (Münzprägerei / Goldschmied). Ist zu wenig da, wird der Betrieb weiter oben zuerst beliefert; Baustellen haben immer Vorrang
 - Beide Einstellungen werden im Spielstand gespeichert.
 
 ## Spielstände

@@ -1,0 +1,57 @@
+{
+ "frames": {
+  "building_goldsmith": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 217,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 167,
+    "y": 329,
+    "w": 217,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 512,
+    "h": 576
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.8056
+   },
+   "opaque": {
+    "x": 171,
+    "y": 333,
+    "w": 208,
+    "h": 184
+   }
+  }
+ },
+ "meta": {
+  "app": "sprites/render.py",
+  "image": "building_goldsmith.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 217,
+   "h": 192
+  },
+  "scale": "4",
+  "smoke": [
+   [
+    3.2,
+    -31.0
+   ]
+  ],
+  "fx": [
+   {
+    "t": "sparks",
+    "x": -9.6,
+    "y": -3.8
+   }
+  ]
+ }
+}
